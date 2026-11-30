@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s2.b.p1",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s2.b.p1.n001",
+      "kind": "entrance",
+      "at": [20, 0],
+      "landmark": "Entrada principal del Bloque B"
+    },
+    {
+      "id": "s2.b.p1.n002",
+      "kind": "path",
+      "at": [20, 8],
+      "landmark": "Vestíbulo del Bloque B"
+    },
+    {
+      "id": "s2.b.p1.n003",
+      "kind": "landing",
+      "at": [30, 12],
+      "landmark": "Frente al ascensor"
+    },
+    {
+      "id": "s2.b.p1.n004",
+      "kind": "landing",
+      "at": [36, 20],
+      "landmark": "Escalera del Bloque B"
+    },
+    {
+      "id": "s2.b.p1.n005",
+      "kind": "door",
+      "at": [40, 12],
+      "landmark": "Puerta hacia el pasillo cubierto del Coliseo"
+    },
+    {
+      "id": "s2.b.p1.n006",
+      "kind": "reception",
+      "at": [14, 4],
+      "landmark": "Recepción Bloque B"
+    },
+    {
+      "id": "s2.b.p1.n010",
+      "kind": "anchor",
+      "at": [8, 16]
+    },
+    {
+      "id": "s2.b.p1.n011",
+      "kind": "anchor",
+      "at": [26, 20]
+    },
+    {
+      "id": "s2.b.p1.n012",
+      "kind": "anchor",
+      "at": [34, 4]
+    }
+  ],
+  "edges": [
+    {
+      "a": "s2.b.p1.n001",
+      "b": "s2.b.p1.n002"
+    },
+    {
+      "a": "s2.b.p1.n002",
+      "b": "s2.b.p1.n006"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n005"
+    },
+    {
+      "a": "s2.b.p1.n002",
+      "b": "s2.b.p1.n003"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n004"
+    },
+    {
+      "a": "s2.b.p1.n002",
+      "b": "s2.b.p1.n010"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n011"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n012"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s2.b.p1.poi-biblioteca",
+      "code": null,
+      "name": "Biblioteca Central",
+      "category": "biblioteca",
+      "node": "s2.b.p1.n010",
+      "area": "s2.b.p1.ar-biblioteca",
+      "aliases": ["biblio", "biblioteca"]
+    },
+    {
+      "id": "s2.b.p1.poi-b101",
+      "code": "B101",
+      "name": "Salón B101",
+      "category": "salon",
+      "node": "s2.b.p1.n011",
+      "area": "s2.b.p1.ar-b101"
+    },
+    {
+      "id": "s2.b.p1.poi-b102",
+      "code": "B102",
+      "name": "Salón B102",
+      "category": "salon",
+      "node": "s2.b.p1.n012",
+      "area": "s2.b.p1.ar-b102"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s2.b.p1.ar-pasillo",
+      "kind": "corridor",
+      "polygon": [
+        [0, 10],
+        [40, 10],
+        [40, 14],
+        [0, 14]
+      ]
+    },
+    {
+      "id": "s2.b.p1.ar-biblioteca",
+      "kind": "room",
+      "polygon": [
+        [5, 13],
+        [11, 13],
+        [11, 19],
+        [5, 19]
+      ],
+      "poi": "s2.b.p1.poi-biblioteca"
+    },
+    {
+      "id": "s2.b.p1.ar-b101",
+      "kind": "room",
+      "polygon": [
+        [23, 17],
+        [29, 17],
+        [29, 23],
+        [23, 23]
+      ],
+      "poi": "s2.b.p1.poi-b101"
+    },
+    {
+      "id": "s2.b.p1.ar-b102",
+      "kind": "room",
+      "polygon": [
+        [31, 1],
+        [37, 1],
+        [37, 7],
+        [31, 7]
+      ],
+      "poi": "s2.b.p1.poi-b102"
+    }
+  ]
+}

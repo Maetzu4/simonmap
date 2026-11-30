@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayfinder.unisimon/schemas/floor.schema.json",
+  "title": "floors/{f}.json — piso: plano, nodos, aristas, POIs y áreas",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "plan", "nodes", "edges", "pois", "areas"],
+  "$defs": {
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "calibration"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["points"],
+          "properties": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["uv", "m"],
+                "properties": {
+                  "uv": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number", "minimum": 0, "maximum": 1 },
+                      { "type": "number", "minimum": 0, "maximum": 1 }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "m": { "$ref": "_defs.schema.json#/$defs/vec2" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "$ref": "_defs.schema.json#/$defs/schemaRef" },
+    "id": { "$ref": "_defs.schema.json#/$defs/id" },
+    "plan": { "oneOf": [{ "$ref": "#/$defs/plan" }, { "type": "null" }] },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "at"],
+        "properties": {
+          "id": { "$ref": "_defs.schema.json#/$defs/id" },
+          "kind": { "enum": ["path", "door", "entrance", "reception", "landing", "anchor"] },
+          "at": { "$ref": "_defs.schema.json#/$defs/vec2" },
+          "landmark": { "type": "string" },
+          "dz": { "$ref": "_defs.schema.json#/$defs/coord" },
+          "zone": { "type": "string" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["a", "b"],
+        "properties": {
+          "a": { "$ref": "_defs.schema.json#/$defs/id" },
+          "b": { "$ref": "_defs.schema.json#/$defs/id" },
+          "steps": { "$ref": "_defs.schema.json#/$defs/steps" },
+          "slopePct": { "type": "number", "minimum": 0 },
+          "outdoor": { "type": "boolean" },
+          "covered": { "type": "boolean" },
+          "oneway": { "type": "boolean" },
+          "accessible": { "type": "boolean" }
+        }
+      }
+    },
+    "pois": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "code", "name", "category", "node"],
+        "properties": {
+          "id": { "$ref": "_defs.schema.json#/$defs/id" },
+          "code": {
+            "type": ["string", "null"],
+            "description": "Formato ^[A-Z][0-9]{1,2}[0-9]{2}$; lo verifica E016"
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "category": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "node": { "$ref": "_defs.schema.json#/$defs/id" },
+          "area": { "$ref": "_defs.schema.json#/$defs/id" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "polygon"],
+        "properties": {
+          "id": { "$ref": "_defs.schema.json#/$defs/id" },
+          "kind": {
+            "enum": ["room", "corridor", "void", "stairwell", "restroom", "green", "terrace"]
+          },
+          "polygon": { "$ref": "_defs.schema.json#/$defs/polygon" },
+          "poi": { "$ref": "_defs.schema.json#/$defs/id" }
+        }
+      }
+    }
+  }
+}

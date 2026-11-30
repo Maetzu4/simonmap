@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schemas/site.schema.json",
+  "id": "s2",
+  "name": "Sede 2",
+  "shortName": "S2",
+  "geofence": [
+    [10.9935, -74.788395],
+    [10.9935, -74.78684],
+    [10.994947, -74.78684],
+    [10.994947, -74.788395]
+  ],
+  "buildings": ["s2.b", "s2.coliseo"],
+  "defaultOrigin": "s2.b.p1.n001",
+  "links": [
+    {
+      "id": "s2.lk-b-coliseo",
+      "name": "Pasillo cubierto Bloque B – Coliseo",
+      "kind": "walkway",
+      "a": "s2.b.p1.n005",
+      "b": "s2.coliseo.p1.n004",
+      "covered": true
+    }
+  ]
+}

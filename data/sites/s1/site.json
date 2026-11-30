@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/site.schema.json",
+  "id": "s1",
+  "name": "Sede 1",
+  "shortName": "S1",
+  "geofence": [
+    [10.9935, -74.7905],
+    [10.9935, -74.78867],
+    [10.994947, -74.78867],
+    [10.994947, -74.7905]
+  ],
+  "buildings": ["s1.a", "s1.c"],
+  "defaultOrigin": "s1.a.p1.n001",
+  "links": [
+    {
+      "id": "s1.lk-a-c-p2",
+      "name": "Pasarela Bloque A – Bloque C (Piso 2)",
+      "kind": "bridge",
+      "a": "s1.a.p2.n004",
+      "b": "s1.c.p2.n001",
+      "via": [
+        [90, 50],
+        [100, 49.86]
+      ],
+      "covered": true
+    }
+  ]
+}

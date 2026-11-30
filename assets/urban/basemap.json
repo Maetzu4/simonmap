@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "note": "Mapa base placeholder en metros SITE. Se reemplaza en F5.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street",
+        "name": "Vía entre sedes (placeholder)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [200, -20],
+            [230, -20],
+            [230, 180],
+            [200, 180],
+            [200, -20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "site",
+        "id": "s1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0, 0],
+            [200, 0],
+            [200, 160],
+            [0, 160],
+            [0, 0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "site",
+        "id": "s2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [230, 0],
+            [400, 0],
+            [400, 160],
+            [230, 160],
+            [230, 0]
+          ]
+        ]
+      }
+    }
+  ]
+}

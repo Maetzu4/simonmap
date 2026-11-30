@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s1.a.p1",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s1.a.p1.n001",
+      "kind": "entrance",
+      "at": [25, 0],
+      "landmark": "Entrada principal del Bloque A"
+    },
+    {
+      "id": "s1.a.p1.n002",
+      "kind": "path",
+      "at": [25, 6],
+      "landmark": "Vestíbulo del Bloque A"
+    },
+    {
+      "id": "s1.a.p1.n003",
+      "kind": "reception",
+      "at": [20, 4],
+      "landmark": "Portería Bloque A"
+    },
+    {
+      "id": "s1.a.p1.n004",
+      "kind": "landing",
+      "at": [40, 10],
+      "landmark": "Frente al ascensor"
+    },
+    {
+      "id": "s1.a.p1.n005",
+      "kind": "landing",
+      "at": [45, 15],
+      "landmark": "Escalera norte"
+    },
+    {
+      "id": "s1.a.p1.n006",
+      "kind": "path",
+      "at": [10, 10]
+    },
+    {
+      "id": "s1.a.p1.n007",
+      "kind": "path",
+      "at": [40, 6]
+    },
+    {
+      "id": "s1.a.p1.n010",
+      "kind": "anchor",
+      "at": [6, 4]
+    },
+    {
+      "id": "s1.a.p1.n011",
+      "kind": "anchor",
+      "at": [16, 14]
+    },
+    {
+      "id": "s1.a.p1.n012",
+      "kind": "anchor",
+      "at": [46, 4]
+    },
+    {
+      "id": "s1.a.p1.n020",
+      "kind": "path",
+      "at": [12, 18],
+      "landmark": "Escalones de bajada al túnel"
+    },
+    {
+      "id": "s1.a.p1.n021",
+      "kind": "path",
+      "at": [12, 24],
+      "dz": -1.2,
+      "zone": "Túnel Bloque A",
+      "landmark": "Entrada del túnel"
+    },
+    {
+      "id": "s1.a.p1.n022",
+      "kind": "path",
+      "at": [12, 36],
+      "dz": -1.2,
+      "zone": "Túnel Bloque A",
+      "landmark": "Bajo la escalera del Bloque A"
+    },
+    {
+      "id": "s1.a.p1.n023",
+      "kind": "path",
+      "at": [12, 40],
+      "zone": "Sector Teatro y parqueadero",
+      "landmark": "Salida del túnel"
+    },
+    {
+      "id": "s1.a.p1.n024",
+      "kind": "anchor",
+      "at": [5, 43],
+      "zone": "Sector Teatro y parqueadero",
+      "landmark": "Acceso al Teatro"
+    },
+    {
+      "id": "s1.a.p1.n025",
+      "kind": "anchor",
+      "at": [20, 43],
+      "zone": "Sector Teatro y parqueadero"
+    },
+    {
+      "id": "s1.a.p1.n026",
+      "kind": "anchor",
+      "at": [26, 38],
+      "zone": "Sector Teatro y parqueadero",
+      "landmark": "Parqueadero"
+    }
+  ],
+  "edges": [
+    {
+      "a": "s1.a.p1.n001",
+      "b": "s1.a.p1.n002"
+    },
+    {
+      "a": "s1.a.p1.n002",
+      "b": "s1.a.p1.n003"
+    },
+    {
+      "a": "s1.a.p1.n002",
+      "b": "s1.a.p1.n006"
+    },
+    {
+      "a": "s1.a.p1.n002",
+      "b": "s1.a.p1.n007"
+    },
+    {
+      "a": "s1.a.p1.n007",
+      "b": "s1.a.p1.n004"
+    },
+    {
+      "a": "s1.a.p1.n004",
+      "b": "s1.a.p1.n005"
+    },
+    {
+      "a": "s1.a.p1.n006",
+      "b": "s1.a.p1.n010"
+    },
+    {
+      "a": "s1.a.p1.n006",
+      "b": "s1.a.p1.n011"
+    },
+    {
+      "a": "s1.a.p1.n007",
+      "b": "s1.a.p1.n012"
+    },
+    {
+      "a": "s1.a.p1.n006",
+      "b": "s1.a.p1.n020"
+    },
+    {
+      "a": "s1.a.p1.n020",
+      "b": "s1.a.p1.n021",
+      "steps": 6
+    },
+    {
+      "a": "s1.a.p1.n021",
+      "b": "s1.a.p1.n022"
+    },
+    {
+      "a": "s1.a.p1.n022",
+      "b": "s1.a.p1.n023",
+      "steps": 6
+    },
+    {
+      "a": "s1.a.p1.n023",
+      "b": "s1.a.p1.n024"
+    },
+    {
+      "a": "s1.a.p1.n023",
+      "b": "s1.a.p1.n025"
+    },
+    {
+      "a": "s1.a.p1.n023",
+      "b": "s1.a.p1.n026"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s1.a.p1.poi-a101",
+      "code": "A101",
+      "name": "Salón A101",
+      "category": "salon",
+      "node": "s1.a.p1.n010",
+      "area": "s1.a.p1.ar-a101"
+    },
+    {
+      "id": "s1.a.p1.poi-a102",
+      "code": "A102",
+      "name": "Salón A102",
+      "category": "salon",
+      "node": "s1.a.p1.n011",
+      "area": "s1.a.p1.ar-a102"
+    },
+    {
+      "id": "s1.a.p1.poi-a104",
+      "code": "A104",
+      "name": "Salón A104",
+      "category": "salon",
+      "node": "s1.a.p1.n012",
+      "area": "s1.a.p1.ar-a104"
+    },
+    {
+      "id": "s1.a.p1.poi-teatro",
+      "code": null,
+      "name": "Teatro",
+      "aliases": ["auditorio", "teatro sede 1"],
+      "category": "teatro",
+      "node": "s1.a.p1.n024",
+      "area": "s1.a.p1.ar-teatro",
+      "tags": ["eventos"]
+    },
+    {
+      "id": "s1.a.p1.poi-sala-profesores",
+      "code": null,
+      "name": "Sala de Profesores",
+      "aliases": ["sala de docentes", "profesores"],
+      "category": "sala-profesores",
+      "node": "s1.a.p1.n025",
+      "area": "s1.a.p1.ar-sala-profesores"
+    },
+    {
+      "id": "s1.a.p1.poi-parqueadero",
+      "code": null,
+      "name": "Parqueadero",
+      "aliases": ["parqueo", "estacionamiento"],
+      "category": "parqueadero",
+      "node": "s1.a.p1.n026"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s1.a.p1.ar-pasillo",
+      "kind": "corridor",
+      "polygon": [
+        [0, 5],
+        [50, 5],
+        [50, 9],
+        [0, 9]
+      ]
+    },
+    {
+      "id": "s1.a.p1.ar-tunel",
+      "kind": "corridor",
+      "polygon": [
+        [10, 20],
+        [14, 20],
+        [14, 38],
+        [10, 38]
+      ]
+    },
+    {
+      "id": "s1.a.p1.ar-sector",
+      "kind": "corridor",
+      "polygon": [
+        [0, 38],
+        [30, 38],
+        [30, 45],
+        [0, 45]
+      ]
+    },
+    {
+      "id": "s1.a.p1.ar-a101",
+      "kind": "room",
+      "polygon": [
+        [3.5, 1.5],
+        [8.5, 1.5],
+        [8.5, 6.5],
+        [3.5, 6.5]
+      ],
+      "poi": "s1.a.p1.poi-a101"
+    },
+    {
+      "id": "s1.a.p1.ar-a102",
+      "kind": "room",
+      "polygon": [
+        [13.5, 11.5],
+        [18.5, 11.5],
+        [18.5, 16.5],
+        [13.5, 16.5]
+      ],
+      "poi": "s1.a.p1.poi-a102"
+    },
+    {
+      "id": "s1.a.p1.ar-a104",
+      "kind": "room",
+      "polygon": [
+        [43.5, 1.5],
+        [48.5, 1.5],
+        [48.5, 6.5],
+        [43.5, 6.5]
+      ],
+      "poi": "s1.a.p1.poi-a104"
+    },
+    {
+      "id": "s1.a.p1.ar-teatro",
+      "kind": "room",
+      "polygon": [
+        [0, 41],
+        [10, 41],
+        [10, 45],
+        [0, 45]
+      ],
+      "poi": "s1.a.p1.poi-teatro"
+    },
+    {
+      "id": "s1.a.p1.ar-sala-profesores",
+      "kind": "room",
+      "polygon": [
+        [16, 41],
+        [24, 41],
+        [24, 45],
+        [16, 45]
+      ],
+      "poi": "s1.a.p1.poi-sala-profesores"
+    },
+    {
+      "id": "s1.a.p1.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [43, 13],
+        [48, 13],
+        [48, 18],
+        [43, 18]
+      ]
+    }
+  ]
+}

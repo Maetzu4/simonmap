@@ -1,0 +1,177 @@
+{
+  "$schema": "../schemas/exterior.schema.json",
+  "nodes": [
+    {
+      "id": "ext.n001",
+      "at": [65, 30],
+      "landmark": "Plazoleta frente al Bloque A"
+    },
+    {
+      "id": "ext.n002",
+      "at": [115, 30],
+      "landmark": "Frente al Bloque C"
+    },
+    {
+      "id": "ext.n003",
+      "at": [65, 2],
+      "landmark": "Portería peatonal de la Sede 1"
+    },
+    {
+      "id": "ext.n004",
+      "at": [198, 30],
+      "landmark": "Andén oriental de la Sede 1 (sur)"
+    },
+    {
+      "id": "ext.n005",
+      "at": [198, 120],
+      "landmark": "Andén oriental de la Sede 1 (norte)"
+    },
+    {
+      "id": "ext.n006",
+      "at": [198, 75],
+      "landmark": "Andén oriental de la Sede 1 (centro)"
+    },
+    {
+      "id": "ext.n010",
+      "at": [232, 30],
+      "landmark": "Andén occidental de la Sede 2 (sur)"
+    },
+    {
+      "id": "ext.n011",
+      "at": [232, 120],
+      "landmark": "Andén occidental de la Sede 2 (norte)"
+    },
+    {
+      "id": "ext.n012",
+      "at": [232, 75],
+      "landmark": "Andén occidental de la Sede 2 (centro)"
+    },
+    {
+      "id": "ext.n014",
+      "at": [280, 12],
+      "landmark": "Plazoleta del Bloque B"
+    },
+    {
+      "id": "ext.n015",
+      "at": [240, 30],
+      "landmark": "Portería de la Sede 2"
+    },
+    {
+      "id": "ext.n016",
+      "at": [330, 62],
+      "landmark": "Frente al Coliseo"
+    },
+    {
+      "id": "ext.n017",
+      "at": [300, 120],
+      "landmark": "Andén norte de la Sede 2"
+    }
+  ],
+  "edges": [
+    {
+      "a": "ext.n003",
+      "b": "ext.n001",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n001",
+      "b": "s1.a.p1.n001",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n001",
+      "b": "ext.n002",
+      "kind": "path",
+      "covered": true
+    },
+    {
+      "a": "ext.n002",
+      "b": "s1.c.p1.n001",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n002",
+      "b": "ext.n004",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n004",
+      "b": "ext.n006",
+      "kind": "sidewalk"
+    },
+    {
+      "a": "ext.n006",
+      "b": "ext.n005",
+      "kind": "sidewalk"
+    },
+    {
+      "a": "ext.n004",
+      "b": "ext.n010",
+      "kind": "crossing",
+      "crossing": "signalized",
+      "curbRamps": true,
+      "name": "Cruce con semáforo (sur)"
+    },
+    {
+      "a": "ext.n006",
+      "b": "ext.n012",
+      "kind": "crossing",
+      "crossing": "zebra",
+      "curbRamps": false,
+      "name": "Cruce de cebra sin rampas (centro)"
+    },
+    {
+      "a": "ext.n005",
+      "b": "ext.n011",
+      "kind": "crossing",
+      "crossing": "uncontrolled",
+      "curbRamps": null,
+      "name": "Cruce sin semáforo (norte)"
+    },
+    {
+      "a": "ext.n010",
+      "b": "ext.n012",
+      "kind": "sidewalk"
+    },
+    {
+      "a": "ext.n012",
+      "b": "ext.n011",
+      "kind": "sidewalk"
+    },
+    {
+      "a": "ext.n010",
+      "b": "ext.n015",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n015",
+      "b": "ext.n014",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n014",
+      "b": "s2.b.p1.n001",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n014",
+      "b": "ext.n016",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n016",
+      "b": "s2.coliseo.p1.n001",
+      "kind": "path"
+    },
+    {
+      "a": "ext.n011",
+      "b": "ext.n017",
+      "kind": "sidewalk"
+    },
+    {
+      "a": "ext.n017",
+      "b": "ext.n016",
+      "kind": "path"
+    }
+  ]
+}

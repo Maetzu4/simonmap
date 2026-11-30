@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../../schemas/building.schema.json",
+  "id": "s2.coliseo",
+  "name": "Coliseo",
+  "letter": null,
+  "transform": {
+    "origin": [320, 70],
+    "rotationDeg": 0
+  },
+  "footprint": [
+    [0, 0],
+    [45, 0],
+    [45, 35],
+    [0, 35]
+  ],
+  "defaultAzimuth": 30,
+  "floors": [
+    {
+      "id": "s2.coliseo.p1",
+      "level": 1,
+      "kind": "standard",
+      "label": "Piso 1",
+      "elevation": 0,
+      "height": 9
+    }
+  ],
+  "connectors": []
+}

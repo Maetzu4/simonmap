@@ -1,0 +1,29 @@
+# Changelog — WayFinder Unisimón
+
+Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
+
+## [0.1.0] — 2026-11-30 · Fase 0
+
+Publicado en Qwestar (borrador, pieza `q3pvffgf4q`): **App 0.1.0 · Datos 0.1.0**.
+
+### App
+
+- Repositorio `git` local con la estructura de `ARQUITECTURA.md §5`.
+- Tooling: Vite + TypeScript `strict` + Preact + Signals + Vitest + ESLint + Prettier + pnpm, con pre-commit (lint-staged).
+- **Lint de capas** (`eslint.config.js`): `core/` no puede importar capas superiores ni Preact, ni usar DOM, `Date.now()`, `new Date()` o `Math.random()`; `engine/` y `location/` solo importan de `core/`; nadie importa `dev/` de forma estática; sin `export default`. Además, `src/core/tsconfig.json` compila `core/` sin tipos DOM ni Node.
+- `core/` inicial: tipos del dataset (fuente y compilado), marcos de referencia, calibración afín por mínimos cuadrados, punto en polígono, reglas derivadas de accesibilidad, grafo por modo con alcanzabilidad, franjas pico con reloj inyectado, normalización de búsqueda y parser de códigos, compilador del dataset y chequeo de integridad.
+- **JSON Schemas 2020-12** para `config`, `campus`, `exterior`, `site`, `building`, `floor` y `patch` (más `_defs` compartido).
+- `scripts/validate.ts`: reglas **E001–E020** y **W001, W003–W009**; genera `dist-data/reporte-accesibilidad.md` y `dist-data/validation.json`.
+- `scripts/compile-dataset.ts`: `dist-data/dataset.json` con hash SHA-256 del contenido (estable: no depende de `builtAt`).
+- `pnpm build:single`: un único `index.html` (~73 KB, ~18 KB gzip) con verificación del tope de 4,5 MB.
+- Pantalla mínima: versión de la app y de los datos, huella del dataset, resultado de la validación, integridad en el dispositivo, sedes/bloques/pisos y destinos que requieren asistencia.
+- Pruebas (Vitest): geo, franjas pico (lunes 7:54/7:55/8:10/8:11, sábado 12:05/14:00, domingo 10:00), reglas derivadas, grafo, normalización, **cada código del validador**, dataset real, variante del túnel con acceso alterno, compilador y lint de capas.
+
+### Datos
+
+- `datasetVersion` **0.1.0** (placeholder; coordenadas y salones no reales).
+- **Sede 1:** Bloque **A** (contorno en L, 3 pisos + **azotea** solo por escalera, ascensor, **túnel rebajado** en el Piso 1 con `dz = −1,2` y 6 + 6 escalones hacia el sector Teatro, parqueadero y Sala de Profesores, **sin** acceso alterno) y Bloque **C** (rotado, 3 pisos, **sin ascensor**), unidos por una **pasarela** en el Piso 2.
+- **Sede 2:** Bloque **B** (4 pisos con ascensor; Biblioteca Central y Sala de Profesores) y **Coliseo** (sin letra), unidos por un pasillo cubierto.
+- **Cruces** entre sedes: con semáforo (rampas verificadas), de cebra sin rampas (excluido en modo accesible) y sin semáforo (rampas no verificadas → W003).
+- Franjas pico: L–V 08:00–18:00 horas pares, sábado 08:00/10:00/12:00, domingo sin franjas; ventana −5/+10 min.
+- Validación: **0 errores, 1 advertencia (W003)**. Reporte: 29 destinos, 23 accesibles, **6 requieren asistencia** (Teatro, Sala de Profesores y parqueadero de la Sede 1 por el túnel; Terraza del Bloque A; C301 y C302).

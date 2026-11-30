@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s1.a.p2",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s1.a.p2.n001",
+      "kind": "landing",
+      "at": [40, 10],
+      "landmark": "Frente al ascensor"
+    },
+    {
+      "id": "s1.a.p2.n002",
+      "kind": "landing",
+      "at": [45, 15],
+      "landmark": "Escalera norte"
+    },
+    {
+      "id": "s1.a.p2.n003",
+      "kind": "path",
+      "at": [25, 10]
+    },
+    {
+      "id": "s1.a.p2.n004",
+      "kind": "door",
+      "at": [50, 10],
+      "landmark": "Puerta de la pasarela al Bloque C"
+    },
+    {
+      "id": "s1.a.p2.n010",
+      "kind": "anchor",
+      "at": [10, 4]
+    },
+    {
+      "id": "s1.a.p2.n011",
+      "kind": "anchor",
+      "at": [25, 16]
+    },
+    {
+      "id": "s1.a.p2.n012",
+      "kind": "anchor",
+      "at": [44, 4]
+    }
+  ],
+  "edges": [
+    {
+      "a": "s1.a.p2.n001",
+      "b": "s1.a.p2.n002"
+    },
+    {
+      "a": "s1.a.p2.n001",
+      "b": "s1.a.p2.n003"
+    },
+    {
+      "a": "s1.a.p2.n001",
+      "b": "s1.a.p2.n004"
+    },
+    {
+      "a": "s1.a.p2.n003",
+      "b": "s1.a.p2.n010"
+    },
+    {
+      "a": "s1.a.p2.n003",
+      "b": "s1.a.p2.n011"
+    },
+    {
+      "a": "s1.a.p2.n001",
+      "b": "s1.a.p2.n012"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s1.a.p2.poi-a201",
+      "code": "A201",
+      "name": "Salón A201",
+      "category": "salon",
+      "node": "s1.a.p2.n010",
+      "area": "s1.a.p2.ar-a201"
+    },
+    {
+      "id": "s1.a.p2.poi-a202",
+      "code": "A202",
+      "name": "Salón A202",
+      "category": "salon",
+      "node": "s1.a.p2.n011",
+      "area": "s1.a.p2.ar-a202"
+    },
+    {
+      "id": "s1.a.p2.poi-a204",
+      "code": "A204",
+      "name": "Salón A204",
+      "category": "salon",
+      "node": "s1.a.p2.n012",
+      "area": "s1.a.p2.ar-a204"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s1.a.p2.ar-pasillo",
+      "kind": "corridor",
+      "polygon": [
+        [0, 8],
+        [50, 8],
+        [50, 12],
+        [0, 12]
+      ]
+    },
+    {
+      "id": "s1.a.p2.ar-a201",
+      "kind": "room",
+      "polygon": [
+        [7.5, 1.5],
+        [12.5, 1.5],
+        [12.5, 6.5],
+        [7.5, 6.5]
+      ],
+      "poi": "s1.a.p2.poi-a201"
+    },
+    {
+      "id": "s1.a.p2.ar-a202",
+      "kind": "room",
+      "polygon": [
+        [22.5, 13.5],
+        [27.5, 13.5],
+        [27.5, 18.5],
+        [22.5, 18.5]
+      ],
+      "poi": "s1.a.p2.poi-a202"
+    },
+    {
+      "id": "s1.a.p2.ar-a204",
+      "kind": "room",
+      "polygon": [
+        [41.5, 1.5],
+        [46.5, 1.5],
+        [46.5, 6.5],
+        [41.5, 6.5]
+      ],
+      "poi": "s1.a.p2.poi-a204"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayfinder.unisimon/schemas/patch.schema.json",
+  "title": "wfPatch — paquete de cambio exportado por ?dev=1 (ESQUEMA_DATOS §8)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["wfPatch", "file", "baseDatasetVersion", "ops"],
+  "properties": {
+    "$schema": { "$ref": "_defs.schema.json#/$defs/schemaRef" },
+    "wfPatch": { "const": 1 },
+    "file": {
+      "type": "string",
+      "pattern": "^data/sites/[a-z0-9-]+/buildings/[a-z0-9-]+/floors/[a-z0-9-]+\\.json$"
+    },
+    "baseDatasetVersion": { "$ref": "_defs.schema.json#/$defs/semver" },
+    "author": { "type": "string" },
+    "note": { "type": "string" },
+    "ops": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "setPlan": { "oneOf": [{ "$ref": "floor.schema.json#/$defs/plan" }, { "type": "null" }] },
+        "upsertNodes": { "$ref": "floor.schema.json#/properties/nodes" },
+        "removeNodes": { "type": "array", "items": { "$ref": "_defs.schema.json#/$defs/id" } },
+        "upsertEdges": { "$ref": "floor.schema.json#/properties/edges" },
+        "removeEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["a", "b"],
+            "properties": {
+              "a": { "$ref": "_defs.schema.json#/$defs/id" },
+              "b": { "$ref": "_defs.schema.json#/$defs/id" }
+            }
+          }
+        },
+        "upsertPois": { "$ref": "floor.schema.json#/properties/pois" },
+        "removePois": { "type": "array", "items": { "$ref": "_defs.schema.json#/$defs/id" } },
+        "upsertAreas": { "$ref": "floor.schema.json#/properties/areas" },
+        "removeAreas": { "type": "array", "items": { "$ref": "_defs.schema.json#/$defs/id" } }
+      }
+    }
+  }
+}

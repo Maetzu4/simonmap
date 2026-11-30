@@ -1,0 +1,78 @@
+{
+  "$schema": "../schemas/config.schema.json",
+  "schemaVersion": 1,
+  "datasetVersion": "0.1.0",
+  "speeds": {
+    "standardMps": 1.2,
+    "accessibleMps": 0.8
+  },
+  "costs": {
+    "stairsPerFloorSec": 15,
+    "elevatorWaitSec": 30,
+    "elevatorWaitPeakSec": 90,
+    "elevatorPerFloorSec": 5,
+    "signalizedWaitSec": 45,
+    "uncontrolledPenaltySec": 60
+  },
+  "accessibility": {
+    "maxSlopePct": 8
+  },
+  "peak": {
+    "schedule": [
+      {
+        "days": [1, 2, 3, 4, 5],
+        "times": ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00"]
+      },
+      {
+        "days": [6],
+        "times": ["08:00", "10:00", "12:00"]
+      }
+    ],
+    "beforeMin": 5,
+    "afterMin": 10,
+    "showNotice": true,
+    "timezone": "America/Bogota"
+  },
+  "categories": [
+    {
+      "id": "salon",
+      "label": "Salón"
+    },
+    {
+      "id": "laboratorio",
+      "label": "Laboratorio"
+    },
+    {
+      "id": "biblioteca",
+      "label": "Biblioteca"
+    },
+    {
+      "id": "sala-profesores",
+      "label": "Sala de profesores",
+      "uniquePerSite": true
+    },
+    {
+      "id": "teatro",
+      "label": "Teatro"
+    },
+    {
+      "id": "parqueadero",
+      "label": "Parqueadero"
+    },
+    {
+      "id": "coliseo",
+      "label": "Coliseo"
+    },
+    {
+      "id": "terraza",
+      "label": "Terraza"
+    },
+    {
+      "id": "bienestar",
+      "label": "Bienestar universitario"
+    }
+  ],
+  "embed": {
+    "allowedOrigins": ["https://content.qwestar.ai", "https://app.qwestar.ai"]
+  }
+}

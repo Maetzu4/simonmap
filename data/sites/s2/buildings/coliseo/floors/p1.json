@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s2.coliseo.p1",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s2.coliseo.p1.n001",
+      "kind": "entrance",
+      "at": [10, 0],
+      "landmark": "Entrada del Coliseo"
+    },
+    {
+      "id": "s2.coliseo.p1.n002",
+      "kind": "path",
+      "at": [22, 8]
+    },
+    {
+      "id": "s2.coliseo.p1.n003",
+      "kind": "anchor",
+      "at": [22, 18]
+    },
+    {
+      "id": "s2.coliseo.p1.n004",
+      "kind": "door",
+      "at": [0, 20],
+      "landmark": "Llegada del pasillo cubierto desde el Bloque B"
+    }
+  ],
+  "edges": [
+    {
+      "a": "s2.coliseo.p1.n001",
+      "b": "s2.coliseo.p1.n002"
+    },
+    {
+      "a": "s2.coliseo.p1.n002",
+      "b": "s2.coliseo.p1.n003"
+    },
+    {
+      "a": "s2.coliseo.p1.n004",
+      "b": "s2.coliseo.p1.n003"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s2.coliseo.p1.poi-coliseo",
+      "code": null,
+      "name": "Coliseo",
+      "aliases": ["polideportivo", "cancha"],
+      "category": "coliseo",
+      "node": "s2.coliseo.p1.n003",
+      "area": "s2.coliseo.p1.ar-cancha"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s2.coliseo.p1.ar-cancha",
+      "kind": "room",
+      "polygon": [
+        [5, 5],
+        [40, 5],
+        [40, 30],
+        [5, 30]
+      ],
+      "poi": "s2.coliseo.p1.poi-coliseo"
+    }
+  ]
+}

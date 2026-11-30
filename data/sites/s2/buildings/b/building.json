@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../../schemas/building.schema.json",
+  "id": "s2.b",
+  "name": "Bloque B",
+  "letter": "B",
+  "transform": {
+    "origin": [260, 20],
+    "rotationDeg": 5
+  },
+  "footprint": [
+    [0, 0],
+    [40, 0],
+    [40, 24],
+    [0, 24]
+  ],
+  "defaultAzimuth": 50,
+  "floors": [
+    {
+      "id": "s2.b.p1",
+      "level": 1,
+      "kind": "standard",
+      "label": "Piso 1",
+      "elevation": 0,
+      "height": 3.5
+    },
+    {
+      "id": "s2.b.p2",
+      "level": 2,
+      "kind": "standard",
+      "label": "Piso 2",
+      "elevation": 3.5,
+      "height": 3.5
+    },
+    {
+      "id": "s2.b.p3",
+      "level": 3,
+      "kind": "standard",
+      "label": "Piso 3",
+      "elevation": 7,
+      "height": 3.5
+    },
+    {
+      "id": "s2.b.p4",
+      "level": 4,
+      "kind": "standard",
+      "label": "Piso 4",
+      "elevation": 10.5,
+      "height": 3.5
+    }
+  ],
+  "connectors": [
+    {
+      "id": "s2.b.elv1",
+      "name": "Ascensor del Bloque B",
+      "kind": "elevator",
+      "stops": ["s2.b.p1.n003", "s2.b.p2.n003", "s2.b.p3.n003", "s2.b.p4.n003"]
+    },
+    {
+      "id": "s2.b.stx1",
+      "name": "Escalera del Bloque B",
+      "kind": "stairs",
+      "stops": ["s2.b.p1.n004", "s2.b.p2.n004", "s2.b.p3.n004", "s2.b.p4.n004"]
+    }
+  ],
+  "assistance": {
+    "node": "s2.b.p1.n006",
+    "label": "Recepción Bloque B"
+  }
+}

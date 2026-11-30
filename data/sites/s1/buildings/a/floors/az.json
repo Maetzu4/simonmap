@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s1.a.az",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s1.a.az.n001",
+      "kind": "landing",
+      "at": [45, 15],
+      "landmark": "Salida de la escalera a la azotea"
+    },
+    {
+      "id": "s1.a.az.n002",
+      "kind": "path",
+      "at": [35, 10]
+    },
+    {
+      "id": "s1.a.az.n010",
+      "kind": "anchor",
+      "at": [20, 10]
+    }
+  ],
+  "edges": [
+    {
+      "a": "s1.a.az.n001",
+      "b": "s1.a.az.n002"
+    },
+    {
+      "a": "s1.a.az.n002",
+      "b": "s1.a.az.n010"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s1.a.az.poi-terraza",
+      "code": null,
+      "name": "Terraza Bloque A",
+      "aliases": ["azotea", "terraza"],
+      "category": "terraza",
+      "node": "s1.a.az.n010",
+      "area": "s1.a.az.ar-terraza"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s1.a.az.ar-terraza",
+      "kind": "terrace",
+      "polygon": [
+        [0, 0],
+        [50, 0],
+        [50, 20],
+        [0, 20]
+      ],
+      "poi": "s1.a.az.poi-terraza"
+    }
+  ]
+}

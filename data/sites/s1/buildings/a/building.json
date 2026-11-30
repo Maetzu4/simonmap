@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../../../schemas/building.schema.json",
+  "id": "s1.a",
+  "name": "Bloque A",
+  "letter": "A",
+  "transform": {
+    "origin": [40, 40],
+    "rotationDeg": 0
+  },
+  "footprint": [
+    [0, 0],
+    [50, 0],
+    [50, 20],
+    [30, 20],
+    [30, 45],
+    [0, 45]
+  ],
+  "defaultAzimuth": 45,
+  "floors": [
+    {
+      "id": "s1.a.p1",
+      "level": 1,
+      "kind": "standard",
+      "label": "Piso 1",
+      "elevation": 0,
+      "height": 3.5
+    },
+    {
+      "id": "s1.a.p2",
+      "level": 2,
+      "kind": "standard",
+      "label": "Piso 2",
+      "elevation": 3.5,
+      "height": 3.5
+    },
+    {
+      "id": "s1.a.p3",
+      "level": 3,
+      "kind": "standard",
+      "label": "Piso 3",
+      "elevation": 7,
+      "height": 3.5
+    },
+    {
+      "id": "s1.a.az",
+      "level": 4,
+      "kind": "roof",
+      "label": "Azotea",
+      "elevation": 10.5,
+      "height": 0
+    }
+  ],
+  "connectors": [
+    {
+      "id": "s1.a.elv1",
+      "name": "Ascensor del Bloque A",
+      "kind": "elevator",
+      "stops": ["s1.a.p1.n004", "s1.a.p2.n001", "s1.a.p3.n001"]
+    },
+    {
+      "id": "s1.a.stx1",
+      "name": "Escalera norte",
+      "kind": "stairs",
+      "stops": ["s1.a.p1.n005", "s1.a.p2.n002", "s1.a.p3.n002", "s1.a.az.n001"]
+    }
+  ],
+  "assistance": {
+    "node": "s1.a.p1.n003",
+    "label": "Portería Bloque A"
+  }
+}

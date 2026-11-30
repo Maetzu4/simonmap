@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayfinder.unisimon/schemas/site.schema.json",
+  "title": "site.json — sede: geocerca, bloques, pasarelas y origen por defecto",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "shortName", "geofence", "buildings", "defaultOrigin", "links"],
+  "properties": {
+    "$schema": { "$ref": "_defs.schema.json#/$defs/schemaRef" },
+    "id": { "$ref": "_defs.schema.json#/$defs/id" },
+    "name": { "type": "string", "minLength": 1 },
+    "shortName": { "type": "string", "minLength": 1 },
+    "geofence": {
+      "type": "array",
+      "items": { "$ref": "_defs.schema.json#/$defs/latLon" },
+      "minItems": 3
+    },
+    "buildings": {
+      "type": "array",
+      "items": { "$ref": "_defs.schema.json#/$defs/id" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "defaultOrigin": { "$ref": "_defs.schema.json#/$defs/id" },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "kind", "a", "b"],
+        "properties": {
+          "id": { "$ref": "_defs.schema.json#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["bridge", "walkway"] },
+          "a": { "$ref": "_defs.schema.json#/$defs/id" },
+          "b": { "$ref": "_defs.schema.json#/$defs/id" },
+          "via": { "type": "array", "items": { "$ref": "_defs.schema.json#/$defs/vec2" } },
+          "steps": { "$ref": "_defs.schema.json#/$defs/steps" },
+          "slopePct": { "type": "number", "minimum": 0 },
+          "covered": { "type": "boolean" },
+          "accessible": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../../../../schemas/floor.schema.json",
+  "id": "s1.c.p2",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "s1.c.p2.n001",
+      "kind": "door",
+      "at": [0, 10],
+      "landmark": "Llegada de la pasarela desde el Bloque A"
+    },
+    {
+      "id": "s1.c.p2.n002",
+      "kind": "landing",
+      "at": [26, 18],
+      "landmark": "Escalera del Bloque C"
+    },
+    {
+      "id": "s1.c.p2.n003",
+      "kind": "path",
+      "at": [15, 10]
+    },
+    {
+      "id": "s1.c.p2.n010",
+      "kind": "anchor",
+      "at": [5, 16]
+    },
+    {
+      "id": "s1.c.p2.n011",
+      "kind": "anchor",
+      "at": [24, 4]
+    }
+  ],
+  "edges": [
+    {
+      "a": "s1.c.p2.n003",
+      "b": "s1.c.p2.n002"
+    },
+    {
+      "a": "s1.c.p2.n001",
+      "b": "s1.c.p2.n003"
+    },
+    {
+      "a": "s1.c.p2.n003",
+      "b": "s1.c.p2.n010"
+    },
+    {
+      "a": "s1.c.p2.n003",
+      "b": "s1.c.p2.n011"
+    }
+  ],
+  "pois": [
+    {
+      "id": "s1.c.p2.poi-c201",
+      "code": "C201",
+      "name": "Salón C201",
+      "category": "salon",
+      "node": "s1.c.p2.n010",
+      "area": "s1.c.p2.ar-c201"
+    },
+    {
+      "id": "s1.c.p2.poi-c202",
+      "code": "C202",
+      "name": "Salón C202",
+      "category": "salon",
+      "node": "s1.c.p2.n011",
+      "area": "s1.c.p2.ar-c202"
+    }
+  ],
+  "areas": [
+    {
+      "id": "s1.c.p2.ar-pasillo",
+      "kind": "corridor",
+      "polygon": [
+        [0, 8],
+        [30, 8],
+        [30, 12],
+        [0, 12]
+      ]
+    },
+    {
+      "id": "s1.c.p2.ar-c201",
+      "kind": "room",
+      "polygon": [
+        [2.5, 13.5],
+        [7.5, 13.5],
+        [7.5, 18.5],
+        [2.5, 18.5]
+      ],
+      "poi": "s1.c.p2.poi-c201"
+    },
+    {
+      "id": "s1.c.p2.ar-c202",
+      "kind": "room",
+      "polygon": [
+        [21.5, 1.5],
+        [26.5, 1.5],
+        [26.5, 6.5],
+        [21.5, 6.5]
+      ],
+      "poi": "s1.c.p2.poi-c202"
+    }
+  ]
+}

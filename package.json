@@ -1,0 +1,62 @@
+{
+  "name": "wayfinder-unisimon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WayFinder Unisimón — navegación peatonal interior y exterior, Sede 1 y Sede 2",
+  "scripts": {
+    "dev": "pnpm compile && vite",
+    "validate": "tsx scripts/validate.ts",
+    "compile": "tsx scripts/compile-dataset.ts",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:single": "pnpm validate && pnpm compile && cross-env BUILD_TARGET=single vite build && tsx scripts/check-size.ts",
+    "build": "pnpm build:single",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --max-warnings=0",
+      "prettier --check"
+    ],
+    "*.{json,md,css,html}": [
+      "prettier --check"
+    ]
+  },
+  "packageManager": "pnpm@10.28.0",
+  "dependencies": {
+    "@preact/signals": "^2.11.4",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "simple-git-hooks": "^2.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "simple-git-hooks"
+    ]
+  }
+}

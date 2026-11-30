@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayfinder.unisimon/schemas/exterior.schema.json",
+  "title": "exterior.json — grafo peatonal urbano y portales",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nodes", "edges"],
+  "properties": {
+    "$schema": { "$ref": "_defs.schema.json#/$defs/schemaRef" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at"],
+        "properties": {
+          "id": { "$ref": "_defs.schema.json#/$defs/id" },
+          "at": { "$ref": "_defs.schema.json#/$defs/vec2" },
+          "landmark": { "type": "string" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["a", "b"],
+        "properties": {
+          "a": { "$ref": "_defs.schema.json#/$defs/id" },
+          "b": { "$ref": "_defs.schema.json#/$defs/id" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["sidewalk", "crossing", "path"] },
+          "crossing": { "enum": ["signalized", "zebra", "uncontrolled"] },
+          "curbRamps": { "type": ["boolean", "null"] },
+          "steps": { "$ref": "_defs.schema.json#/$defs/steps" },
+          "slopePct": { "type": "number", "minimum": 0 },
+          "covered": { "type": "boolean" },
+          "riskOnRain": { "type": "boolean" },
+          "oneway": { "type": "boolean" },
+          "accessible": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

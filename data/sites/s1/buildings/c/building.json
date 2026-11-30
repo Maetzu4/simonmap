@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../../schemas/building.schema.json",
+  "id": "s1.c",
+  "name": "Bloque C",
+  "letter": "C",
+  "transform": {
+    "origin": [100, 40],
+    "rotationDeg": -8
+  },
+  "footprint": [
+    [0, 0],
+    [30, 0],
+    [30, 22],
+    [0, 22]
+  ],
+  "defaultAzimuth": 37,
+  "floors": [
+    {
+      "id": "s1.c.p1",
+      "level": 1,
+      "kind": "standard",
+      "label": "Piso 1",
+      "elevation": 0,
+      "height": 3.5
+    },
+    {
+      "id": "s1.c.p2",
+      "level": 2,
+      "kind": "standard",
+      "label": "Piso 2",
+      "elevation": 3.5,
+      "height": 3.5
+    },
+    {
+      "id": "s1.c.p3",
+      "level": 3,
+      "kind": "standard",
+      "label": "Piso 3",
+      "elevation": 7,
+      "height": 3.5
+    }
+  ],
+  "connectors": [
+    {
+      "id": "s1.c.stx1",
+      "name": "Escalera del Bloque C",
+      "kind": "stairs",
+      "stops": ["s1.c.p1.n002", "s1.c.p2.n002", "s1.c.p3.n002"]
+    }
+  ],
+  "assistance": {
+    "node": "s1.c.p1.n004",
+    "label": "Portería Bloque C"
+  }
+}

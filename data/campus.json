@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/campus.schema.json",
+  "id": "unisimon",
+  "name": "Universidad Simón Bolívar · Barranquilla",
+  "origin": {
+    "lat": 10.9935,
+    "lon": -74.7905
+  },
+  "sites": ["s1", "s2"],
+  "basemap": "assets/urban/basemap.json",
+  "attribution": "Mapa base placeholder dibujado a mano (sin datos de OpenStreetMap)."
+}

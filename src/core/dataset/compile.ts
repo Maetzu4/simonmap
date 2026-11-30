@@ -30,6 +30,13 @@ export function stableStringify(value: unknown): string {
   return JSON.stringify(value);
 }
 
+/** Drops the editor-only "$schema" key from a source object. */
+function stripSchema<T extends object>(obj: T): T {
+  const copy = { ...obj } as Record<string, unknown>;
+  delete copy.$schema;
+  return copy as T;
+}
+
 export function compileDataset(src: SourceBundle, opts: CompileOptions): Dataset {
   const { nodes, edges } = normalizeGraph(src);
   const categories = new Map(src.config.data.categories.map((c) => [c.id, c.label]));
@@ -57,7 +64,7 @@ export function compileDataset(src: SourceBundle, opts: CompileOptions): Dataset
       })),
     });
     for (const b of s.buildings) {
-      const { floors: floorRefs, ...rest } = b.data;
+      const { floors: floorRefs, ...rest } = stripSchema(b.data);
       buildings.push({ ...rest, siteId: sd.id, floorIds: floorRefs.map((f) => f.id) });
       // Ascending order of building.floors[], not file order.
       for (const ref of floorRefs) {
@@ -104,8 +111,8 @@ export function compileDataset(src: SourceBundle, opts: CompileOptions): Dataset
   });
 
   const body = {
-    config: src.config.data,
-    campus: src.campus.data,
+    config: stripSchema(src.config.data),
+    campus: stripSchema(src.campus.data),
     sites,
     buildings,
     floors,

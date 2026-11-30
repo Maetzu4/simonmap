@@ -4,7 +4,7 @@ Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en
 
 ## [0.1.0] — 2026-11-30 · Fase 0
 
-Publicado en Qwestar (borrador, pieza `q3pvffgf4q`): **App 0.1.0 · Datos 0.1.0**.
+Publicado en Qwestar (borrador, pieza `q3pvffgf4q`, revisión `60350a10`): **App 0.1.0 · Datos 0.1.0**. Subido con `pnpm pack:qwestar` (D-22).
 
 ### App
 
@@ -16,6 +16,8 @@ Publicado en Qwestar (borrador, pieza `q3pvffgf4q`): **App 0.1.0 · Datos 0.1.0*
 - `scripts/validate.ts`: reglas **E001–E020** y **W001, W003–W009**; genera `dist-data/reporte-accesibilidad.md` y `dist-data/validation.json`.
 - `scripts/compile-dataset.ts`: `dist-data/dataset.json` con hash SHA-256 del contenido (estable: no depende de `builtAt`).
 - `pnpm build:single`: un único `index.html` (~73 KB, ~18 KB gzip) con verificación del tope de 4,5 MB.
+- `pnpm pack:qwestar`: el mismo build comprimido en un HTML autoextraíble (~25 KB) para subirlo por MCP (D-22).
+- El dataset compilado ya no arrastra las claves `$schema` del editor.
 - Pantalla mínima: versión de la app y de los datos, huella del dataset, resultado de la validación, integridad en el dispositivo, sedes/bloques/pisos y destinos que requieren asistencia.
 - Pruebas (Vitest): geo, franjas pico (lunes 7:54/7:55/8:10/8:11, sábado 12:05/14:00, domingo 10:00), reglas derivadas, grafo, normalización, **cada código del validador**, dataset real, variante del túnel con acceso alterno, compilador y lint de capas.
 

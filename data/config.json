@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/config.schema.json",
   "schemaVersion": 1,
-  "datasetVersion": "0.1.0",
+  "datasetVersion": "0.1.1",
   "speeds": {
     "standardMps": 1.2,
     "accessibleMps": 0.8
@@ -73,6 +73,6 @@
     }
   ],
   "embed": {
-    "allowedOrigins": ["https://content.qwestar.ai", "https://app.qwestar.ai"]
+    "allowedOrigins": []
   }
 }

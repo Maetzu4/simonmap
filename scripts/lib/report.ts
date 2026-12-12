@@ -20,7 +20,7 @@ export function renderAccessibilityReport(
   const ok = reach.pois.filter((p) => p.status === 'accessible');
   const help = reach.pois.filter((p) => p.status !== 'accessible');
   const lines: string[] = [
-    '# Reporte de accesibilidad — WayFinder Unisimón',
+    '# Reporte de accesibilidad — SimónMap',
     '',
     `> Generado por \`pnpm validate\` · datos \`${meta.datasetVersion}\` · ${meta.generatedAt}`,
     '> Archivo generado: no se edita a mano. Calculado desde la entrada principal (`defaultOrigin`) de cada sede en modo accesible (sin escaleras, sin escalones, pendiente ≤ máximo y cruces sin rampa excluidos).',

@@ -1,4 +1,5 @@
-// Verifies the single-file build stays under the Qwestar budget (ARQUITECTURA.md §13.2: ≤ 4,5 MB).
+// Verifies the single-file build stays under its budget (ARQUITECTURA.md §13.2: ≤ 4,5 MB), so it
+// loads fast on the reference phone when published as a Claude artifact (D-24).
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

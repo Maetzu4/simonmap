@@ -2,13 +2,14 @@
 import { render } from 'preact';
 import datasetJson from '../../dist-data/dataset.json';
 import validationJson from '../../dist-data/validation.json';
-import { checkIntegrity, type Dataset, type ValidationSummary } from '../core/dataset/index';
+import { checkIntegrity, loadDataset, type ValidationSummary } from '../core/index';
 import { AppShell } from '../ui/app-shell';
 import '../ui/styles.css';
-import { appState } from './store';
+import { createController } from './controller';
+import { appState, consoleState } from './store';
 import { readUrlParams } from './url-params';
 
-const dataset = datasetJson as unknown as Dataset;
+const dataset = loadDataset(datasetJson);
 const params = readUrlParams(window.location.search, window.location.hash);
 
 appState.value = {
@@ -20,5 +21,6 @@ appState.value = {
   embed: params.embed,
 };
 
+const ctl = createController(dataset, consoleState);
 const root = document.getElementById('app');
-if (root) render(<AppShell state={appState} />, root);
+if (root) render(<AppShell model={appState} state={consoleState} ctl={ctl} />, root);

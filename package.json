@@ -1,9 +1,9 @@
 {
   "name": "wayfinder-unisimon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "WayFinder Unisimón — navegación peatonal interior y exterior, Sede 1 y Sede 2",
+  "description": "SimónMap — navegación peatonal interior y exterior, Universidad Simón Bolívar (Sede 1 y Sede 2)",
   "scripts": {
     "dev": "pnpm compile && vite",
     "validate": "tsx scripts/validate.ts",
@@ -15,8 +15,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build:single": "pnpm validate && pnpm compile && cross-env BUILD_TARGET=single vite build && tsx scripts/check-size.ts",
     "build": "pnpm build:single",
-    "prepare": "simple-git-hooks",
-    "pack:qwestar": "tsx scripts/pack-single.ts"
+    "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"

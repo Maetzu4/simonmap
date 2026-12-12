@@ -1,6 +1,29 @@
-# Changelog — WayFinder Unisimón
+# Changelog — SimónMap
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
+
+## [0.2.0] — 2026-12-12 · Fase 1
+
+Publicado como artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.2.0 · Datos 0.1.1**.
+
+### App
+
+- **Nombre:** el producto pasa a llamarse **SimónMap** (D-23). Se mantienen `wfPatch`, `wf:*`, `wayfinder-src-vX.Y.Z.zip` y el nombre del repositorio.
+- **Despliegue:** el destino `single` se publica como artefacto de Claude en cada entrega, sin Qwestar (D-24). Se retiró `pnpm pack:qwestar`. Actualizados ARQUITECTURA §13 (v1.3), REGLAS §7.5 y §11 (v1.3) y DECISIONES (D-14, D-18, D-21 y D-22 reemplazadas).
+- **`core/` completo (F1):**
+  - `dataset`: `loadDataset` con `DatasetLoadError`; índices por ID, bloque, piso, categoría, letra, código y nivel.
+  - `geo`: inversa afín, `calibratePlan` y cadena GEO → SITE → BUILDING → IMAGEN.
+  - `graph`: grafos `standard` y `accessible`; conectores expandidos entre todo par de paradas (la espera se cobra una vez por abordaje).
+  - `routing`: A* con costo en segundos (1,2 / 0,8 m/s), escalera por piso, ascensor con espera de pico (nunca bloqueado), preferencia por cruce semaforizado, y los 5 casos de respaldo accesible de §8.3 (D-25).
+  - `steps`: tramos `walk`, `vertical`, `link`, `exit`, `outdoor`, `cross`, `enter`, `arrive`, `assist`; izquierda/derecha; «Sube/Baja N escalones» según `dz`; aviso de ascensor en hora pico; plantillas en `templates.es.ts`.
+  - `search`: parser estricto (`A204`, `A1204`, `A2`, `A`, `204`, `A299` con ayuda), nombre/alias/categoría sin tildes, nombres repetidos entre sedes ordenados por sede de origen, ranking con ruta jerárquica.
+  - Errores tipados: `UnknownId`, `RouteNotFound`, `AmbiguousQuery`, `DatasetLoadError`.
+- **Consola de prueba:** buscador, origen (sedes y lugares), modo estándar/accesible, hora de salida (ahora u otra hora con atajos de pico), checklist con `aria-current="step"`, alerta de asistencia persistente y panel plegable con el estado de los datos. Tema claro/oscuro y objetivos de 44 px.
+- Pruebas: 133 (61 nuevas para `core/` según REGLAS §6). Build `single`: ~105 KB (~29 KB gzip).
+
+### Datos
+
+- `datasetVersion` **0.1.1**: `config.embed.allowedOrigins` queda vacío (eran los orígenes de Qwestar). Sin cambios de geometría ni de POIs.
 
 ## [0.1.0] — 2026-11-30 · Fase 0
 

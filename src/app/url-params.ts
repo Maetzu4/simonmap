@@ -1,5 +1,6 @@
 // URL contract v1 (ARQUITECTURA.md §11.1). F0 reads only what the minimal screen needs.
-// Hash fallback: Qwestar's iframe may not forward the query string; query wins over hash.
+// Hash fallback for hosts that drop the query string; query wins over hash. Claude artifacts only
+// pass a plain #name, so this contract applies to the pwa target and WebViews (ARQUITECTURA §13.3).
 
 export interface UrlParams {
   embed: boolean;

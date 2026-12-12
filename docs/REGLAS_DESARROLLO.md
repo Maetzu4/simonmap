@@ -1,6 +1,6 @@
-# WayFinder Unisimón — Reglas de desarrollo
+# SimónMap — Reglas de desarrollo
 
-> **Versión del documento:** 1.2 · 2026-11-30
+> **Versión del documento:** 1.3 · 2026-12-12 (producto renombrado a SimónMap, D-23; publicación como artefacto de Claude, D-24)
 > **Audiencia:** desarrolladores humanos **y Claude** (vía Proyecto de Claude). Si hay conflicto, este documento manda sobre la costumbre y `ARQUITECTURA.md` manda sobre este.
 
 ---
@@ -94,9 +94,9 @@
 - **Dónde vive cada cosa** (`ARQUITECTURA.md §5.1`):
   - el **paquete `wayfinder-src-vX.Y.Z.zip`** es la fuente de verdad del código y los datos;
   - el **espacio de trabajo de Claude** es temporal y propio de cada conversación;
-  - **Qwestar** es solo el **destino de publicación** (piezas HTML);
+  - el **artefacto de Claude** es solo el **destino de publicación** (build `single`);
   - el **Proyecto de Claude** guarda estos documentos como contexto.
-- **Claude edita sobre lo que ve.** Antes de cambiar un archivo, Claude lee su versión actual en el espacio de trabajo restaurado desde el último `.zip`. Si el espacio no tiene el código, **pide el `.zip`** antes de proponer el cambio. Nunca reconstruye un archivo de memoria ni a partir de la pieza compilada de Qwestar.
+- **Claude edita sobre lo que ve.** Antes de cambiar un archivo, Claude lee su versión actual en el espacio de trabajo restaurado desde el último `.zip`. Si el espacio no tiene el código, **pide el `.zip`** antes de proponer el cambio. Nunca reconstruye un archivo de memoria ni a partir del build publicado en el artefacto.
 - **Cambios mínimos.** Claude solo toca los archivos necesarios y **lo declara de antemano**.
 - **Sin reestructuraciones no pedidas.** Si Claude detecta que algo debería reorganizarse, lo **propone** aparte, sin mezclarlo con el cambio solicitado.
 
@@ -129,35 +129,36 @@ Infraestructura entrega plano → se guarda en assets/plans/... → ?dev=1: cali
 **Reglas del flujo:**
 - Un `wfPatch` por mensaje y por archivo. Si son varios pisos, se envían varios paquetes.
 - Si el `baseDatasetVersion` del parche no coincide con la versión actual, Claude lo señala y pide confirmar antes de integrar.
-- Si el portapapeles está bloqueado (app dentro de un iframe), el parche se descarga como `.json` y se adjunta al chat.
+- Si el portapapeles está bloqueado (app dentro de un marco aislado, como un artefacto de Claude), el parche se copia con el botón Copiar o desde el textarea seleccionable; fuera del artefacto también puede descargarse como `.json` y adjuntarse al chat.
 
-### 7.5 Flujo de publicación en Qwestar (destino B)
+### 7.5 Flujo de publicación como artefacto de Claude (destino B)
 
 ```
 pnpm validate && pnpm test → pnpm build:single (verifica tope ≤ 4,5 MB)
-→ Claude sube el index.html a la pieza "WayFinder Unisimón" (reemplazando la existente; el enlace no cambia)
-→ Claude entrega el enlace de revisión del Studio → una persona revisa y publica manualmente
+→ Claude publica dist/index.html en el artefacto "SimónMap" (republica el mismo; el enlace no cambia)
+→ Claude entrega el enlace del artefacto junto con el .zip de la entrega
 ```
 
 **Reglas:**
-- **Claude nunca publica.** Solo crea o reemplaza la pieza en borrador; publicar es una acción humana en el Studio de Qwestar.
-- Se reemplaza **siempre la misma pieza** (mismo `pieceId`), para que el enlace compartido y el `embedUrl` de la app oficial no cambien. El `pieceId` se anota en `docs/DECISIONES.md`.
-- Siempre se sube el build completo. La edición por fragmentos en Qwestar (buscar/reemplazar) **no se usa** para cambios de código o datos, porque desincroniza la pieza del código fuente. Solo se admite para un texto urgente, y debe replicarse en el código fuente (y en el siguiente `.zip`) el mismo día.
-- Cada subida anota en `CHANGELOG.md` la versión de la app y la de los datos.
+- **Claude publica el artefacto al cierre de cada entrega** (D-24). Siempre republica **el mismo artefacto** (mismo `slug`, anotado en `docs/DECISIONES.md`) para que el enlace no cambie.
+- El artefacto nace **privado** para su dueño. Compartirlo con otras personas, con la organización o con un enlace público lo decide el dueño desde claude.ai; Claude no puede cambiar la visibilidad.
+- Si la herramienta de artefactos no está disponible en la sesión, Claude envía `dist/index.html` como archivo descargable (HTML autocontenido) en lugar del enlace.
+- Siempre se publica el build completo. La edición por fragmentos del artefacto **no se usa** para cambios de código o datos, porque desincroniza lo publicado del código fuente. Solo se admite para un texto urgente, y debe replicarse en el código fuente (y en el siguiente `.zip`) el mismo día.
+- Cada publicación anota en `CHANGELOG.md` la versión de la app y la de los datos.
 
 ### 7.6 Protocolo de conversación (sin repositorio externo)
 
 **Al empezar una conversación de trabajo:**
 1. El responsable adjunta el último `wayfinder-src-vX.Y.Z.zip`. En la primera conversación de la Fase 0 no hay paquete y se parte de cero.
 2. Claude lo descomprime en una carpeta nueva y comprueba que `git log` y `CHANGELOG.md` coincidan con la versión indicada. Luego ejecuta `pnpm install && pnpm validate && pnpm test`.
-3. Si algo no coincide (versión distinta a la de la pieza publicada en Qwestar, pruebas en rojo), Claude lo informa **antes** de hacer cambios.
+3. Si algo no coincide (versión distinta a la del artefacto publicado, pruebas en rojo), Claude lo informa **antes** de hacer cambios.
 
 **Al cerrar cada entrega:**
 1. `pnpm validate && pnpm test && pnpm build:single` en verde.
 2. `git commit` local con el mensaje de la entrega (el historial viaja dentro del `.zip`).
-3. Subida a Qwestar (§7.5) y enlace de revisión.
-4. Claude genera `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/` ni `dist/`) y **lo envía como archivo en el chat**, junto con el enlace de revisión y la entrada de `CHANGELOG.md`.
-5. El responsable guarda el `.zip`. **Una entrega no se considera completa sin el `.zip` enviado.**
+3. Publicación del artefacto (§7.5) y su enlace.
+4. Claude genera `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/` ni `dist/`) y **lo envía como archivo en el chat**, junto con el enlace del artefacto y la entrada de `CHANGELOG.md`.
+5. El responsable guarda el `.zip`. **Una entrega no se considera completa sin el `.zip` enviado y el artefacto publicado.**
 
 Si una conversación se interrumpe a mitad de una entrega, el trabajo no empaquetado se pierde. Por eso las entregas son pequeñas y frecuentes: como mínimo una por cada criterio de salida de fase.
 
@@ -186,12 +187,14 @@ Si una conversación se interrumpe a mitad de una entrega, el trabajo no empaque
 | **F5** | Escena urbana y coreografía van Wijk | Salir, cruzar y entrar en una sola transición sin cortes |
 | **F6** | UI: buscador, origen, checklist, alertas, "Me perdí", contrato de URL | 5 estudiantes completan una ruta sin explicación previa |
 | **F7** | `location/`: permisos, geocercas, simulador | Los tres estados de permiso cubiertos; pruebas con trayectos simulados en verde |
-| **F8** | Destinos `pwa` y `single`, modo `embed`, puente `postMessage`, respaldo por hash | Pieza en Qwestar (borrador) ≤ 4,5 MB; con la pieza abierta, ruta completa en modo avión; funciona dentro de un WebView de prueba; el build `pwa` pasa la auditoría de instalabilidad en local |
+| **F8** | Destinos `pwa` y `single`, modo `embed`, puente `postMessage`, respaldo por hash | Artefacto publicado ≤ 4,5 MB; con el artefacto abierto, ruta completa en modo avión; funciona dentro de un WebView de prueba; el build `pwa` pasa la auditoría de instalabilidad en local |
 | **F9** | Prueba de campo y auditoría de accesibilidad | Recorrido real cronometrado; revisión con lector de pantalla; presupuestos de §14 cumplidos |
 
 ---
 
 ## 10. Checklist de arranque de la Fase 0
+
+> Registro histórico de F0. La publicación en Qwestar fue reemplazada por el artefacto de Claude (D-24).
 
 - [x] Cerrar Q1–Q9 y R1–R4 (2026-11-30)
 - [x] Confirmar S1: quién guarda el paquete `.zip` y dónde *(2026-11-30: lo guarda el responsable del proyecto y lo adjunta al iniciar cada conversación)*
@@ -221,6 +224,7 @@ Si una conversación se interrumpe a mitad de una entrega, el trabajo no empaque
 - Escribir longitudes o costos a mano en los datos.
 - Activar un dataset nuevo en medio de una ruta.
 - Mezclar en un mismo cambio una refactorización no pedida con el cambio solicitado.
-- Que Claude publique una pieza en Qwestar o la marque como pública (la publicación es siempre humana).
-- Cambiar código o datos editando la pieza de Qwestar directamente en lugar del código fuente.
+- Cambiar código o datos editando el artefacto publicado directamente en lugar del código fuente.
+- Publicar en un artefacto distinto del registrado en `docs/DECISIONES.md` (el enlace debe ser estable).
+- Cerrar una entrega sin publicar el artefacto (o, sin herramienta de artefactos, sin enviar `dist/index.html`).
 - Cerrar una entrega sin enviar el paquete `.zip` actualizado.

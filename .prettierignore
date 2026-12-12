@@ -4,4 +4,3 @@ dist-data
 pnpm-lock.yaml
 *.zip
 docs
-dist-pack

@@ -1,6 +1,6 @@
-# WayFinder Unisimón
+# SimónMap
 
-Navegación peatonal interior y exterior, mobile-first y offline-first, para la Sede 1 y la Sede 2 de la Universidad Simón Bolívar (Barranquilla).
+Navegación peatonal interior y exterior, mobile-first y offline-first, para la Sede 1 y la Sede 2 de la Universidad Simón Bolívar (Barranquilla). Antes se llamaba «WayFinder Unisimón»; los identificadores técnicos (`wfPatch`, eventos `wf:*`, paquete `wayfinder-src-vX.Y.Z.zip`, nombre del repositorio) se mantienen (D-23).
 
 Documentación: `docs/ARQUITECTURA.md`, `docs/ESQUEMA_DATOS.md`, `docs/REGLAS_DESARROLLO.md` (v1.2), `docs/DECISIONES.md` y `CHANGELOG.md`.
 
@@ -14,11 +14,11 @@ pnpm test           # Vitest
 pnpm lint           # ESLint (incluye el lint de capas)
 pnpm typecheck      # tsc (y: tsc -p src/core/tsconfig.json para core/ sin DOM)
 pnpm dev            # servidor local
-pnpm build:single   # dist/index.html único (tope 4,5 MB) para Qwestar
+pnpm build:single   # dist/index.html único (tope 4,5 MB), se publica como artefacto de Claude
 ```
 
 ## Reglas rápidas
 
 - Se editan solo los archivos de `data/`; `dist-data/` y `dist/` son generados.
 - `core/` es TypeScript puro, sin DOM; el reloj y la ubicación se inyectan.
-- Cada entrega cierra con `pnpm validate && pnpm test && pnpm build:single`, commit local, subida a Qwestar (pieza `q3pvffgf4q`) y el paquete `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/` ni `dist/`).
+- Cada entrega cierra con `pnpm validate && pnpm test && pnpm build:single`, commit local, publicación de `dist/index.html` como artefacto de Claude (mismo artefacto en cada entrega, ver `docs/DECISIONES.md`) y el paquete `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/` ni `dist/`).

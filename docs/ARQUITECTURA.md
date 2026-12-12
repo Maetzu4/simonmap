@@ -1,14 +1,14 @@
-# WayFinder Unisimón — Arquitectura
+# SimónMap — Arquitectura
 
-> **Versión del documento:** 1.2 · 2026-11-30
-> **Estado:** planificación cerrada (Q1–Q9 y R1–R4). Lista para la Fase 0. Solo queda la confirmación operativa S1 de §15.
+> **Versión del documento:** 1.3 · 2026-12-12
+> **Estado:** F0 entregada (v0.1.0) y F1 entregada (v0.2.0). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
 
 ## 1. Propósito y alcance
 
-WayFinder Unisimón es una aplicación web progresiva (PWA) offline-first y mobile-first que guía a estudiantes **dentro** de los bloques de la Universidad Simón Bolívar (Barranquilla) y **entre** sedes por la calle.
+**SimónMap** (antes «WayFinder Unisimón») es una aplicación web progresiva (PWA) offline-first y mobile-first que guía a estudiantes **dentro** de los bloques de la Universidad Simón Bolívar (Barranquilla) y **entre** sedes por la calle.
 
 **MVP:** **Sede 1 y Sede 2** (las dos más grandes), con un número irregular de bloques y pisos, que permiten validar la mecánica completa:
 
@@ -156,10 +156,10 @@ wayfinder-unisimon/
 |---|---|---|
 | **Espacio de trabajo de Claude** | Donde se edita, compila y prueba el código | ❌ **No.** Cada conversación tiene su propio espacio, que no se comparte con otras |
 | **Paquete de código `wayfinder-src-vX.Y.Z.zip`** | Todo el proyecto (incluido el historial `git` local) | ✅ Sí. Es la **fuente de verdad** y lo guarda el responsable del proyecto |
-| **Pieza en Qwestar** | El build `single` publicado en borrador | ✅ Sí, pero es un **resultado compilado**: no sirve para reconstruir el código |
+| **Artefacto de Claude** | El build `single` publicado (privado hasta que su dueño lo comparta) | ✅ Sí, pero es un **resultado compilado**: no sirve para reconstruir el código |
 | **Proyecto de Claude** | Estos documentos como contexto | ✅ Sí |
 
-**Consecuencia:** al final de **cada entrega**, Claude envía el paquete `.zip` actualizado junto con el enlace de revisión de Qwestar. Al empezar una conversación nueva, se adjunta el último `.zip` y Claude lo restaura antes de tocar nada (protocolo en `REGLAS_DESARROLLO.md §7.6`). Sin ese paquete, el trabajo de una conversación no se puede continuar en otra.
+**Consecuencia:** al final de **cada entrega**, Claude envía el paquete `.zip` actualizado junto con el enlace del artefacto publicado. Al empezar una conversación nueva, se adjunta el último `.zip` y Claude lo restaura antes de tocar nada (protocolo en `REGLAS_DESARROLLO.md §7.6`). Sin ese paquete, el trabajo de una conversación no se puede continuar en otra.
 
 ---
 
@@ -427,7 +427,7 @@ Abrir → "¿A dónde vas?" (buscador)                         ← jamás se pid
 
 Los parámetros desconocidos se ignoran. Cambiar el significado de un parámetro exige subir `v`. También se acepta la forma `?dev=true` como alias de `dev=1`, por compatibilidad.
 
-**Respaldo por hash:** los mismos parámetros se aceptan en el fragmento (`#to=A204&mode=acc`). Algunos reproductores que incrustan la app en un iframe (como Qwestar) no reenvían la query string de la página exterior. Si hay ambos, la query string tiene prioridad.
+**Respaldo por hash:** los mismos parámetros se aceptan en el fragmento (`#to=A204&mode=acc`). Algunos hosts que incrustan la app en un iframe no reenvían la query string de la página exterior. Si hay ambos, la query string tiene prioridad. Dentro de un artefacto de Claude no llega ninguno de los dos (§13.3).
 
 ### 11.2 Modo `embed=1` (app oficial Unisimón en WebView)
 
@@ -448,11 +448,11 @@ Se carga de forma diferida y nunca está disponible en `embed`.
 
 **Formas de activarla:**
 - `?dev=1` (o `?dev=true`) o `#dev=1`;
-- **acceso alternativo:** 7 toques seguidos sobre el número de versión en "Acerca de". Sirve cuando el host no deja pasar parámetros, como en una pieza de Qwestar.
+- **acceso alternativo:** 7 toques seguidos sobre el número de versión en "Acerca de". Sirve cuando el host no deja pasar parámetros, como en un artefacto de Claude.
 
 Es una herramienta "oculta", no secreta: los datos que edita ya son públicos.
 
-**Dentro de un iframe** (pieza de Qwestar), el portapapeles puede estar bloqueado por la política de permisos del host. En ese caso se usa siempre el respaldo de textarea seleccionable o la descarga del `wfPatch` como archivo `.json`. Lo más cómodo para mapear es ejecutar la app localmente (`pnpm dev`).
+**Dentro de un marco aislado** (artefacto de Claude), el portapapeles solo admite escribir desde un clic y las descargas están bloqueadas. En ese caso se usa el botón Copiar o el respaldo de textarea seleccionable; la descarga del `wfPatch` como `.json` queda para `pnpm dev` en local. Lo más cómodo para mapear es ejecutar la app localmente (`pnpm dev`).
 
 Funciones:
 
@@ -472,38 +472,38 @@ Un mismo código y un mismo dataset, con dos destinos (`BUILD_TARGET`):
 | Destino | Contenido | Sin conexión | Uso |
 |---|---|---|---|
 | **A · `pwa`** | `index.html` + JS + `dataset.json` + planos WebP + `sw.js` + `manifest.webmanifest`, servidos **en la raíz de un dominio propio** | Sí (service worker, precarga completa) | App pública instalable |
-| **B · `single`** | Un único `index.html` con JS y dataset embebidos; planos como recursos externos (URLs configurables) o embebidos si caben | Solo si el host lo empaqueta localmente | Piezas en Qwestar, WebView de la app oficial |
+| **B · `single`** | Un único `index.html` con JS y dataset embebidos; planos embebidos si caben | Una vez abierto, sí (no hace más peticiones) | **Artefacto de Claude** (MVP), archivo HTML descargable, WebView de la app oficial |
 
-### 13.1 Qwestar: qué permite (verificado el 2026-11-30 con sus herramientas)
+### 13.1 Artefactos de Claude: qué permiten (verificado el 2026-12-12 con sus reglas de publicación)
 
 | Capacidad | Disponible | Implicación |
 |---|---|---|
-| Crear o reemplazar una pieza HTML autocontenida (hasta ~3,5 MB en una llamada, hasta 5 MB por partes) | ✅ | **El destino B se despliega aquí.** |
-| Editar fragmentos de una pieza (buscar/reemplazar), leer por líneas | ✅ | Ajustes menores sin resubir todo (preferimos resubir el build completo). |
-| Subir recursos (imágenes) con URL propia de Qwestar | ✅ | Opción para planos externos si el HTML se pasa del límite. |
-| Enlace para compartir, QR y enlace para incrustar | ✅ | Sirve para el piloto y para la app oficial (WebView). |
-| Exportar la pieza como ZIP sin conexión | ✅ | Posible paquete para incluir dentro de la app oficial. |
-| Publicación | ⚠️ **Manual por una persona en el Studio de Qwestar.** Las piezas se crean privadas y Claude no publica. | Claude entrega el enlace de revisión. |
-| Servir `sw.js` y `manifest` en la raíz de un dominio propio | ❌ | **El destino A (PWA instalable) no es posible en Qwestar.** |
-| Repositorio de código o sistema de archivos | ❌ | Qwestar es solo el **destino de publicación**. El código vive en el paquete `.zip` (ver §5.1). |
+| Publicar una página HTML autocontenida (hasta 16 MiB) con su propio enlace de claude.ai | ✅ | **El destino B se despliega aquí** (D-24). Mantenemos el tope de 4,5 MB por el dispositivo de referencia (§14). |
+| Republicar el **mismo** artefacto con una versión nueva | ✅ | El enlace no cambia entre entregas. Claude publica y republica. |
+| Visibilidad | ⚠️ El artefacto nace **privado** para su dueño. Compartirlo (personas, organización o enlace público) lo decide el dueño desde claude.ai; Claude no puede cambiarlo. | Para probar en el teléfono basta con abrirlo con la misma cuenta en la app de Claude. |
+| Marco aislado (sandbox) con política de contenido | ⚠️ Bloquea `fetch` a otros dominios, service workers, descargas iniciadas por la página, lectura del portapapeles y **ubicación (GPS)** | Ver §13.3. |
+| `localStorage` / IndexedDB | ⚠️ Por visitante y navegador; puede fallar | Todo lo persistido es prescindible (ya lo exige §11.2). |
+| URL: solo pasa un fragmento simple `#nombre` | ⚠️ No pasan `?query` ni `#clave=valor` | El contrato de URL (§11.1) no aplica dentro del artefacto. |
+| Revisión automática para compartir fuera de la organización | ⚠️ Se aplica tras publicar | Evitar formatos de medios no revisables (AVIF, HEIC…) en planos embebidos. |
+| Servir `sw.js` y `manifest` en la raíz de un dominio propio | ❌ | El destino A (PWA instalable) no es posible como artefacto. |
+| Repositorio de código | ❌ | El artefacto es solo **destino de publicación**. El código vive en el paquete `.zip` (§5.1). |
 
 ### 13.2 Estrategia de despliegue resultante
 
-1. **MVP → destino B en Qwestar** (decisión D-14). Un `index.html` único:
-   - JS + `dataset.json` embebidos;
-   - **planos embebidos en LOD 1024** (los placeholders son vectoriales y casi no pesan);
-   - **tope de 4,5 MB** para dejar margen bajo los 5 MB.
-   - Si los planos reales superan el tope, se suben como recursos de Qwestar y el HTML los referencia por URL. En ese caso los planos necesitan conexión, pero las rutas, el buscador y el checklist siguen funcionando sin ella.
-2. **Comportamiento sin conexión del destino B:** una vez abierta la pieza, todo funciona sin red porque no se hace ninguna petición posterior. Al cerrarla y volver a abrirla sí se necesita red, porque Qwestar no instala un service worker. Esto se comunica con honestidad en el piloto.
-3. **Dentro de la app oficial:** WebView apuntando al `embedUrl` de Qwestar (requiere red), o mejor, el ZIP sin conexión empaquetado en la app (sin conexión real).
-4. **Destino A (PWA instalable)**: el código queda preparado y se verifica en local (F8), pero **no se publica durante el MVP**. No habrá dominio propio ni Vercel en esta etapa (R2). Se retomará solo si la universidad lo pide.
+1. **MVP → destino B como artefacto de Claude** (D-24, reemplaza D-14 y D-18). Al cierre de cada entrega, Claude publica `dist/index.html` en **el mismo artefacto** (el enlace no cambia) y entrega ese enlace junto con el `.zip`. Si la herramienta de artefactos no está disponible en la sesión, Claude envía `dist/index.html` como archivo descargable.
+   - JS + `dataset.json` embebidos; planos embebidos en LOD 1024 (los placeholders son vectoriales y casi no pesan);
+   - **tope de 4,5 MB**.
+   - Si los planos reales superan el tope, se publican como archivos del propio artefacto y la página los carga por ruta relativa (permitido por la política del artefacto).
+2. **Sin conexión:** una vez abierta la página, todo funciona sin red. Volver a abrirla requiere red, porque el artefacto no instala un service worker. Esto se comunica con honestidad en el piloto. El archivo HTML descargable sí funciona sin red, abierto localmente.
+3. **Dentro de la app oficial:** WebView con el archivo `single` empaquetado dentro de la app (sin conexión real), o con el enlace del artefacto si el dueño lo comparte públicamente (requiere red).
+4. **Destino A (PWA instalable):** el código queda preparado y se verifica en local (F8); no se publica durante el MVP. No hay dominio propio en esta etapa (R2).
 
-### 13.3 Riesgos propios de una pieza incrustada (iframe)
+### 13.3 Riesgos propios de una página en un marco aislado
 
-- **GPS:** un iframe de otro origen solo puede pedir ubicación si el host lo permite (`allow="geolocation"`). Si no lo permite, el chip "Detectar mi sede" no aparece y la app funciona igual (P6). Se verifica en F7.
-- **Parámetros de URL:** se usa el respaldo por hash (§11.1).
-- **Portapapeles:** puede estar bloqueado; ver el respaldo en §12.
-- **Gestos:** `touch-action` y `overscroll-behavior` funcionan dentro del iframe, pero el host puede tener su propio scroll. Se verifica en F2 con el reproductor real.
+- **GPS:** el artefacto rechaza la ubicación. El chip "Detectar mi sede" no aparece y la app funciona igual (P6). La ubicación solo estará disponible en el destino A o en una WebView que conceda el permiso. Se verifica en F7.
+- **Parámetros de URL:** no llegan al artefacto (solo `#nombre`). El contrato de URL (§11.1) se prueba en local y en la WebView.
+- **Portapapeles y descargas:** solo `navigator.clipboard.writeText` desde un clic. El `wfPatch` de `?dev=1` usa un botón Copiar o un textarea seleccionable; la descarga como `.json` no funciona dentro del artefacto. Lo más cómodo para mapear sigue siendo `pnpm dev` en local.
+- **Gestos:** `touch-action` y `overscroll-behavior` funcionan dentro del marco, pero la app de Claude puede tener su propio scroll. Se verifica en F2 en el teléfono.
 
 ### Estrategia de caché (destino A)
 
@@ -554,13 +554,19 @@ Estos presupuestos se verifican al cierre de cada fase con el visor de rendimien
 | D-11 | Formato estricto de código: letra + piso (1–2 dígitos) + salón (2 dígitos). Sin sufijos ni códigos especiales. |
 | D-12 | Franjas pico de −5 a +10 min: lunes a viernes, horas pares de 8:00 a 18:00; sábados 8:00, 10:00 y 12:00; domingos sin franjas. Con aviso sutil en la UI. |
 | D-13 | Desniveles dentro de un mismo piso (túnel del Bloque A) con `steps` en aristas + `dz`/`zone` en nodos; nunca como piso extra. |
-| D-14 | El MVP se despliega como destino B (`single`) en una pieza de Qwestar. El destino A queda listo, pero sin publicar hasta tener un dominio propio. |
+| D-14 | ~~El MVP se despliega como destino B en una pieza de Qwestar.~~ Reemplazada por D-24. |
 | D-15 | Dispositivo de referencia: Redmi Note 13/14 variante 4G, con presupuestos conservadores. |
 | D-16 | Todas las entradas principales se consideran abiertas durante la jornada; `hours` queda reservado y sin usar en el MVP. |
-| D-17 | Sin repositorio externo. Se trabaja en el espacio de Claude; la fuente de verdad es el paquete `.zip` entregado en cada entrega; Qwestar es solo el destino de publicación. |
-| D-18 | Durante el MVP la app vive solo en Qwestar (destino B). El destino A no se publica. |
+| D-17 | Sin repositorio externo. Se trabaja en el espacio de Claude; la fuente de verdad es el paquete `.zip` entregado en cada entrega; el artefacto de Claude es solo el destino de publicación (D-24). |
+| D-18 | ~~Durante el MVP la app vive solo en Qwestar.~~ Reemplazada por D-24. |
+| D-19 a D-22 | Decisiones de F0 (dependencias, variantes del túnel, sin narración, empaquetado para Qwestar). Detalle en `docs/DECISIONES.md`; D-21 y D-22 quedan reemplazadas por D-24. |
+| D-23 | El producto se llama **SimónMap**. Los identificadores técnicos (`wfPatch`, `wf:*`, `wayfinder-src-vX.Y.Z.zip`, repositorio) no cambian. |
+| D-24 | El destino B se publica como **artefacto de Claude** (mismo artefacto en cada entrega) o, si no hay herramienta, como HTML descargable. Sin Qwestar. |
+| D-25 | Modelo de costos de F1: conectores expandidos entre todo par de paradas; cebra = penalización de cruce no controlado; rampa entre pisos = 2× escalera; 0,5 s por escalón corto en estándar. |
 
 ### Preguntas cerradas (2026-11-30)
+
+> Registro histórico. Las respuestas que mencionan Qwestar (Q1, Q8, R1, R2) quedaron reemplazadas por D-24 el 2026-12-12.
 
 | ID | Respuesta resumida | Dónde se aplicó |
 |---|---|---|

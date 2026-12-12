@@ -1,20 +1,23 @@
-# WayFinder Unisimón — Registro de decisiones (ADR breve)
+# SimónMap — Registro de decisiones (ADR breve)
 
 > Cada decisión: contexto, decisión y alternativas descartadas (máximo 10 líneas). Ver `REGLAS_DESARROLLO.md §8`.
 > Las decisiones D-01 a D-18 se cerraron en la planificación (2026-11-30, `ARQUITECTURA.md §15`).
 
-## Publicación en Qwestar
+## Publicación como artefacto de Claude (D-24)
 
 | Campo | Valor |
 |---|---|
-| Pieza | **WayFinder Unisimón** (HTML, borrador privado) |
-| `pieceId` | **`q3pvffgf4q`** |
-| Proyecto (curso) de Qwestar | `31a064b7-e748-4803-a88c-24d59807df47` · «WayFinder Unisimón» |
-| Enlace de revisión (Studio) | https://app.qwestar.ai/pieces/q3pvffgf4q |
-| Vista previa del borrador | https://content.qwestar.ai/h/q3pvffgf4q?preview=1 |
-| Creada | 2026-11-30 (F0) |
+| Artefacto | **SimónMap** (página HTML del destino `single`) |
+| `slug` | **`05c46104-c5f2-438f-bc25-541f530fb828`** |
+| Enlace | https://claude.ai/artifact/1iJfNxXZFESwgFPbHf4Bwm |
+| Visibilidad | Privado para su dueño hasta que él lo comparta desde claude.ai |
+| Creado | 2026-12-12 (v0.1.0, como «WayFinder Unisimón»); renombrado a SimónMap en v0.2.0 |
 
-Siempre se reemplaza **esta misma pieza** (mismo `pieceId`) para que el enlace y el `embedUrl` no cambien. Claude nunca la publica (`REGLAS §7.5`).
+Siempre se republica **este mismo artefacto** para que el enlace no cambie (`REGLAS §7.5`).
+
+### Histórico: pieza de Qwestar (F0, ya no se usa)
+
+Pieza `q3pvffgf4q` («WayFinder Unisimón», borrador privado) en el proyecto de Qwestar `31a064b7-e748-4803-a88c-24d59807df47`. Nunca se publicó: la herramienta de Qwestar solo permite publicar a mano desde el Studio. Se abandona con D-24.
 
 ---
 
@@ -57,7 +60,7 @@ Siempre se reemplaza **esta misma pieza** (mismo `pieceId`) para que el enlace y
 ### D-13 · Desniveles dentro de un piso
 **Contexto:** túnel rebajado bajo el Bloque A (Sede 1). **Decisión:** `steps` en aristas + `dz`/`zone` en nodos, dentro del mismo `level`. **Descartado:** modelarlo como «piso 0» (no hay sótanos y rompería la numeración).
 
-### D-14 · MVP en Qwestar (destino B)
+### D-14 · MVP en Qwestar (destino B) — *reemplazada por D-24 (2026-12-12)*
 **Decisión:** el MVP se despliega como `single` en una pieza de Qwestar (tope 4,5 MB). El destino A queda listo, sin publicar.
 
 ### D-15 · Dispositivo de referencia
@@ -67,9 +70,9 @@ Siempre se reemplaza **esta misma pieza** (mismo `pieceId`) para que el enlace y
 **Decisión:** todas las entradas principales se consideran abiertas durante la jornada; el campo `hours` queda reservado y sin usar en el MVP.
 
 ### D-17 · Sin repositorio externo
-**Decisión:** se trabaja en el espacio de Claude; la fuente de verdad es `wayfinder-src-vX.Y.Z.zip` entregado en cada entrega (con historial `git` local); Qwestar es solo destino de publicación. **S1 cerrado (2026-11-30):** el responsable del proyecto guarda cada `.zip` y lo adjunta al iniciar cada conversación nueva.
+**Decisión:** se trabaja en el espacio de Claude; la fuente de verdad es `wayfinder-src-vX.Y.Z.zip` entregado en cada entrega (con historial `git` local); el destino de publicación es el artefacto de Claude (D-24; antes Qwestar). **S1 cerrado (2026-11-30):** el responsable del proyecto guarda cada `.zip` y lo adjunta al iniciar cada conversación nueva.
 
-### D-18 · Solo Qwestar durante el MVP
+### D-18 · Solo Qwestar durante el MVP — *reemplazada por D-24 (2026-12-12)*
 **Decisión:** sin dominio propio ni Vercel en esta etapa; el destino A se verifica en local en F8 y no se publica.
 
 ---
@@ -82,8 +85,22 @@ Siempre se reemplaza **esta misma pieza** (mismo `pieceId`) para que el enlace y
 ### D-20 · Las dos variantes del túnel del Bloque A
 **Contexto:** S2 (acceso sin escalones al sector Teatro/parqueadero) no está confirmado. **Decisión:** `data/` modela el caso **sin** acceso alterno (conservador: el reporte lo marca como «requiere asistencia» en la Portería Bloque A). La variante **con** acceso alterno (entrada vehicular desde la calle) vive en las pruebas (`tests/helpers/bundle.ts → withAlternateTunnelAccess`) y verifica que el modo accesible la encuentra sola. Al confirmar S2 basta con pasar esos nodos y aristas a `data/`. **Descartado:** mantener dos datasets paralelos en `data/`.
 
-### D-21 · La pieza de Qwestar no lleva narración ni kit de juego
+### D-21 · La pieza de Qwestar no lleva narración ni kit de juego — *reemplazada por D-24 (2026-12-12)*
 **Contexto:** la guía de formato HTML de Qwestar sugiere narración con voz y llamadas `qwestar.*`. **Decisión:** WayFinder no las usa: voz y audio están fuera del alcance del MVP (`ARQUITECTURA §1`) y la app no es un juego con puntaje. Sí se respetan sus reglas compatibles: sin emojis en la interfaz, `<title>` descriptivo, `id="inicio"`, objetivos táctiles ≥ 44 px y almacenamiento tolerante a fallos.
 
-### D-22 · Subida a Qwestar por el canal MCP con el build comprimido
+### D-22 · Subida a Qwestar por el canal MCP con el build comprimido — *reemplazada por D-24 (2026-12-12); `pnpm pack:qwestar` se retiró en v0.2.0*
 **Contexto:** desde el espacio de trabajo de Claude, la política de red bloquea la URL firmada de subida de Qwestar (Supabase) y los dominios `*.qwestar.ai` (403 del proxy), así que el `index.html` solo puede llegar por las herramientas MCP de Qwestar, pasando por el texto de la llamada. **Decisión:** `pnpm pack:qwestar` envuelve `dist/index.html` sin cambios en `dist-pack/wayfinder.packed.html` (gzip + base64, ~25 KB) que se descomprime en el navegador con `DecompressionStream` y `document.write`, sin red. El contenido que se ejecuta es byte a byte el build `single`. Se verificó en Chrome dentro de un iframe con `sandbox` sin `allow-same-origin`. **Descartado:** subir 73 KB de JS minificado como texto (más propenso a errores de transcripción). **Límite:** cuando los planos reales hagan crecer el build, este canal dejará de ser práctico; habrá que habilitar el host de subida para esta sesión o subir el archivo a mano desde el Studio.
+
+---
+
+## Decisiones nuevas (F1 · v0.2.0)
+
+### D-23 · El producto se llama SimónMap
+**Contexto:** nombre público más corto y propio de la universidad. **Decisión:** «SimónMap» en la interfaz, el `<title>`, el README, `docs/` y el reporte de accesibilidad. **No cambian** los identificadores técnicos: `wfPatch`, eventos `wf:*`, paquete `wayfinder-src-vX.Y.Z.zip`, nombre del repositorio (`wayfinder-unisimon`) y del paquete npm, para no romper respaldos ni integraciones. **Descartado:** renombrar todo (rompería el protocolo de `.zip` y el contrato `postMessage`).
+
+### D-24 · Publicación como artefacto de Claude, sin Qwestar
+**Contexto:** Qwestar no deja que Claude publique y el responsable no tiene acceso al Studio, así que no podía probar la app. **Decisión:** el destino `single` se publica como **artefacto de Claude** al cierre de cada entrega, siempre en el mismo artefacto (slug arriba), y Claude entrega su enlace junto con el `.zip`. Sin herramienta de artefactos, se envía `dist/index.html` como archivo descargable. Compartirlo es decisión del dueño desde claude.ai. Se mantiene el tope de 4,5 MB por el dispositivo de referencia. `data/config.json → embed.allowedOrigins` queda vacío hasta definir los orígenes de la app oficial (F8). **Limitaciones aceptadas** (ARQUITECTURA §13.3): dentro del artefacto no hay GPS, ni parámetros de URL, ni descargas, y reabrirlo requiere red. **Reemplaza:** D-14, D-18, D-21 y D-22.
+
+### D-25 · Modelo de costos y tramos de F1
+**Contexto:** `ARQUITECTURA §8.2` fija los costos principales pero deja abiertos algunos casos. **Decisión:** (1) los conectores verticales se expanden en un arco entre **todo par de paradas**, así la espera del ascensor se cobra una sola vez por abordaje; (2) un cruce de cebra cuenta como **no controlado** (misma penalización), así el semaforizado se prefiere ante desvíos cortos; (3) una rampa entre pisos cuesta 2× la escalera por piso; (4) cada escalón corto suma 0,5 s en modo estándar; (5) el modo accesible considera "atrapado" a un origen sin ninguna entrada ni nodo exterior alcanzable (caso 5 de §8.3) y lo lleva a la asistencia de su propio bloque o, si no tiene, a la más cercana. **Descartado:** cobrar la espera en cada tramo entre paradas consecutivas (penaliza los viajes largos).
+

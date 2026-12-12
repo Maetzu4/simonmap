@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
 > **Versión del documento:** 1.3 · 2026-12-12
-> **Estado:** F0 entregada (v0.1.0) y F1 entregada (v0.2.0). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0) y F2 (v0.3.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
@@ -206,6 +206,8 @@ pantalla = Viewport · Escala(2^zoom) · AchatadoY(sin tilt) · Rot(azimuth) · 
 ```
 
 Es una afín 2D por plano horizontal. La inversa sirve para detectar toques en el piso activo y para el modo dev.
+
+Valores fijados en F2 (D-26): `zoom` = log2 de px/m en `[−1, 7]`; `azimuth` = rumbo que queda arriba; `tilt` isométrico = 30°; `k = 2^zoom · cos(tilt)`; la proyección se centra en la elevación del piso activo.
 
 ### 7.3 Capas y orden de pintado
 
@@ -563,6 +565,8 @@ Estos presupuestos se verifican al cierre de cada fase con el visor de rendimien
 | D-23 | El producto se llama **SimónMap**. Los identificadores técnicos (`wfPatch`, `wf:*`, `wayfinder-src-vX.Y.Z.zip`, repositorio) no cambian. |
 | D-24 | El destino B se publica como **artefacto de Claude** (mismo artefacto en cada entrega) o, si no hay herramienta, como HTML descargable. Sin Qwestar. |
 | D-25 | Modelo de costos de F1: conectores expandidos entre todo par de paradas; cebra = penalización de cruce no controlado; rampa entre pisos = 2× escalera; 0,5 s por escalón corto en estándar. |
+| D-26 | Cámara de F2: `zoom` log2 px/m en [−1, 7], `azimuth` = rumbo arriba, isométrico a 30°, `k = 2^zoom · cos(tilt)`, proyección centrada en el piso activo. |
+| D-27 | Contador de FPS en `dev/` (`?dev=1`, `#dev=1` o 7 toques en la versión); guiones de la ruta a ~30 fps en reposo y quietos con `prefers-reduced-motion`. |
 
 ### Preguntas cerradas (2026-11-30)
 

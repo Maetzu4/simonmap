@@ -1,9 +1,11 @@
 // Entry point: assembles dataset, state and UI (ARQUITECTURA.md §4, app/ layer).
+import { signal } from '@preact/signals';
 import { render } from 'preact';
 import datasetJson from '../../dist-data/dataset.json';
 import validationJson from '../../dist-data/validation.json';
 import { checkIntegrity, loadDataset, type ValidationSummary } from '../core/index';
-import { AppShell } from '../ui/app-shell';
+import type { Renderer } from '../engine/index';
+import { AppShell, type ShellHooks } from '../ui/app-shell';
 import '../ui/styles.css';
 import { createController } from './controller';
 import { appState, consoleState } from './store';
@@ -21,6 +23,48 @@ appState.value = {
   embed: params.embed,
 };
 
+// Dev tools (§12): ?dev=1, #dev=1, or 7 taps on the version (hosts that drop URL parameters,
+// such as a Claude artifact). Never in embed mode. dev/ is only reached through import().
+const devEnabled = signal(false);
+let mapRenderer: { r: Renderer; host: HTMLElement } | null = null;
+let detachDev: (() => void) | null = null;
+
+function enableDev(): void {
+  if (params.embed || devEnabled.value) return;
+  devEnabled.value = true;
+  attachDev();
+}
+
+function attachDev(): void {
+  if (!devEnabled.value || !mapRenderer || detachDev) return;
+  const { r, host } = mapRenderer;
+  void import('../dev/index').then((m) => {
+    detachDev = m.attachFpsOverlay(r, host);
+  });
+}
+
+let taps = 0;
+let lastTap = 0;
+const hooks: ShellHooks = {
+  devEnabled,
+  onVersionTap: () => {
+    const now = performance.now();
+    taps = now - lastTap < 1500 ? taps + 1 : 1;
+    lastTap = now;
+    if (taps >= 7) enableDev();
+  },
+  map: {
+    onReady: (r, host) => {
+      detachDev?.();
+      detachDev = null;
+      mapRenderer = { r, host };
+      attachDev();
+    },
+  },
+};
+
+if (params.dev) enableDev();
+
 const ctl = createController(dataset, consoleState);
 const root = document.getElementById('app');
-if (root) render(<AppShell model={appState} state={consoleState} ctl={ctl} />, root);
+if (root) render(<AppShell model={appState} state={consoleState} ctl={ctl} hooks={hooks} />, root);

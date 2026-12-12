@@ -1,7 +1,7 @@
 // Contract between ui/ and app/: ui/ renders state and forwards actions; app/ implements them
 // with core/ (REGLAS §1.6: no route logic in the UI).
 import type { Signal } from '@preact/signals';
-import type { Itinerary, RouteMode, SearchResult } from '../core/index';
+import type { DatasetIndex, Itinerary, RouteMode, SearchResult } from '../core/index';
 
 export interface OriginOption {
   id: string;
@@ -36,8 +36,12 @@ export interface ConsoleState {
 }
 
 export interface ConsoleController {
+  /** Read-only dataset index, for the map (F2). */
+  index: DatasetIndex;
   origins: OriginOption[];
   search(query: string): SearchView;
   /** Plans from the current state and stores the result in `state.plan`. */
   planCurrent(): void;
+  /** Search result for a POI tapped on the map (same shape as the search box). */
+  poiResult(poiId: string): SearchResult | null;
 }

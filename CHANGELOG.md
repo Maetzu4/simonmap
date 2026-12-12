@@ -2,6 +2,24 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.3.0] — 2026-12-12 · Fase 2
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.3.0 · Datos 0.1.1**.
+
+### App
+
+- **`engine/camera`:** cámara de 5 parámetros (`center` en metros SITE, `zoom` log2, `azimuth`, `tilt` 30° isométrico / 90° 2D, `floorSpread`) y proyección afín 2D con su inversa (pantalla → metros del piso activo). Operaciones con punto focal fijo (zoom, giro, paneo), encuadre de cajas, límites, interpolación (zoom logarítmico, azimut por el camino corto), trayectoria **van Wijk & Nuij** y animador con fundido de 150 ms bajo `prefers-reduced-motion` (D-26).
+- **`engine/gestures`:** reconocedor puro de Pointer Events (umbral de arrastre 6 px, pinch > 4 %, giro > 12°, base nueva al cambiar el número de dedos, tercer dedo ignorado), velocidad de los últimos 100 ms, inercia exponencial (τ = 325 ms), resistencia y rebote elástico en zoom y paneo. Cualquier toque, rueda o tecla cancela la animación automática (P4). Escritorio: rueda en el cursor, `ctrl+rueda` (pinch del trackpad, `deltaMode` normalizado), clic derecho o `Shift` para girar, flechas, `+`/`−`, `Q`/`E` y `R`. Contención: `touch-action: none`, `overscroll-behavior: none`, `gesturestart` bloqueado.
+- **`engine/renderer` + `engine/layers`:** interfaz `Renderer` (`renderer-api.ts`) e implementación Canvas 2D sin Preact. Capas: calles exteriores, bloques no activos como prismas ordenados por profundidad, piso activo con el placeholder de `areas`, ruta (tramo activo resaltado con guiones animados, tramos de otros pisos atenuados), origen/destino/nodos y etiquetas en pantalla (siempre derechas, descarte por colisión, código o nombre según el zoom). Vista general para los tramos exteriores. Render bajo demanda con flag de suciedad, **cero asignaciones en el bucle**, DPR ≤ 2, calidad reducida durante gestos y animaciones, toque sobre un salón (proyección inversa).
+- **UI:** tarjeta «Plano» conectada al buscador (destino → su piso, bloque o salón resaltado) y al calculador (ruta dibujada; cada paso del checklist encuadra su tramo y cambia de piso), selector de bloque y piso, botones `+`/`−`, 2D/3D y **«Restablecer vista»** (solo cuando la vista se aleja del valor por defecto; todos a la derecha, lejos del gesto «atrás» de iOS), y «Ir aquí» al tocar un salón. Tema claro/oscuro.
+- **Diagnóstico (`dev/`):** contador de FPS y ms por frame en el plano con `?dev=1`, `#dev=1` o 7 toques sobre la versión (D-27).
+- **Medición (REGLAS §4.8):** Chrome headless con emulación móvil (DPR 2,75 → limitado a 2) y **CPU 4×**: paneo 54–60 FPS, pinch + giro 58–60 FPS, animación de cámara 60 FPS (tope del navegador headless); render medio 0,6–2 ms por frame (máx. 8,9 ms en un frame aislado). Con CPU 6×: 56–60 FPS. Pendiente: confirmar en el Redmi Note 13/14 4G con el contador de FPS.
+- Pruebas: **188** (55 nuevas: `engine/camera`, `engine/gestures`, `engine/layers`, vista y bucle). Build `single`: ~146 KB (~44 KB gzip).
+
+### Datos
+
+- Sin cambios (`datasetVersion` 0.1.1).
+
 ## [0.2.0] — 2026-12-12 · Fase 1
 
 Publicado como artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.2.0 · Datos 0.1.1**.

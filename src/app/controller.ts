@@ -35,6 +35,7 @@ export function createController(dataset: Dataset, state: ConsoleState): Console
     when === 'now' ? clockFrom(() => Date.now()) : fixedClock(Date.parse(`${when}:00-05:00`));
 
   return {
+    index,
     origins,
     search(query) {
       if (!query.trim()) return { results: [] };
@@ -66,6 +67,13 @@ export function createController(dataset: Dataset, state: ConsoleState): Console
       }
       state.plan.value = view;
       state.activeLeg.value = 0;
+    },
+    poiResult(poiId) {
+      const p = index.pois.get(poiId);
+      if (!p) return null;
+      return (
+        search(index, p.code ?? p.name, { limit: 50 }).results.find((r) => r.id === poiId) ?? null
+      );
     },
   };
 }

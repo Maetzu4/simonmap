@@ -1,0 +1,6 @@
+// engine/ public API (ARQUITECTURA.md §7). Imports only from core/ (§4).
+export { createCanvasRenderer } from './renderer';
+export type { Renderer, RendererEvent, TiltMode } from './renderer-api';
+export { LIGHT_PALETTE, DARK_PALETTE } from './layers/palette';
+export type { Palette } from './layers/palette';
+export type { RenderStats } from './loop';

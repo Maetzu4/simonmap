@@ -6,7 +6,7 @@ export const strings = {
   appName: 'SimónMap',
   tagline: 'Universidad Simón Bolívar · Sede 1 y Sede 2',
   phaseNotice:
-    'Consola de prueba de la Fase 1: busca un salón o lugar, elige el origen y el modo, y revisa la ruta paso a paso. El mapa llega en las próximas fases.',
+    'Consola de prueba de la Fase 2: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano. La pila de pisos y la escena urbana llegan en las próximas fases.',
   placeholderNote:
     'Datos de ejemplo (placeholder): las coordenadas y los salones no son los reales.',
 
@@ -71,6 +71,28 @@ export const strings = {
     assist: 'Asistencia',
   } as Record<string, string>,
   routeError: 'No se pudo calcular la ruta',
+
+  // Map (F2)
+  mapTitle: 'Plano',
+  mapLabel:
+    'Plano interactivo. Arrastra para mover, pellizca para acercar y gira con dos dedos. Con teclado: flechas, + y −, Q y E para girar, R para restablecer.',
+  mapHint: 'El plano complementa la lista de pasos: toda la ruta se puede seguir sin mirarlo.',
+  mapPlace: 'Lugar del plano',
+  overview: 'Vista general',
+  overviewPath: 'Sede 1 y Sede 2 · calles y cruces',
+  floorPicker: 'Piso visible',
+  buildingPicker: 'Bloque',
+  floorShort: (level: number, roof: boolean) => (roof ? 'Azotea' : `P${level}`),
+  resetView: 'Restablecer vista',
+  zoomIn: 'Acercar',
+  zoomOut: 'Alejar',
+  tilt2d: '2D',
+  tiltIso: '3D',
+  tiltLabel: (is2d: boolean) => (is2d ? 'Ver en isométrico' : 'Ver en 2D cenital'),
+  tapped: 'Seleccionado',
+  goHere: 'Ir aquí',
+  noPlaceHere: 'Zona sin nombre (pasillo o área común).',
+  devOn: 'Herramientas de desarrollo activadas (contador de FPS en el plano).',
 
   // Status panel (F0)
   statusTitle: 'Estado de los datos',

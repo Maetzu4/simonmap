@@ -104,3 +104,38 @@ export function fitAffine(points: { uv: Vec2; m: Vec2 }[]): AffineFit | null {
 export function applyAffine(t: Affine, p: Vec2): Vec2 {
   return [t[0] * p[0] + t[1] * p[1] + t[2], t[3] * p[0] + t[4] * p[1] + t[5]];
 }
+
+/** Inverse of an affine transform, or null when it is singular. */
+export function invertAffine(t: Affine): Affine | null {
+  const [a, b, c, d, e, f] = t;
+  const det = a * e - b * d;
+  if (Math.abs(det) < 1e-15) return null;
+  const ia = e / det;
+  const ib = -b / det;
+  const id = -d / det;
+  const ie = a / det;
+  return [ia, ib, -(ia * c + ib * f), id, ie, -(id * c + ie * f)];
+}
+
+export interface Calibration {
+  /** IMAGE (u,v) → BUILDING metres. */
+  toBuilding: Affine;
+  /** BUILDING metres → IMAGE (u,v). */
+  toImage: Affine;
+  maxResidualM: number;
+  rmsResidualM: number;
+}
+
+/** Calibrates a floor plan from ≥ 3 non-collinear points; null when it cannot. */
+export function calibratePlan(points: { uv: Vec2; m: Vec2 }[]): Calibration | null {
+  const fit = fitAffine(points);
+  if (!fit) return null;
+  const inverse = invertAffine(fit.affine);
+  if (!inverse) return null;
+  return {
+    toBuilding: fit.affine,
+    toImage: inverse,
+    maxResidualM: fit.maxResidualM,
+    rmsResidualM: fit.rmsResidualM,
+  };
+}

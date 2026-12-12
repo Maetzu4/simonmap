@@ -16,3 +16,6 @@ export type { DatasetIndex } from './indexes';
 export { checkIntegrity } from './integrity';
 export type { IntegrityResult } from './integrity';
 export type { ValidationSummary } from './validation-summary';
+export { loadDataset } from './load';
+export { nodePath } from './indexes';
+export type { LinkInfo } from './indexes';

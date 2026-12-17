@@ -32,5 +32,5 @@ export {
 } from './interpolate';
 export { vanWijk, VAN_WIJK_RHO } from './van-wijk';
 export type { VanWijkPath, ViewSample } from './van-wijk';
-export { CameraAnimator, REDUCED_MOTION_FADE_MS } from './animator';
+export { CameraAnimator, REDUCED_MOTION_FADE_MS, spreadPulse } from './animator';
 export type { AnimateOptions } from './animator';

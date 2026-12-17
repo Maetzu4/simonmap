@@ -96,7 +96,7 @@ export function drawLabels(f: FrameState, scene: Scene, reserved: RectSet | null
   ctx.font = TITLE_FONT;
   for (let i = 0; i < scene.buildings.length; i++) {
     const b = scene.buildings[i];
-    if (!b || b === f.building) continue;
+    if (!b || b === f.building || b === f.semiBuilding) continue;
     place(f, b.label, false, b.topZ + 3);
   }
 }

@@ -2,6 +2,25 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.5.0] — 2026-12-17 · Fase 4
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.5.0 · Datos 0.1.1**.
+
+### App
+
+- **Pila de pisos del bloque activo (ARQUITECTURA §7.3, D-31):** los pisos se pintan de abajo hacia arriba por elevación; inferiores atenuados (α 0,35), activo opaco y superiores solo contorno (α 0,12). Las aristas del bloque son sólidas hasta el piso activo y tenues por encima. `floorSpread` separa los niveles en la proyección.
+- **Conectores verticales:** ascensores (azul), escaleras (naranja) y rampas (verde) unen sus paradas entre pisos del bloque activo; la parada del piso activo se marca y el conector del tramo vertical en curso se resalta.
+- **Pasarelas (`link`)** a su elevación, con sus puntos `via`: opacas si tocan el piso activo y atenuadas (debajo de la pila) si no. En un tramo de pasarela los dos bloques quedan semiactivos.
+- **Túnel bajo el Bloque A (§8.3.1):** las áreas cuyos nodos tienen todos `dz < 0` se dibujan rebajadas. Cuando el tramo activo pasa por el túnel, el piso se vuelve translúcido (α 0,3) y el túnel aparece debajo, opaco, con muros y contorno discontinuo.
+- **Coreografía del checklist (§7.5, D-32):** en tramos `vertical`, zoom al conector, `floorSpread` 1,0 → 1,8 → 1,0 en 1,2 s y cambio de piso a mitad, con el plano de referencia deslizándose para que la imagen no salte; con `prefers-reduced-motion`, salto con fundido de 150 ms. En tramos `link`, encuadre de ambos extremos de la pasarela.
+- **Orden de código (deuda de F3):** `renderer.ts` (288 → ~200 líneas) se divide en `director.ts` (cámara y presets), `canvas-observers.ts`, `choreo.ts` y `layers/compose.ts` (orden de capas). `dev/` no se tocó, así que `dev/session.ts` (274 líneas) queda para cuando se toque.
+- **Medición (REGLAS §4.8):** Chrome headless, emulación móvil 393×852 (DPR 2,75 → 2) y **CPU 4×**. Transición vertical en el **Bloque B (4 pisos)**: 60 FPS; hasta la **azotea del Bloque A**: 60 FPS; cambio de piso con el selector: 60 FPS. Render medio 0,7–1,1 ms por frame (máx. 7 ms) en paneo, pinch y giro sobre P4 de B, la azotea de A y el túnel translúcido. En gestos el contador marca 33–41 FPS porque el emulador entrega solo ~27 toques por segundo y por dedo (el render ocupa < 1 ms); pendiente confirmar en el Redmi Note 13/14 4G.
+- Pruebas: **250** (23 nuevas: orden de capas, translucidez por elevación, azotea, túnel del Bloque A, pasarelas en dos pasadas, conectores, `planLeg`, pulso de `floorSpread`, cambio de piso a mitad sin saltos y `prefers-reduced-motion`). Build `single`: ~239 KB (~73 KB gzip).
+
+### Datos
+
+- Sin cambios (`datasetVersion` 0.1.1).
+
 ## [0.4.0] — 2026-12-17 · Fase 3
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.4.0 · Datos 0.1.1**.

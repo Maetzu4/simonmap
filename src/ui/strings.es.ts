@@ -6,7 +6,7 @@ export const strings = {
   appName: 'SimónMap',
   tagline: 'Universidad Simón Bolívar · Sede 1 y Sede 2',
   phaseNotice:
-    'Consola de prueba de la Fase 2: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano. La pila de pisos y la escena urbana llegan en las próximas fases.',
+    'Consola de prueba de la Fase 4: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano, con la pila de pisos, los ascensores, escaleras, pasarelas y el túnel del Bloque A. La escena urbana llega en la próxima fase.',
   placeholderNote:
     'Datos de ejemplo (placeholder): las coordenadas y los salones no son los reales.',
 

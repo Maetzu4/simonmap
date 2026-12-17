@@ -15,6 +15,16 @@ export interface AnimateOptions {
   /** Viewport width in CSS px (needed to convert zoom ↔ visible width for van Wijk). */
   viewportWidth?: number;
   easing?: (t: number) => number;
+  /**
+   * Vertical transition (§7.5): floorSpread rises to this peak at mid-animation and comes back
+   * (1.0 → 1.8 → 1.0), on top of the from → to blend.
+   */
+  spreadPeak?: number;
+}
+
+/** floorSpread at eased progress t of a pulse from `base` up to `peak` and back. */
+export function spreadPulse(base: number, peak: number, t: number): number {
+  return base + (peak - base) * Math.sin(Math.PI * (t < 0 ? 0 : t > 1 ? 1 : t));
 }
 
 export class CameraAnimator {
@@ -28,10 +38,17 @@ export class CameraAnimator {
   private duration = 0;
   private fadeStart = -Infinity;
   private running = false;
+  private peak = 0;
+  private t = 1;
 
   /** True while the camera is being moved automatically. */
   get active(): boolean {
     return this.running;
+  }
+
+  /** Eased progress of the current (or last) animation, in [0, 1]; 1 when idle or jumped. */
+  get progress(): number {
+    return this.t;
   }
 
   /** Starts an animation from `cam` to `target`; with `reduced`, jumps and fades instead. */
@@ -42,12 +59,15 @@ export class CameraAnimator {
     reduced: boolean,
     opts: AnimateOptions = {},
   ): void {
+    this.peak = opts.spreadPeak ?? 0;
     if (reduced) {
       copyCamera(target, cam);
       this.running = false;
+      this.t = 1;
       this.fadeStart = now;
       return;
     }
+    this.t = 0;
     copyCamera(cam, this.from);
     copyCamera(target, this.to);
     this.easing = opts.easing ?? easeInOutCubic;
@@ -73,6 +93,7 @@ export class CameraAnimator {
     if (!this.running) return this.fading(now);
     const raw = this.duration <= 0 ? 1 : (now - this.start) / this.duration;
     const t = raw >= 1 ? 1 : this.easing(raw < 0 ? 0 : raw);
+    this.t = t;
     if (this.path) {
       this.path.sample(t, this.view);
       cam.cx = this.view.x;
@@ -83,6 +104,10 @@ export class CameraAnimator {
       cam.floorSpread = lerp(this.from.floorSpread, this.to.floorSpread, t);
     } else {
       interpolateCamera(this.from, this.to, t, cam);
+    }
+    if (this.peak > 0) {
+      const base = lerp(this.from.floorSpread, this.to.floorSpread, t);
+      cam.floorSpread = spreadPulse(base, Math.max(base, this.peak), t);
     }
     if (raw >= 1) {
       copyCamera(this.to, cam);
@@ -95,6 +120,7 @@ export class CameraAnimator {
   cancel(): void {
     this.running = false;
     this.path = null;
+    this.t = 1;
   }
 
   /** Opacity of the scene during the reduced-motion fade (1 when not fading). */

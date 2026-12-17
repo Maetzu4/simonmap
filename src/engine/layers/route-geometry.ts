@@ -1,5 +1,7 @@
 // Route geometry: the itinerary legs as flat arrays of SITE points (x, y, z) plus the dense
-// floor index of each point (−1 outdoors), built once per route (not per frame).
+// floor index of each point (−1 outdoors), built once per route (not per frame). Each leg also
+// knows what the camera choreography needs (§7.5): its floors, its connector or link, and
+// whether it goes through a sunken sector (the tunnel under Bloque A, §8.3.1).
 import type { DatasetIndex, Itinerary, LegKind } from '../../core/index';
 import type { Bounds } from '../camera/ops';
 import type { Scene } from './scene';
@@ -12,6 +14,17 @@ export interface RouteLeg {
   floors: Int32Array;
   /** Floor the camera should show for this leg (null = outdoor overview). */
   viewFloorId: string | null;
+  /** Floor where the leg starts and, for vertical and link legs, the floor where it ends. */
+  fromFloorId: string | null;
+  toFloorId: string | null;
+  /** Vertical legs: the connector used (null if not found). */
+  connectorId: string | null;
+  /** Link legs: index in Scene.links (−1 otherwise). */
+  link: number;
+  /** Some point is in a sunken sector (dz < 0): the block is drawn translucent. */
+  sunken: boolean;
+  /** Building of the first point (null outdoors). */
+  buildingId: string | null;
   bbox: Bounds;
 }
 
@@ -42,6 +55,8 @@ export function buildRouteGeometry(
       pts[3 * i + 2] = n.z;
       floors[i] = n.floorId === null ? -1 : (scene.floorIndex.get(n.floorId) ?? -1);
     });
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
     const viewFloorId =
       l.kind === 'vertical'
         ? (l.toFloorId ?? l.floorId)
@@ -49,7 +64,42 @@ export function buildRouteGeometry(
           ? null
           : l.floorId;
     const [minX, minY, maxX, maxY] = l.bbox;
-    legs.push({ kind: l.kind, pts, floors, viewFloorId, bbox: { minX, minY, maxX, maxY } });
+    const bbox = { minX, minY, maxX, maxY };
+    let connectorId: string | null = null;
+    let link = -1;
+    if (l.kind === 'vertical' && first && last) {
+      const c = (scene.connectorsByBuilding.get(first.buildingId ?? '') ?? []).find(
+        (k) => k.stops.includes(first.id) && k.stops.includes(last.id),
+      );
+      connectorId = c?.id ?? null;
+    }
+    if (l.kind === 'link' && first && last) {
+      link = scene.links.findIndex(
+        (k) =>
+          (k.nodeA === first.id && k.nodeB === last.id) ||
+          (k.nodeA === last.id && k.nodeB === first.id),
+      );
+      const lb = scene.links[link]?.bounds;
+      if (lb) {
+        bbox.minX = Math.min(bbox.minX, lb.minX);
+        bbox.minY = Math.min(bbox.minY, lb.minY);
+        bbox.maxX = Math.max(bbox.maxX, lb.maxX);
+        bbox.maxY = Math.max(bbox.maxY, lb.maxY);
+      }
+    }
+    legs.push({
+      kind: l.kind,
+      pts,
+      floors,
+      viewFloorId,
+      fromFloorId: first?.floorId ?? l.floorId,
+      toFloorId: last?.floorId ?? l.toFloorId ?? l.floorId,
+      connectorId,
+      link,
+      sunken: nodes.some((n) => n.dz < 0),
+      buildingId: first?.buildingId ?? l.buildingId,
+      bbox,
+    });
   }
   const first = legs[0];
   const last = legs[legs.length - 1];

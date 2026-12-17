@@ -23,6 +23,16 @@ export interface FrameState {
   showNodes: boolean;
   /** A map tool draws the active floor's content itself: only the slab is painted. */
   bare: boolean;
+  /** The active leg goes through a sunken sector (tunnel): the active block turns translucent. */
+  xray: boolean;
+  /** Link leg (§7.5): the other block and its floor, drawn semi-active with the active one. */
+  semiBuilding: SceneBuilding | null;
+  semiFloor: SceneFloor | null;
+  /** Connector of the active vertical leg and link of the active link leg (−1 = none). */
+  activeConnector: string | null;
+  activeLink: number;
+  /** Tests only: when not null, each layer pushes its name here, in paint order. */
+  trace: string[] | null;
 }
 
 export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
@@ -40,6 +50,12 @@ export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
     animateDash: true,
     showNodes: false,
     bare: false,
+    xray: false,
+    semiBuilding: null,
+    semiFloor: null,
+    activeConnector: null,
+    activeLink: -1,
+    trace: null,
   };
 }
 

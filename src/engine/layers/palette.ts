@@ -24,6 +24,11 @@ export interface Palette {
   label: string;
   labelHalo: string;
   labelMuted: string;
+  /** Vertical connectors by kind and links (pasarelas). */
+  elevator: string;
+  stairs: string;
+  ramp: string;
+  link: string;
 }
 
 export const LIGHT_PALETTE: Palette = {
@@ -49,6 +54,10 @@ export const LIGHT_PALETTE: Palette = {
   label: '#151515',
   labelHalo: '#ffffff',
   labelMuted: '#5b5b5b',
+  elevator: '#2563c9',
+  stairs: '#c76a12',
+  ramp: '#23804f',
+  link: '#b9ad9c',
 };
 
 export const DARK_PALETTE: Palette = {
@@ -74,4 +83,8 @@ export const DARK_PALETTE: Palette = {
   label: '#f2f2f2',
   labelHalo: '#0e0e0e',
   labelMuted: '#a8a8a8',
+  elevator: '#5b93f0',
+  stairs: '#f0a050',
+  ramp: '#4fc185',
+  link: '#5a5246',
 };

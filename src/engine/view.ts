@@ -29,6 +29,13 @@ export class ViewModel {
   /** Mapping mode (§12): the default view is top-down 2D with North up, rotation locked. */
   mapping = false;
 
+  /** Link leg (§7.5): the other block's floor, drawn semi-active. */
+  semiFloor: SceneFloor | null = null;
+  semiBuilding: SceneBuilding | null = null;
+
+  /** Reference plane while a vertical transition slides between floors (null = active floor). */
+  zOverride: number | null = null;
+
   constructor(private readonly scene: Scene) {}
 
   get floorId(): string | null {
@@ -37,7 +44,15 @@ export class ViewModel {
 
   /** Elevation of the plane the camera is centred on (active floor, or the ground). */
   get zRef(): number {
-    return this.floor?.elevation ?? 0;
+    return this.zOverride ?? this.floor?.elevation ?? 0;
+  }
+
+  /** Sets the semi-active floor of a link leg (ignored if it is in the active block). */
+  setSemi(floorId: string | null): void {
+    const fl = floorId ? (this.scene.floors.get(floorId) ?? null) : null;
+    const ok = fl !== null && fl.buildingId !== this.floor?.buildingId;
+    this.semiFloor = ok ? fl : null;
+    this.semiBuilding = ok && fl ? (this.scene.buildingById.get(fl.buildingId) ?? null) : null;
   }
 
   setFloor(floorId: string | null): boolean {

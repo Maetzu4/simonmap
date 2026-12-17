@@ -10,6 +10,19 @@ const CASING_PX = 2.5;
 /** The halo is never drawn smaller than the dot (a 3 m fix zoomed out). */
 const MIN_HALO_PX = USER_DOT_PX + 4;
 
+/** Stores the user mark (or none) in the frame state; nothing is allocated. */
+export function setUserMark(
+  f: FrameState,
+  m: { x: number; y: number; accuracyM: number; stale: boolean } | null,
+): void {
+  f.userOn = m !== null;
+  if (!m) return;
+  f.userX = m.x;
+  f.userY = m.y;
+  f.userAccuracyM = m.accuracyM;
+  f.userStale = m.stale;
+}
+
 export function drawUser(f: FrameState): void {
   if (!f.userOn) return;
   const { ctx, pal, proj } = f;

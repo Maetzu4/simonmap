@@ -19,6 +19,15 @@ export const FRAME_AGAIN = 1; // the camera still moves: next frame as soon as p
 export const FRAME_INTERACTIVE = 2; // count this frame in the FPS stats (gesture or animation)
 export const FRAME_IDLE_ANIM = 4; // only decorations move: next frame throttled to ~30 fps
 
+/** Result flags of one frame from what is moving in it. */
+export function frameFlags(moving: boolean, touching: boolean, decorating: boolean): number {
+  let flags = 0;
+  if (moving) flags |= FRAME_AGAIN;
+  if (moving || touching) flags |= FRAME_INTERACTIVE;
+  if (decorating) flags |= FRAME_IDLE_ANIM;
+  return flags;
+}
+
 export type DrawFn = (now: number, dt: number) => number;
 
 const IDLE_ANIM_MS = 33;

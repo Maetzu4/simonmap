@@ -2,6 +2,24 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [1.0.0] — 2026-12-17 · Cierre
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 1.0.0 · Datos 0.2.0**. Tag local `v1.0.0`.
+
+### App
+
+- **Primera versión estable** de SimónMap: búsqueda por código y nombre, rutas estándar y accesibles con respaldo de asistencia, checklist paso a paso, plano isométrico con pila de pisos, escena urbana entre sedes, «Ver recorrido», ubicación puntual y continua con geocercas, PWA sin conexión y artefacto de Claude. Sin cambios de comportamiento respecto de 0.8.0.
+- **Deuda técnica:** `src/engine/renderer.ts` baja de 256 a 248 líneas sin cambiar su comportamiento: las banderas del fotograma pasan a `frameFlags()` (`engine/loop.ts`) y la marca del usuario a `setUserMark()` (`layers/draw-user.ts`), ambas con prueba.
+- **Revisión de textos:** sin textos provisionales ni avisos obsoletos en la interfaz; ningún `console.*` fuera de `dev/`. El sello «Mapa demostrativo» se mantiene a propósito mientras los datos sean ficticios (D-35).
+- **`wfPatch`:** **Copiar** sigue siendo la vía principal en `?dev=1` (la única que funciona dentro del artefacto); «Descargar .json» queda para `pnpm dev` y la PWA, como indica ahora el `README.md`.
+- **Documentación:** `README.md` con guía rápida (`pnpm dev`, `?dev=1`, `?gps=sim`, `?gps=0`, `?embed=1`, `pnpm build`, `pnpm build:single`); `docs/CHECKLIST_PLANOS_OFICIALES.md` revisado contra el código (orden por piso, `baseDatasetVersion`, `defaultOrigin`, `attribution`, meta `claude:search`).
+- **Verificación de entrega:** `validate`, `test`, `build`, `build:single`, lint, typecheck, aislamiento de `core/`, `check-dev-split` y `single` sin service worker, en verde. Prueba de humo en Chrome headless 393×852, claro y oscuro, sobre el build final `single` y `pwa` (con service worker activo): 0 errores de consola.
+- Pruebas: **354**.
+
+### Datos
+
+- Sin cambios (`datasetVersion` 0.2.0, mapa demostrativo).
+
 ## [0.8.0] — 2026-12-17 · Fase 7
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.8.0 · Datos 0.2.0**.

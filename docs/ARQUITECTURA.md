@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
 > **Versión del documento:** 1.7 · 2026-12-17 (F7: seguimiento continuo y geocercas, QA, D-39 y D-40; 1.6: mapa demostrativo, interfaz móvil, ubicación y PWA, D-35 a D-38)
-> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0), F5 (v0.6.0), F6 (v0.7.0) y F7 (v0.8.0) entregadas. Los datos actuales son un **mapa demostrativo ficticio** (D-35). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0), F5 (v0.6.0), F6 (v0.7.0) y F7 (v0.8.0) entregadas; **v1.0.0** cerrada (2026-12-17). Los datos actuales son un **mapa demostrativo ficticio** (D-35). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---

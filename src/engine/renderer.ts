@@ -14,10 +14,11 @@ import { createFrameState } from './layers/frame';
 import { measureLabels } from './layers/labels';
 import { buildRouteGeometry, type RouteGeometry } from './layers/route-geometry';
 import { pulsing } from './layers/draw-route';
+import { setUserMark } from './layers/draw-user';
 import { buildScene, type Scene } from './layers/scene';
 import { parseBasemap } from './layers/urban';
 import { RouteTour } from './choreography/tour';
-import { FRAME_AGAIN, FRAME_IDLE_ANIM, FRAME_INTERACTIVE, FrameLoop } from './loop';
+import { FrameLoop, frameFlags } from './loop';
 import type { Renderer, RendererEvent, RendererOptions, TiltMode } from './renderer-api';
 import { ToolHost } from './tool';
 
@@ -97,11 +98,8 @@ export function createCanvasRenderer(
     const tool = f.bare ? drawTool : null;
     paintFrame(f, scene, route, activeLeg, tool, animator.fadeAlpha(now), vp.width, vp.height);
     notifyView();
-    let flags = 0;
-    if (animating || coasting) flags |= FRAME_AGAIN;
-    if (animating || coasting || touching) flags |= FRAME_INTERACTIVE;
-    if ((route && f.animateDash) || tour.playing || pulsing(f)) flags |= FRAME_IDLE_ANIM;
-    return flags;
+    const decorating = (route !== null && f.animateDash) || tour.playing || pulsing(f);
+    return frameFlags(animating || coasting, touching, decorating);
   };
   const drawTool = (): void => tools.draw(ctx, f.proj, f.dpr);
   const loop = new FrameLoop(draw);
@@ -123,14 +121,9 @@ export function createCanvasRenderer(
     if (tools.tap(x, y)) return;
     f.proj.update(cam, vp.width, vp.height, view.zRef);
     const area = view.hitArea(f.proj, x, y);
-    f.selectedArea = area?.id ?? null;
+    const areaId = (f.selectedArea = area?.id ?? null);
     loop.invalidate();
-    emit({
-      type: 'tap',
-      floorId: view.floorId,
-      areaId: area?.id ?? null,
-      poiId: area?.poiId ?? null,
-    });
+    emit({ type: 'tap', floorId: view.floorId, areaId, poiId: area?.poiId ?? null });
   }
 
   const binding: DomBinding = bindDom(canvas, input, tools);
@@ -208,8 +201,7 @@ export function createCanvasRenderer(
       loop.invalidate();
     },
     setUserLocation(m) {
-      f.userOn = m !== null;
-      if (m) [f.userX, f.userY, f.userAccuracyM, f.userStale] = [m.x, m.y, m.accuracyM, m.stale];
+      setUserMark(f, m);
       loop.invalidate();
     },
     setTiltMode: (mode) => dir.setTiltMode(mode),

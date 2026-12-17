@@ -3,6 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { createCamera } from '../../src/engine/camera/index';
 import { Director } from '../../src/engine/director';
+import { setUserMark } from '../../src/engine/layers/draw-user';
+import { FRAME_AGAIN, FRAME_IDLE_ANIM, FRAME_INTERACTIVE, frameFlags } from '../../src/engine/loop';
 import {
   createFrameState,
   DARK_PALETTE,
@@ -111,5 +113,22 @@ describe('marcador de posición del usuario', () => {
     expect(d.cam.cy).toBeCloseTo(30, 0);
     expect(d.cam.zoom).toBeLessThanOrEqual(zoom + 1e-9);
     expect(d.view.floorId).toBeNull();
+  });
+
+  it('setUserMark guarda la marca sin asignar memoria y frameFlags conserva las banderas', () => {
+    const { f } = recording();
+    setUserMark(f, { x: 3, y: 4, accuracyM: 9, stale: true });
+    expect([f.userOn, f.userX, f.userY, f.userAccuracyM, f.userStale]).toEqual([
+      true,
+      3,
+      4,
+      9,
+      true,
+    ]);
+    setUserMark(f, null);
+    expect(f.userOn).toBe(false);
+    expect(frameFlags(true, false, false)).toBe(FRAME_AGAIN | FRAME_INTERACTIVE);
+    expect(frameFlags(false, true, true)).toBe(FRAME_INTERACTIVE | FRAME_IDLE_ANIM);
+    expect(frameFlags(false, false, false)).toBe(0);
   });
 });

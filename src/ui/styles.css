@@ -340,6 +340,88 @@ button {
   cursor: crosshair;
 }
 
+/* "Seguir mi ubicación" (F7, D-39): map button, status pill, origin buttons, zone notice */
+.map-btn.follow.on {
+  background: var(--assist);
+  color: var(--surface);
+}
+.follow-pill {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--top-h) + 60px);
+  left: calc(var(--safe-l) + 16px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 104px);
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.follow-pill .dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--assist);
+}
+.follow-pill.stale .dot {
+  background: var(--muted);
+}
+.follow-pill.error .dot {
+  background: var(--accent);
+}
+.follow-pill .pill-close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -8px -12px -8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+.app[data-sheet='full'] .follow-pill {
+  visibility: hidden;
+}
+.locate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+.locate-row > button,
+.zone-actions > button {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.secondary.follow.on {
+  border-color: var(--assist);
+  background: var(--assist-bg);
+  color: var(--assist);
+}
+.zone-notice {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--assist);
+  border-radius: 10px;
+  background: var(--assist-bg);
+}
+.zone-notice p {
+  margin: 0 0 8px;
+}
+.zone-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 /* ── Bottom sheet ─────────────────────────────────────────────────────── */
 .sheet {
   position: absolute;

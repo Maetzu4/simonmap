@@ -116,7 +116,7 @@ export function AppShell(props: {
           />
         )}
         {stage === 'place' && <PlacePanel state={state} ctl={ctl} />}
-        {stage === 'route' && <ItineraryView state={state} map={map} />}
+        {stage === 'route' && <ItineraryView state={state} ctl={ctl} map={map} />}
         {stage === 'home' && (
           <>
             <Suggestions

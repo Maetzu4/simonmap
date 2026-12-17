@@ -1,7 +1,6 @@
 // app/: persisted preferences and the controller wiring of "Usar mi ubicación" (F6).
-import { signal } from '@preact/signals';
 import { describe, expect, it } from 'vitest';
-import { siteToGeo, type RouteMode, type SearchResult } from '../../src/core/index';
+import { siteToGeo } from '../../src/core/index';
 import { createController } from '../../src/app/controller';
 import {
   DEFAULT_PREFS,
@@ -13,8 +12,8 @@ import {
 } from '../../src/app/prefs';
 import { readUrlParams } from '../../src/app/url-params';
 import { simulatedLocationSource } from '../../src/location/index';
-import type { ConsoleState, LocateView, PlanView, SheetSnap, ThemePref } from '../../src/ui/types';
 import { runtimeOf } from '../helpers/runtime';
+import { freshState } from '../helpers/state';
 
 const SITES = ['site:s1', 'site:s2'];
 
@@ -70,24 +69,6 @@ describe('contrato de URL', () => {
     expect(readUrlParams('', '#gps=0').gps).toBe(false);
   });
 });
-
-function freshState(): ConsoleState {
-  return {
-    query: signal(''),
-    destination: signal<SearchResult | null>(null),
-    origin: signal('site:s1'),
-    mode: signal<RouteMode>('standard'),
-    when: signal('2026-11-30T15:00'),
-    plan: signal<PlanView | null>(null),
-    activeLeg: signal(0),
-    sheet: signal<SheetSnap>('peek'),
-    theme: signal<ThemePref>('auto'),
-    announce: signal(''),
-    locate: signal<LocateView>({ status: 'idle' }),
-    insetTop: signal(0),
-    insetBottom: signal(0),
-  };
-}
 
 describe('controlador · Usar mi ubicación', () => {
   const { index } = runtimeOf();

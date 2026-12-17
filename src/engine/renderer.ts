@@ -3,14 +3,14 @@
 // through that small API and its events. This file only wires the pieces together: the camera
 // director (director.ts), the paint order (layers/compose.ts), the input and the frame loop.
 import type { DatasetIndex } from '../core/index';
-import type { Viewport } from './camera/ops';
+import { sameInsets, type Viewport } from './camera/ops';
 import { copyCamera } from './camera/state';
 import { observeCanvas } from './canvas-observers';
 import { Director } from './director';
 import { bindDom, type DomBinding } from './gestures/bind-dom';
 import { InputController, type InputHost } from './gestures/controller';
-import { drawBase, drawOverlay } from './layers/compose';
-import { createFrameState, setScreen } from './layers/frame';
+import { paintFrame } from './layers/compose';
+import { createFrameState } from './layers/frame';
 import { measureLabels } from './layers/labels';
 import { buildRouteGeometry, type RouteGeometry } from './layers/route-geometry';
 import { pulsing } from './layers/draw-route';
@@ -94,21 +94,8 @@ export function createCanvasRenderer(
     f.semiBuilding = view.semiBuilding;
     f.animateDash = !reduced() && visible;
     f.bare = tools.tool !== null;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = f.pal.background;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    drawBase(f, scene);
-    if (f.bare) tools.draw(ctx, f.proj, f.dpr);
-    else drawOverlay(f, scene, route, activeLeg);
-    const fade = animator.fadeAlpha(now);
-    if (fade < 1) {
-      setScreen(f);
-      ctx.globalAlpha = 1 - fade;
-      ctx.fillStyle = f.pal.background;
-      ctx.fillRect(0, 0, vp.width, vp.height);
-      ctx.globalAlpha = 1;
-    }
+    const tool = f.bare ? drawTool : null;
+    paintFrame(f, scene, route, activeLeg, tool, animator.fadeAlpha(now), vp.width, vp.height);
     notifyView();
     let flags = 0;
     if (animating || coasting) flags |= FRAME_AGAIN;
@@ -116,6 +103,7 @@ export function createCanvasRenderer(
     if ((route && f.animateDash) || tour.playing || pulsing(f)) flags |= FRAME_IDLE_ANIM;
     return flags;
   };
+  const drawTool = (): void => tools.draw(ctx, f.proj, f.dpr);
   const loop = new FrameLoop(draw);
 
   function stopTour(): void {
@@ -219,19 +207,17 @@ export function createCanvasRenderer(
       f.highlightPoi = poiId;
       loop.invalidate();
     },
+    setUserLocation(m) {
+      f.userOn = m !== null;
+      if (m) [f.userX, f.userY, f.userAccuracyM, f.userStale] = [m.x, m.y, m.accuracyM, m.stale];
+      loop.invalidate();
+    },
     setTiltMode: (mode) => dir.setTiltMode(mode),
+    reveal: (x, y, radiusM) => dir.reveal(x, y, radiusM),
     zoomBy: (direction) => input.key(direction > 0 ? '+' : '-'),
     resetView: () => dir.resetView(),
     setInsets(ins) {
-      const old = vp.inset;
-      if (
-        old &&
-        old.top === ins.top &&
-        old.right === ins.right &&
-        old.bottom === ins.bottom &&
-        old.left === ins.left
-      )
-        return;
+      if (sameInsets(vp.inset, ins)) return;
       const wasDefault = !sized || view.isDefault(cam, vp);
       vp.inset = { ...ins };
       view.update(vp);

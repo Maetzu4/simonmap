@@ -8,6 +8,15 @@ const DEG = Math.PI / 180;
 const scratch = new Projection();
 const w0: [number, number] = [0, 0];
 
+/** Same four margins (a or b may be missing). */
+export const sameInsets = (a: Insets | undefined, b: Insets | undefined): boolean =>
+  !!a &&
+  !!b &&
+  a.top === b.top &&
+  a.right === b.right &&
+  a.bottom === b.bottom &&
+  a.left === b.left;
+
 /** Screen margins covered by floating UI (search bar, bottom sheet), in CSS px. */
 export interface Insets {
   top: number;

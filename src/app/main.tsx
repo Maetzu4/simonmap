@@ -15,6 +15,7 @@ import { createController } from './controller';
 import { loadDevModule } from './dev-loader';
 import { loadPrefs, safeStorage, savePrefs } from './prefs';
 import { appState, consoleState } from './store';
+import { simulatedGps } from './sim-walk';
 import { readUrlParams } from './url-params';
 
 const dataset = loadDataset(datasetJson);
@@ -96,12 +97,16 @@ effect(() => {
   });
 });
 
-// GPS only on an explicit "Usar mi ubicación" (§10, REGLAS §5.5); `gps=0` switches it off.
+// GPS only on an explicit "Usar mi ubicación" / "Seguir mi ubicación" (§10, REGLAS §5.5);
+// `gps=0` switches it off and `gps=sim` replays a walk between the sites instead (D-39).
 const geo = 'geolocation' in navigator ? navigator.geolocation : undefined;
-const ctl = createController(dataset, consoleState, basemapJson, {
-  location: params.gps && geo ? browserLocationSource(geo) : null,
-  now: () => Date.now(),
-});
+const now = (): number => Date.now();
+const location = params.gpsSim
+  ? simulatedGps(dataset, now)
+  : params.gps && geo
+    ? browserLocationSource(geo)
+    : null;
+const ctl = createController(dataset, consoleState, basemapJson, { location, now });
 
 // Service worker: pwa target only (the single build never registers it, D-37).
 if (__BUILD_TARGET__ === 'pwa') {

@@ -2,6 +2,29 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.8.0] — 2026-12-17 · Fase 7
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.8.0 · Datos 0.2.0**.
+
+### App
+
+- **«Seguir mi ubicación» / «Detener» (D-39):** seguimiento continuo opcional con `watchPosition`, desde la tarjeta del destino o el botón redondo del plano. Nunca arranca solo; nada se guarda. `LocationSource.watch()` con detención idempotente (`clearWatch` una sola vez y nada se entrega después).
+- **Filtro de ruido (`location/filter.ts`):** descarta lecturas antiguas (> 30 s) o desordenadas, con precisión peor que 50 m o con saltos irreales (> 7 m/s tras restar ambas precisiones); tras 3 saltos seguidos re-ancla, y el cambio de zona se informa igual.
+- **Geocercas (`location/geofence.ts`):** Sede 1, Sede 2, «la calle, entre las sedes» (≤ 60 m de una sede) y «fuera del campus». Margen de 15 m para decidir la sede, permanencia de 10 s para entrar e histéresis de 20 m para salir (§10.2).
+- **Marcador en el plano:** punto azul con halo de precisión en metros sobre el suelo (se inclina con el isométrico), gris con señal débil; capa propia `user` entre los marcadores y las etiquetas. La cámara se acerca a la persona solo en el primer fix y si no hay ruta.
+- **Píldora de estado** bajo la fila de pisos: «Sede 1 · ±8 m», «Buscando señal…», «Señal débil · última posición» o «Ubicación no disponible» (con cerrar).
+- **Cambio de zona:** sin ruta, «Mi ubicación» sigue a la persona como origen y se anuncia «Entraste a Sede 2.»; con ruta, aparece «Llegaste a Sede 2. ¿Recalcular la ruta desde aquí?» con «Recalcular desde aquí» / «Ahora no». El paso nunca avanza solo.
+- **Degradación:** sin permiso (como dentro del artefacto de Claude) o sin GPS, mensaje en español y ambos botones se retiran; `timeout`/`unavailable` solo ponen el marcador en gris. `?gps=sim` simula en el escritorio la ruta estándar Sede 1 → Sede 2 a 1,4 m/s.
+- **QA (D-40):** «teatro» ahora elige el Teatro y no sus camerinos (desempate por nombre propio, §9.4); el build `single` lleva el ícono en línea y ya no pide `/favicon.ico`.
+- **Deuda técnica:** `src/dev/session.ts` baja a 247 líneas (tipos en `session-types.ts`); `renderer.ts` delega el pintado a `paintFrame` y la comparación de márgenes a `sameInsets`.
+- **QA funcional** en Chrome headless 393×852 (DPR 3), claro y oscuro, normal y `embed=1`: A204 → B204 en pico accesible (sube por la rampa del Bloque B), C301 accesible → asistencia en la Portería del Bloque C, túnel del Bloque A → Teatro (estándar por el túnel; accesible → asistencia) y Sede 1 → Sede 2 con «Ver recorrido» (17/17 pasos). Seguimiento con permiso denegado, concedido (Sede 1 → Sede 2 → aviso → recalcular) y `gps=sim`. **0 errores y 0 avisos de consola.**
+- **Pre-commit:** el commit de cierre pasa por `simple-git-hooks` + `lint-staged` (ESLint `--max-warnings=0` y Prettier), sin `--no-verify`.
+- Pruebas: **353** (38 nuevas: `watchPosition` real y simulado, filtro de precisión y saltos, re-anclaje, geocercas de Sede 1/Sede 2/calle/fuera del campus con permanencia e histéresis, trayectos simulados, detención limpia, controlador de seguimiento, aviso de recálculo, marcador y halo, `reveal`, `gps=sim` y las rutas estrella de QA). Build `single`: ~358 KB (~98 KB gzip).
+
+### Datos
+
+- Sin cambios (`datasetVersion` 0.2.0). Nuevo `docs/CHECKLIST_PLANOS_OFICIALES.md` para sustituir el mapa demostrativo por los planos oficiales (`assets/plans/` + `wfPatch` + borrar `campus.demo`).
+
 ## [0.7.0] — 2026-12-17 · Fase 6
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.7.0 · Datos 0.2.0**.

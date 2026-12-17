@@ -6,6 +6,7 @@ import { signal, useSignal, useSignalEffect, type Signal } from '@preact/signals
 import { useEffect, useRef } from 'preact/hooks';
 import { createCanvasRenderer, type Renderer, type RendererEvent } from '../engine/index';
 import { FloorPicker } from './floor-picker';
+import { FollowMapButton, FollowPill } from './follow-controls';
 import { pagePalette, watchTheme } from './map-palette';
 import { strings as t } from './strings.es';
 import type { ConsoleController, ConsoleState } from './types';
@@ -122,6 +123,24 @@ export function MapView({
     if (target && !state.plan.peek()) r.showFloor(target);
   });
 
+  // Followed position → marker with its accuracy halo (D-39). The camera moves only once, on
+  // the first fix and when no route is on screen, so the person sees where they are.
+  const revealed = useRef(false);
+  useSignalEffect(() => {
+    const tr = state.track.value;
+    const r = rRef.current;
+    if (!ready.value || !r) return;
+    if (tr.status !== 'on') {
+      revealed.current = false;
+      r.setUserLocation(null);
+      return;
+    }
+    r.setUserLocation({ x: tr.x, y: tr.y, accuracyM: tr.accuracyM, stale: tr.stale });
+    if (revealed.current) return;
+    revealed.current = true;
+    if (!state.plan.peek()?.ok) r.reveal(tr.x, tr.y, Math.max(40, tr.accuracyM * 2));
+  });
+
   // Computed route → drawn; active step → framed on its floor.
   const lastPlan = useRef<unknown>(undefined);
   useSignalEffect(() => {
@@ -159,6 +178,7 @@ export function MapView({
           {where}
         </span>
       </div>
+      <FollowPill state={state} ctl={ctl} />
       <div class="map-controls" role="group" aria-label={t.mapLabel.split('.')[0]}>
         {plan?.ok && (
           <button
@@ -176,6 +196,7 @@ export function MapView({
             <span aria-hidden="true">{playing ? '■' : '▶'}</span>
           </button>
         )}
+        <FollowMapButton state={state} ctl={ctl} />
         {!isDefault.value && (
           <button
             type="button"

@@ -131,6 +131,18 @@ export class Director {
     this.flyTo(true);
   }
 
+  /**
+   * Brings a ground point into the free part of the screen (the user's first fix, D-39): frames
+   * a box of `radiusM` around it, never zooming in past the current zoom. Floor and tilt stay.
+   */
+  reveal(x: number, y: number, radiusM: number): void {
+    const { target } = this;
+    copyCamera(this.cam, target);
+    const box = { minX: x - radiusM, minY: y - radiusM, maxX: x + radiusM, maxY: y + radiusM };
+    frameBounds(target, this.vp, box, 24, this.cam.zoom);
+    this.flyTo(true);
+  }
+
   setTiltMode(mode: TiltMode): void {
     if (this.view.mapping) return;
     this.tiltPref = mode;

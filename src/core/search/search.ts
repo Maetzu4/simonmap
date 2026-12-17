@@ -137,7 +137,7 @@ export function search(
       break;
   }
 
-  const ranked = rank(index, out, opts);
+  const ranked = rank(index, out, opts, normalizeText(query));
   return {
     query,
     parsed,
@@ -199,7 +199,15 @@ function buildingResult(index: DatasetIndex, id: string): SearchResult | null {
   };
 }
 
-function rank(index: DatasetIndex, list: SearchResult[], opts: SearchOptions): SearchResult[] {
+function rank(
+  index: DatasetIndex,
+  list: SearchResult[],
+  opts: SearchOptions,
+  q: string,
+): SearchResult[] {
+  // Within one match class, the place whose own name is the query beats one reached through an
+  // alias or a longer name ("teatro" → Teatro before Camerinos del Teatro; QA F7).
+  const ownName = (r: SearchResult): number => (normalizeText(r.title) === q ? 0 : 1);
   const distanceOf = (r: SearchResult): number => {
     if (!opts.origin) return 0;
     const p = r.kind === 'poi' ? index.pois.get(r.id) : undefined;
@@ -208,6 +216,8 @@ function rank(index: DatasetIndex, list: SearchResult[], opts: SearchOptions): S
   };
   return [...list].sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
+    const own = ownName(a) - ownName(b);
+    if (own !== 0) return own;
     if (opts.originSiteId) {
       const sa = a.siteId === opts.originSiteId ? 0 : 1;
       const sb = b.siteId === opts.originSiteId ? 0 : 1;

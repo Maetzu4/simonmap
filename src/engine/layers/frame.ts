@@ -44,6 +44,12 @@ export interface FrameState {
   pulseY: number;
   pulseZ: number;
   pulseAssist: boolean;
+  /** User position (D-39): SITE metres on the ground, accuracy radius, stale = grey. */
+  userOn: boolean;
+  userX: number;
+  userY: number;
+  userAccuracyM: number;
+  userStale: boolean;
   /** Tests only: when not null, each layer pushes its name here, in paint order. */
   trace: string[] | null;
 }
@@ -75,6 +81,11 @@ export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
     pulseY: 0,
     pulseZ: 0,
     pulseAssist: false,
+    userOn: false,
+    userX: 0,
+    userY: 0,
+    userAccuracyM: 0,
+    userStale: false,
     trace: null,
   };
 }

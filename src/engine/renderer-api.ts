@@ -17,6 +17,15 @@ export type RendererEvent =
   /** The route preview started or stopped (by itself at the end, or by a touch). */
   | { type: 'preview'; playing: boolean };
 
+/** The user's position (D-39): SITE metres on the ground and the accuracy radius. */
+export interface UserMark {
+  x: number;
+  y: number;
+  accuracyM: number;
+  /** No fresh fix for a while: drawn grey. */
+  stale: boolean;
+}
+
 export interface RendererOptions {
   /** Contents of assets/urban/basemap.json (parsed defensively; omit for no basemap). */
   basemap?: unknown;
@@ -38,6 +47,10 @@ export interface Renderer {
   stopRoute(): void;
   readonly previewing: boolean;
   setHighlight(poiId: string | null): void;
+  /** Shows (or hides, with null) the user's position with its accuracy halo. Never moves the camera. */
+  setUserLocation(mark: UserMark | null): void;
+  /** Brings a ground point (SITE metres) into view, keeping floor, tilt and at most the zoom. */
+  reveal(x: number, y: number, radiusM: number): void;
   setTiltMode(mode: TiltMode): void;
   /** Zoom step around the center (the on-screen +/− buttons; same as the keys). */
   zoomBy(direction: 1 | -1): void;

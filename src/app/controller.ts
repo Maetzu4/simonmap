@@ -15,6 +15,7 @@ import {
 } from '../core/index';
 import { locateOnCampus, type LocationSource } from '../location/index';
 import { strings as t } from '../ui/strings.es';
+import { createFollow } from './follow';
 import type { ConsoleController, ConsoleState, OriginOption, PlanView } from '../ui/types';
 
 export interface ControllerDeps {
@@ -46,11 +47,26 @@ export function createController(
   const clockOf = (when: string): Clock =>
     when === 'now' ? clockFrom(() => Date.now()) : fixedClock(Date.parse(`${when}:00-05:00`));
 
+  const follow = deps.location
+    ? createFollow({
+        index,
+        state,
+        location: deps.location,
+        now: deps.now,
+        labelOf,
+        replan: () => ctl.planCurrent(),
+      })
+    : null;
+
   const ctl: ConsoleController = {
     index,
     basemap,
     origins,
     canLocate: deps.location !== null,
+    follow: () => follow?.start(),
+    stopFollow: () => follow?.stop(),
+    replanFromHere: () => follow?.replanFromHere(),
+    dismissZoneNotice: () => follow?.dismiss(),
     async locate() {
       if (!deps.location || state.locate.value.status === 'busy') return;
       state.locate.value = { status: 'busy' };
@@ -100,6 +116,7 @@ export function createController(
       }
       state.plan.value = view;
       state.activeLeg.value = 0;
+      state.zoneNotice.value = null;
       state.announce.value = view.ok ? routeAnnouncement(view) : `${t.routeError}. ${view.error}`;
     },
     poiResult(poiId) {

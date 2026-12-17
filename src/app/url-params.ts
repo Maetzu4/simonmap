@@ -7,6 +7,8 @@ export interface UrlParams {
   dev: boolean;
   /** False with `gps=0`: location is switched off completely (§11.1). */
   gps: boolean;
+  /** `gps=sim`: a simulated walk between the sites replaces the GPS (desktop tests, D-39). */
+  gpsSim: boolean;
 }
 
 export function readUrlParams(search: string, hash: string): UrlParams {
@@ -15,5 +17,6 @@ export function readUrlParams(search: string, hash: string): UrlParams {
   const get = (k: string): string | null => fromQuery.get(k) ?? fromHash.get(k);
   const embed = get('embed') === '1';
   const dev = !embed && (get('dev') === '1' || get('dev') === 'true');
-  return { embed, dev, gps: get('gps') !== '0' };
+  const gps = get('gps');
+  return { embed, dev, gps: gps !== '0', gpsSim: gps === 'sim' };
 }

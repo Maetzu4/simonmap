@@ -33,6 +33,9 @@ export interface Palette {
   signal: string;
   /** Pulse of the assistance point (assist legs). */
   assist: string;
+  /** User position dot and halo (D-39); grey when the fix is old. */
+  user: string;
+  userStale: string;
   route: string;
   routeActive: string;
   routeCasing: string;
@@ -75,6 +78,8 @@ export const LIGHT_PALETTE: Palette = {
   danger: '#d9480f',
   signal: '#1e1e1e',
   assist: '#2563c9',
+  user: '#1a73e8',
+  userStale: '#8a8a8a',
   route: '#5d5d5d',
   routeActive: '#c8001f',
   routeCasing: '#ffffff',
@@ -116,6 +121,8 @@ export const DARK_PALETTE: Palette = {
   danger: '#ff7a45',
   signal: '#000000',
   assist: '#5b93f0',
+  user: '#4c9bff',
+  userStale: '#777777',
   route: '#a8a8a8',
   routeActive: '#ff4d5e',
   routeCasing: '#0e0e0e',

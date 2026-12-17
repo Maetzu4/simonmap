@@ -37,6 +37,31 @@ export type LocateView =
   | { status: 'ok'; nodeId: string; label: string; distanceM: number }
   | { status: 'error'; reason: LocateFailure };
 
+/** Continuous mode "Seguir mi ubicación" (D-39). */
+export type TrackView =
+  | { status: 'off' }
+  /** Started, no usable fix yet. */
+  | { status: 'waiting' }
+  | {
+      status: 'on';
+      /** SITE metres and accuracy radius of the last accepted fix. */
+      x: number;
+      y: number;
+      accuracyM: number;
+      /** Confirmed zone (site id, `street`, `off`) and its Spanish label; null = undecided. */
+      zone: string | null;
+      zoneLabel: string | null;
+      /** Weak or lost signal since that fix: the marker turns grey. */
+      stale: boolean;
+    }
+  | { status: 'error'; reason: LocateFailure };
+
+/** "Cambiaste de zona": suggests planning again from the current position (never automatic). */
+export interface ZoneNotice {
+  text: string;
+  canReplan: boolean;
+}
+
 export interface ConsoleState {
   query: Signal<string>;
   destination: Signal<SearchResult | null>;
@@ -52,6 +77,8 @@ export interface ConsoleState {
   /** Polite announcement for screen readers (route ready, step, peak, location). */
   announce: Signal<string>;
   locate: Signal<LocateView>;
+  track: Signal<TrackView>;
+  zoneNotice: Signal<ZoneNotice | null>;
   /** Pixels covered by the floating search bar and by the sheet (map framing, D-36). */
   insetTop: Signal<number>;
   insetBottom: Signal<number>;
@@ -72,4 +99,11 @@ export interface ConsoleController {
   poiResult(poiId: string): SearchResult | null;
   /** Explicit "Usar mi ubicación": one reading, snapped to the outdoor graph (§10). */
   locate(): Promise<void>;
+  /** "Seguir mi ubicación": starts watchPosition (explicit action only, D-39). */
+  follow(): void;
+  /** "Detener": stops the watch and hides the marker. */
+  stopFollow(): void;
+  /** Zone notice → plan again from the last position. */
+  replanFromHere(): void;
+  dismissZoneNotice(): void;
 }

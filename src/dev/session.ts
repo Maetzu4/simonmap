@@ -16,36 +16,9 @@ import { calibrationStatus, fitImageToBox, boxOf, planSrc } from './model/calibr
 import * as d from './model/draft';
 import { buildPatch, externallyLinked } from './model/export';
 import { checkDraft } from './model/geometry';
+import type { AreaKind, DraftState, Mode, PlanImage, Selection } from './session-types';
 
-export type AreaKind = FloorFile['areas'][number]['kind'];
-
-export type Mode = 'select' | 'node' | 'edge' | 'area' | 'calib';
-
-export type Selection =
-  | { kind: 'node'; id: string }
-  | { kind: 'edge'; a: string; b: string }
-  | { kind: 'area'; id: string }
-  | { kind: 'calib'; index: number }
-  | null;
-
-export interface PlanImage {
-  source: CanvasImageSource;
-  width: number;
-  height: number;
-  name: string;
-  /** Generated from the floor's areas (practice, never exported as setPlan). */
-  placeholder: boolean;
-  blob?: Blob;
-}
-
-/** What a stored draft restores (storage.ts persists it in IndexedDB). */
-export interface DraftState {
-  work: FloorFile;
-  calibPoints: CalibrationPoint[];
-  planSrc: string | null;
-  author: string;
-  note: string;
-}
+export type { AreaKind, DraftState, Mode, PlanImage, Selection } from './session-types';
 
 const UNDO_MAX = 100;
 

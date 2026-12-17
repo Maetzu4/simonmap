@@ -1,5 +1,7 @@
-// Destination chosen: where it is, where you leave from (list or "Usar mi ubicación"), the
+// Destination chosen: where it is, where you leave from (list, "Usar mi ubicación" or "Seguir
+// mi ubicación"), the
 // departure time (to try peak hours) and "Cómo llegar". The mode switch is in the sheet header.
+import { canOfferLocation, FollowButton } from './follow-controls';
 import { strings as t } from './strings.es';
 import type { ConsoleController, ConsoleState } from './types';
 
@@ -9,8 +11,6 @@ export function PlacePanel({ state, ctl }: { state: ConsoleState; ctl: ConsoleCo
   const groups = [...new Set(ctl.origins.map((o) => o.group))];
   const loc = state.locate.value;
   const canPlan = dest.kind === 'poi';
-  const blocked =
-    loc.status === 'error' && (loc.reason === 'denied' || loc.reason === 'unsupported');
   const custom = state.when.value !== 'now';
 
   return (
@@ -47,16 +47,19 @@ export function PlacePanel({ state, ctl }: { state: ConsoleState; ctl: ConsoleCo
             </select>
           </label>
 
-          {ctl.canLocate && !blocked && (
-            <button
-              type="button"
-              class="secondary locate"
-              disabled={loc.status === 'busy'}
-              onClick={() => void ctl.locate()}
-            >
-              <span aria-hidden="true">◎ </span>
-              {loc.status === 'busy' ? t.locating : t.useMyLocation}
-            </button>
+          {canOfferLocation(state, ctl) && (
+            <div class="locate-row">
+              <button
+                type="button"
+                class="secondary locate"
+                disabled={loc.status === 'busy'}
+                onClick={() => void ctl.locate()}
+              >
+                <span aria-hidden="true">◎ </span>
+                {loc.status === 'busy' ? t.locating : t.useMyLocation}
+              </button>
+              <FollowButton state={state} ctl={ctl} />
+            </div>
           )}
           {loc.status === 'error' && <p class="message">{t.locateError[loc.reason]}</p>}
           {loc.status === 'ok' && (

@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
-> **Versión del documento:** 1.6 · 2026-12-17 (F6: mapa demostrativo, interfaz móvil, ubicación y PWA, D-35 a D-38; 1.5: escena urbana y coreografía, D-33 y D-34)
-> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0), F5 (v0.6.0) y F6 (v0.7.0) entregadas. Los datos actuales son un **mapa demostrativo ficticio** (D-35). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Versión del documento:** 1.7 · 2026-12-17 (F7: seguimiento continuo y geocercas, QA, D-39 y D-40; 1.6: mapa demostrativo, interfaz móvil, ubicación y PWA, D-35 a D-38)
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0), F5 (v0.6.0), F6 (v0.7.0) y F7 (v0.8.0) entregadas. Los datos actuales son un **mapa demostrativo ficticio** (D-35). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
@@ -220,7 +220,7 @@ Valores fijados en F2 (D-26): `zoom` = log2 de px/m en `[−1, 7]`; `azimuth` = 
    - pisos superiores: solo contorno con alfa ≈ 0,12.
 4. Pasarelas a su elevación, opacas si conectan con el piso activo.
 5. Ruta: polilínea con guiones animados. El tramo actual va resaltado y los tramos de otros pisos atenuados.
-6. Marcadores (origen, destino, conectores).
+6. Marcadores (origen, destino, conectores) y, desde F7, la **posición del usuario** con su halo de precisión (capa `user`, D-39).
 7. **Etiquetas en espacio de pantalla:** siempre derechas, con descarte por colisión y prioridad según el zoom.
 
 Desde F5 (D-33): la capa 1 dibuja `assets/urban/basemap.json` (sedes, calzadas, andenes, plazoletas, zonas verdes) y los cruces del grafo exterior, distinguidos por tipo (`signalized` con semáforos y bordes sólidos, `zebra` con franjas, `uncontrolled` con bordes discontinuos) y con aviso de rampas (`!` si `curbRamps: false`, `?` si `null`). La capa 2 intercala por profundidad los prismas (con los muros que miran al observador) y las pasarelas que no tocan el piso activo; el tramo de una pasarela dentro de un bloque dibujado como prisma se pinta justo antes de ese prisma. Etiquetas: lejos, las sedes; más cerca, los salones del piso activo, los bloques y las calles.
@@ -382,7 +382,7 @@ Se busca en `name`, `aliases[]`, `category` y `tags` del POI ("Biblioteca", "Sal
 
 ### 9.4 Ranking y presentación
 
-**Orden:** código exacto > prefijo de código > alias o nombre exacto > prefijo > coincidencia parcial por tokens. **Desempate:** misma sede que el origen conocido > menor distancia.
+**Orden:** código exacto > prefijo de código > alias o nombre exacto > prefijo > coincidencia parcial por tokens. **Desempate:** nombre propio igual a la consulta (D-40) > misma sede que el origen conocido > menor distancia.
 
 **Cada resultado muestra siempre la ruta jerárquica completa:** `Sede 1 · Bloque A · Piso 2`.
 
@@ -418,6 +418,8 @@ Abrir → "¿A dónde vas?" (buscador)                         ← jamás se pid
 - `watchPosition` **solo durante tramos exteriores**. Al entrar en la geocerca destino se muestra un aviso sutil ("Llegaste a Sede 2, ¿continuar?"). El paso nunca avanza solo.
 - **Interfaz `LocationSource`** con dos implementaciones: GPS real y simulador de trayectos (para probar geocercas desde el escritorio).
 
+**Implementado en F7 (D-39):** `location/` = `source.ts` (lectura y `watch`), `filter.ts` (antigüedad 30 s, precisión ≤ 50 m, saltos > 7 m/s), `geofence.ts` (zonas `s1`, `s2`, `street` a ≤ 60 m de una sede y `off`; margen 15 m, permanencia 10 s, histéresis 20 m), `tracker.ts` (`CampusTracker` puro y `startTracking` con detención limpia) y `simulate.ts`. El seguimiento lo enciende la persona con «Seguir mi ubicación» (no solo en tramos exteriores) y lo apaga con «Detener». Sin ruta, el origen «Mi ubicación» sigue a la persona; con ruta, un cambio de zona sugiere «Recalcular desde aquí». El plano muestra el punto con su halo de precisión (capa `user`). `gps=sim` reproduce la ruta Sede 1 → Sede 2 en el escritorio.
+
 ---
 
 ## 11. Integración: contrato de URL, modo embed y WebView
@@ -430,7 +432,7 @@ Abrir → "¿A dónde vas?" (buscador)                         ← jamás se pid
 | `from` | ID de POI o nodo · `site:s1` | Origen. Si es una sede → su `defaultOrigin`. |
 | `mode` | `std` \| `acc` | Modo de ruta (por defecto `std`). |
 | `embed` | `1` | Modo integrado (§11.2). |
-| `gps` | `0` | Desactiva por completo la ubicación. |
+| `gps` | `0` \| `sim` | `0` desactiva por completo la ubicación; `sim` la reemplaza por un recorrido simulado Sede 1 → Sede 2 para probar el seguimiento en el escritorio (D-39). |
 | `dev` | `1` | Herramienta de mapeo (ignorado si `embed=1`). |
 | `v` | `1` | Versión del contrato. |
 
@@ -584,6 +586,8 @@ Estos presupuestos se verifican al cierre de cada fase con el visor de rendimien
 | D-36 | Interfaz a pantalla completa con hoja inferior; `Renderer.setInsets` para encuadrar en el área libre. |
 | D-37 | PWA con plugin propio (`dist-pwa/`), sin `vite-plugin-pwa`; `single` sin service worker, verificado en cada build. |
 | D-38 | Ubicación de F6: una lectura explícita encajada al grafo exterior; geocercas continuas en F7. |
+| D-39 | Seguimiento continuo opcional: filtro de ruido, zonas `s1`/`s2`/`street`/`off`, marcador con halo y sugerencia de recálculo. |
+| D-40 | QA de F7: nombre propio primero en la búsqueda, ícono en línea en `single`, división de `session.ts`. |
 
 ### Preguntas cerradas (2026-11-30)
 

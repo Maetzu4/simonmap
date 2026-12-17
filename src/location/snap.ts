@@ -2,6 +2,7 @@
 // metres, checked (age, accuracy, distance to the campus) and snapped to the nearest node of
 // the outdoor graph. The site is decided only with margin to spare (§10.2). Pure: no DOM.
 import { geoToSite, pointInPolygon, type DatasetIndex, type Vec2 } from '../core/index';
+import { distanceToEdge } from './geofence';
 import {
   LocationReadError,
   type GeoReading,
@@ -46,22 +47,6 @@ export interface Located {
 
 export type LocateResult = Located | { ok: false; reason: LocateFailure };
 
-/** Distance from `p` to the closest edge of `poly`. */
-function distanceToEdge(p: Vec2, poly: Vec2[]): number {
-  let best = Infinity;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const a = poly[j] as Vec2;
-    const b = poly[i] as Vec2;
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    const len2 = dx * dx + dy * dy;
-    const t =
-      len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2));
-    best = Math.min(best, Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy)));
-  }
-  return best;
-}
-
 /** Site containing the point with margin to spare, or null (outside or ambiguous, §10.2). */
 export function siteOf(index: DatasetIndex, p: Vec2, accuracyM: number, marginM: number) {
   const origin = index.dataset.campus.origin;
@@ -75,6 +60,20 @@ export function siteOf(index: DatasetIndex, p: Vec2, accuracyM: number, marginM:
   return hits.length === 1 ? (hits[0] ?? null) : null;
 }
 
+/** Nearest node of the outdoor graph (`kind: exterior`) to a SITE point. */
+export function nearestOutdoorNode(
+  index: DatasetIndex,
+  p: Vec2,
+): { id: string; d: number; landmark: string | null } | null {
+  let best: { id: string; d: number; landmark: string | null } | null = null;
+  for (const n of index.dataset.nodes) {
+    if (n.kind !== 'exterior') continue;
+    const d = Math.hypot(n.x - p[0], n.y - p[1]);
+    if (!best || d < best.d) best = { id: n.id, d, landmark: n.landmark ?? null };
+  }
+  return best;
+}
+
 /** Checks a reading and snaps it to the nearest outdoor node. */
 export function snapReading(
   index: DatasetIndex,
@@ -85,12 +84,7 @@ export function snapReading(
   if (nowMs - r.timestamp > rules.maxAgeMs) return { ok: false, reason: 'stale' };
   if (!(r.accuracyM <= rules.maxAccuracyM)) return { ok: false, reason: 'imprecise' };
   const p = geoToSite(r.lat, r.lon, index.dataset.campus.origin);
-  let best: { id: string; d: number; landmark: string | null } | null = null;
-  for (const n of index.dataset.nodes) {
-    if (n.kind !== 'exterior') continue;
-    const d = Math.hypot(n.x - p[0], n.y - p[1]);
-    if (!best || d < best.d) best = { id: n.id, d, landmark: n.landmark ?? null };
-  }
+  const best = nearestOutdoorNode(index, p);
   if (!best || best.d > rules.maxSnapM) return { ok: false, reason: 'far' };
   return {
     ok: true,

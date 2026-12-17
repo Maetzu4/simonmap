@@ -2,11 +2,20 @@
 // announced, assist alerts that stay visible with the full destination (REGLAS §5.1, §5.6).
 import { useSignalEffect } from '@preact/signals';
 import { useRef } from 'preact/hooks';
+import { ZoneNoticeCard } from './follow-controls';
 import type { MapLink } from './map-view';
 import { strings as t } from './strings.es';
-import type { ConsoleState } from './types';
+import type { ConsoleController, ConsoleState } from './types';
 
-export function ItineraryView({ state, map }: { state: ConsoleState; map: MapLink }) {
+export function ItineraryView({
+  state,
+  ctl,
+  map,
+}: {
+  state: ConsoleState;
+  ctl: ConsoleController;
+  map: MapLink;
+}) {
   const lastLeg = useRef<{ plan: unknown; leg: number } | null>(null);
 
   // Announce each step change (not the first one: the route announcement covers it).
@@ -78,6 +87,8 @@ export function ItineraryView({ state, map }: { state: ConsoleState; map: MapLin
         </div>
         {close}
       </div>
+
+      <ZoneNoticeCard state={state} ctl={ctl} />
 
       <button
         type="button"

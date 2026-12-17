@@ -43,7 +43,8 @@ export {
   LINK_OVERVIEW,
   VERTICAL_DIM,
 } from './draw-vertical';
-export { drawBase, drawOverlay, LAYER_ORDER } from './compose';
+export { drawBase, drawOverlay, LAYER_ORDER, paintFrame } from './compose';
+export { drawUser, USER_DOT_PX } from './draw-user';
 export type { LayerName } from './compose';
 export { createFrameState } from './frame';
 export type { FrameState } from './frame';

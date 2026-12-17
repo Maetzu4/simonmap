@@ -5,8 +5,9 @@ import { drawInactiveBuildings } from './draw-buildings';
 import { drawMarkers, drawRoute } from './draw-route';
 import { drawBuildingStack, SEMI_ACTIVE } from './draw-stack';
 import { drawUrban } from './draw-urban';
+import { drawUser } from './draw-user';
 import { drawConnectors, drawLinks } from './draw-vertical';
-import type { FrameState } from './frame';
+import { setScreen, type FrameState } from './frame';
 import { drawLabels } from './labels';
 import type { RouteGeometry } from './route-geometry';
 import type { Scene } from './scene';
@@ -19,6 +20,7 @@ export const LAYER_ORDER = [
   'connectors',
   'route',
   'markers',
+  'user',
   'labels',
 ] as const;
 
@@ -44,7 +46,7 @@ export function drawBase(f: FrameState, scene: Scene): void {
   drawLinks(f, scene);
 }
 
-/** Layers 5–7: connectors, the route, the markers and the screen-space labels. */
+/** Layers 5–7: connectors, the route, the markers, the user position and the labels. */
 export function drawOverlay(
   f: FrameState,
   scene: Scene,
@@ -57,6 +59,38 @@ export function drawOverlay(
   drawRoute(f, route, activeLeg);
   f.trace?.push('markers');
   drawMarkers(f, route);
+  f.trace?.push('user');
+  drawUser(f);
   f.trace?.push('labels');
   drawLabels(f, scene, null);
+}
+
+/**
+ * One whole frame: background, base layers, then the editor tool (`tool`, mapping mode) or the
+ * overlay, and the cross-fade of a cut (`fade` < 1). `w`, `h`: canvas size in CSS pixels.
+ */
+export function paintFrame(
+  f: FrameState,
+  scene: Scene,
+  route: RouteGeometry | null,
+  activeLeg: number,
+  tool: (() => void) | null,
+  fade: number,
+  w: number,
+  h: number,
+): void {
+  const ctx = f.ctx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = f.pal.background;
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  drawBase(f, scene);
+  if (tool) tool();
+  else drawOverlay(f, scene, route, activeLeg);
+  if (fade >= 1) return;
+  setScreen(f);
+  ctx.globalAlpha = 1 - fade;
+  ctx.fillStyle = f.pal.background;
+  ctx.fillRect(0, 0, w, h);
+  ctx.globalAlpha = 1;
 }

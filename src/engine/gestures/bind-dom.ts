@@ -1,6 +1,7 @@
 // DOM binding: Pointer Events only (REGLAS §4.5), wheel, keyboard and iOS containment
 // (ARQUITECTURA §7.6). Layout is read on pointerdown / wheel start / resize, never per frame.
 import { wheelZoomDelta } from './desktop';
+import type { PointerInterceptor } from '../tool';
 import type { InputController } from './controller';
 
 export interface DomBinding {
@@ -9,7 +10,11 @@ export interface DomBinding {
   detach(): void;
 }
 
-export function bindDom(canvas: HTMLCanvasElement, ctl: InputController): DomBinding {
+export function bindDom(
+  canvas: HTMLCanvasElement,
+  ctl: InputController,
+  tool: PointerInterceptor | null = null,
+): DomBinding {
   let left = 0;
   let top = 0;
   const refreshRect = (): void => {
@@ -27,15 +32,25 @@ export function bindDom(canvas: HTMLCanvasElement, ctl: InputController): DomBin
     } catch {
       // Capture can fail in sandboxed frames; the gesture still works while over the canvas.
     }
+    // A map tool (dev/) gets the first say: pointers it owns never start a gesture.
+    if (e.button === 0 && tool?.down(e.pointerId, e.clientX - left, e.clientY - top, e.shiftKey))
+      return;
     const rotate = e.pointerType === 'mouse' && (e.button === 2 || e.shiftKey);
     ctl.recognizer.down(e.pointerId, e.clientX - left, e.clientY - top, e.timeStamp, rotate);
   };
   const onMove = (e: PointerEvent): void => {
+    if (tool?.move(e.pointerId, e.clientX - left, e.clientY - top, e.shiftKey)) return;
     if (ctl.recognizer.pointerCount === 0) return;
     ctl.recognizer.move(e.pointerId, e.clientX - left, e.clientY - top, e.timeStamp);
   };
-  const onUp = (e: PointerEvent): void => ctl.recognizer.up(e.pointerId, e.timeStamp);
-  const onCancel = (e: PointerEvent): void => ctl.recognizer.cancel(e.pointerId);
+  const onUp = (e: PointerEvent): void => {
+    if (tool?.up(e.pointerId, e.clientX - left, e.clientY - top, e.shiftKey)) return;
+    ctl.recognizer.up(e.pointerId, e.timeStamp);
+  };
+  const onCancel = (e: PointerEvent): void => {
+    if (tool?.up(e.pointerId, e.clientX - left, e.clientY - top, e.shiftKey)) return;
+    ctl.recognizer.cancel(e.pointerId);
+  };
 
   let wheelRectAt = -Infinity;
   const onWheel = (e: WheelEvent): void => {

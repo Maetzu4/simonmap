@@ -144,6 +144,7 @@ export function drawActiveFloor(f: FrameState): void {
   setScreen(f);
   ctx.fillStyle = pal.floor;
   ctx.fill();
+  if (f.bare) return;
 
   // Areas (placeholder plan).
   const areas = fl.areas;

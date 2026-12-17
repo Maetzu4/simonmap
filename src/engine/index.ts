@@ -4,3 +4,5 @@ export type { Renderer, RendererEvent, TiltMode } from './renderer-api';
 export { LIGHT_PALETTE, DARK_PALETTE } from './layers/palette';
 export type { Palette } from './layers/palette';
 export type { RenderStats } from './loop';
+export type { MapTool, ToolPointer, ToolView } from './tool';
+export type { Projection } from './camera/projection';

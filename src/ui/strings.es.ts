@@ -92,7 +92,8 @@ export const strings = {
   tapped: 'Seleccionado',
   goHere: 'Ir aquí',
   noPlaceHere: 'Zona sin nombre (pasillo o área común).',
-  devOn: 'Herramientas de desarrollo activadas (contador de FPS en el plano).',
+  devOn:
+    'Herramientas de desarrollo activadas: contador de FPS y herramienta de mapeo bajo el plano.',
 
   // Status panel (F0)
   statusTitle: 'Estado de los datos',

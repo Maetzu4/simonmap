@@ -1,6 +1,6 @@
 # SimónMap — Esquema de datos
 
-> **Versión del documento:** 1.3 · 2026-12-12 (solo cambia el nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
+> **Versión del documento:** 1.4 · 2026-12-17 (§8: integración con `pnpm apply-patch`; 1.3: nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
 > **Audiencia:** cualquier persona que mantenga los datos del campus (equipo de la universidad, empresa de prácticas, Claude).
 > **Regla de oro:** los archivos de `data/` son la **fuente**. `dist-data/dataset.json` es **generado** y nunca se edita a mano.
 
@@ -284,6 +284,9 @@ Es lo que exporta `?dev=1` y lo que se pega en el chat para que Claude lo integr
 - `upsert` por ID: si el ID existe se reemplaza el objeto completo; si no, se agrega.
 - Una arista se identifica por el par `{a,b}`, sin importar el orden.
 - Eliminar un nodo elimina sus aristas en ese archivo. Las referencias desde **otros** archivos (conectores, pasarelas, portales, POIs) **no se borran solas**: el validador las reporta como error y se corrigen explícitamente.
+- `ops` admite además `removePois` y `removeAreas` (mismo criterio por ID). `?dev=1` exporta solo lo que cambió respecto al archivo publicado, y `setPlan` solo con un plano real calibrado (≥ 3 puntos).
+
+**Integración:** `pnpm apply-patch <archivo.json> [--dry-run] [--force]` valida el paquete contra `schemas/patch.schema.json`, aplica las operaciones en el orden `setPlan`, `removeNodes`, `upsertNodes`, `removeEdges`, `upsertEdges`, POIs y áreas, informa las referencias cruzadas que quedan colgando y ejecuta `pnpm validate`. Si `baseDatasetVersion` no coincide con `config.datasetVersion`, no escribe nada sin `--force`.
 
 ---
 

@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
-> **Versión del documento:** 1.3 · 2026-12-12
-> **Estado:** F0 (v0.1.0), F1 (v0.2.0) y F2 (v0.3.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Versión del documento:** 1.4 · 2026-12-17
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0) y F3 (v0.4.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
@@ -121,6 +121,7 @@ wayfinder-unisimon/
 │  └─ urban/basemap.json         ← mapa base urbano vectorial simplificado
 ├─ scripts/
 │  ├─ validate.ts                ← valida esquemas y reglas de §9 de ESQUEMA_DATOS
+│  ├─ apply-patch.ts             ← integra un wfPatch en su archivo y valida (F3)
 │  ├─ compile-dataset.ts         ← fusiona data/ → dist-data/dataset.json + hash
 │  └─ rasterize-plans.ts         ← plano original → WebP en LOD 2048/1024/512
 ├─ src/
@@ -465,6 +466,8 @@ Funciones:
 5. Borradores en IndexedDB y portapapeles con respaldo de textarea seleccionable.
 6. Superposición de validación: nodos huérfanos y aristas inválidas resaltados.
 
+**Implementación (F3, D-28 a D-30):** la herramienta vive en `src/dev/` y se abre con «Entrar al modo mapeo», en el panel bajo el plano. Modos: Seleccionar (arrastrar nodos y vértices con imán), Nodo (crear, encadenados), Unir (dos toques; en PC, `Shift`+clic), Área y Calibrar (plano real o placeholder, ≥ 3 puntos, error residual por punto y aviso > 0,5 m). La superposición marca W001, W007, W008 y W009 en vivo. El paquete se integra con `pnpm apply-patch <archivo.json>` (ESQUEMA §8).
+
 ---
 
 ## 13. Despliegue y destinos de build
@@ -567,6 +570,9 @@ Estos presupuestos se verifican al cierre de cada fase con el visor de rendimien
 | D-25 | Modelo de costos de F1: conectores expandidos entre todo par de paradas; cebra = penalización de cruce no controlado; rampa entre pisos = 2× escalera; 0,5 s por escalón corto en estándar. |
 | D-26 | Cámara de F2: `zoom` log2 px/m en [−1, 7], `azimuth` = rumbo arriba, isométrico a 30°, `k = 2^zoom · cos(tilt)`, proyección centrada en el piso activo. |
 | D-27 | Contador de FPS en `dev/` (`?dev=1`, `#dev=1` o 7 toques en la versión); guiones de la ruta a ~30 fps en reposo y quietos con `prefers-reduced-motion`. |
+| D-28 | El `Renderer` acepta un `MapTool` (punteros primero, dibujo encima) y un modo mapeo 2D cenital con el giro bloqueado. |
+| D-29 | En `single`, `dev/` viaja como texto inerte (`<script type="text/plain">`) y solo se ejecuta al activarlo; en `pwa`, chunk de `import()`. Verificado en cada build. |
+| D-30 | `wfPatch`: diff contra la fuente exacta, aplicación pura en `core/dataset/patch.ts` y `pnpm apply-patch` (esquema, versión base, referencias cruzadas reportadas, `pnpm validate`). |
 
 ### Preguntas cerradas (2026-11-30)
 

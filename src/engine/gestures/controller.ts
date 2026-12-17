@@ -27,6 +27,8 @@ export interface CameraLimits {
   bounds: Bounds;
   zoomMin: number;
   zoomMax: number;
+  /** Mapping mode (§12): top-down view with North up, rotation disabled. */
+  rotationLocked?: boolean;
 }
 
 export interface InputHost {
@@ -85,6 +87,7 @@ export class InputController implements GestureSink {
   }
 
   rotate(deg: number, fx: number, fy: number): void {
+    if (this.host.limits().rotationLocked) return;
     rotateAbout(this.host.camera, this.host.viewport, deg, fx, fy);
     this.host.invalidate();
   }
@@ -130,6 +133,7 @@ export class InputController implements GestureSink {
   key(key: string): boolean {
     const action = keyAction(key);
     if (!action) return false;
+    if (action.kind === 'rotate' && this.host.limits().rotationLocked) return true;
     if (action.kind === 'reset') {
       this.begin();
       this.host.onReset();

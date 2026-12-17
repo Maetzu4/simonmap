@@ -41,7 +41,14 @@ const domGlobals = [
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'dist-data/**', 'node_modules/**', 'coverage/**', 'public/**'],
+    ignores: [
+      'dist/**',
+      'dist-data/**',
+      'dist-dev/**',
+      'node_modules/**',
+      'coverage/**',
+      'public/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -65,10 +72,16 @@ export default tseslint.config(
       ],
     },
   },
-  // Static imports of dev/ are banned everywhere (dynamic import() is allowed in app/).
+  // Static imports of dev/ are banned everywhere (dynamic import() is allowed in app/). app/
+  // may import dev/ TYPES only (`import type`): they are erased and load no code.
   {
     files: ['src/app/**/*.{ts,tsx}', 'src/pwa/**/*.{ts,tsx}'],
-    rules: restrict('app', ['dev']),
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ group: layer('dev'), message: msg('app', 'dev'), allowTypeImports: true }] },
+      ],
+    },
   },
   {
     files: ['src/ui/**/*.{ts,tsx}'],

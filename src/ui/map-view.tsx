@@ -10,8 +10,11 @@ import { strings as t } from './strings.es';
 import type { ConsoleController, ConsoleState } from './types';
 
 export interface MapHooks {
-  /** Called once the renderer exists (app/ attaches dev tools here). */
-  onReady?: (renderer: Renderer, overlayHost: HTMLElement) => void;
+  /**
+   * Called once the renderer exists (app/ attaches dev tools here): `overlayHost` floats over
+   * the plan, `panelHost` sits below it (mapping tool panel, ARQUITECTURA §12).
+   */
+  onReady?: (renderer: Renderer, overlayHost: HTMLElement, panelHost: HTMLElement) => void;
 }
 
 export function MapView({
@@ -25,6 +28,7 @@ export function MapView({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const devSlotRef = useRef<HTMLDivElement>(null);
   const rRef = useRef<Renderer | null>(null);
   const ready = useSignal(false);
   const floorId = useSignal<string | null>(null);
@@ -51,7 +55,9 @@ export function MapView({
     const unwatch = watchTheme(() => r.setPalette(pagePalette()));
     r.showFloor(null, false);
     ready.value = true;
-    if (overlayRef.current) hooks?.onReady?.(r, overlayRef.current);
+    if (overlayRef.current && devSlotRef.current) {
+      hooks?.onReady?.(r, overlayRef.current, devSlotRef.current);
+    }
     return () => {
       off();
       unwatch();
@@ -174,6 +180,7 @@ export function MapView({
         </p>
       )}
       <p class="hint">{t.mapHint}</p>
+      <div ref={devSlotRef} class="dev-slot" />
     </section>
   );
 }

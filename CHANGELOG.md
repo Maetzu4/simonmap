@@ -2,6 +2,28 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.4.0] — 2026-12-17 · Fase 3
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.4.0 · Datos 0.1.1**.
+
+### App
+
+- **Herramienta de mapeo `?dev=1` (`src/dev/`, ARQUITECTURA §12):** se activa con `?dev=1`, `?dev=true`, `#dev=1` o 7 toques en la versión (nunca con `embed=1`) y se abre con «Entrar al modo mapeo» bajo el plano. Fuerza la vista **2D cenital** (tilt 90°, azimut 0°) con el giro y el botón 2D/3D bloqueados.
+  - **Edición:** crear nodos (encadenados), moverlos con **imán** (cae sobre nodos cercanos o se alinea en x/y, con guías), unir con `Shift`+clic o el modo «Unir» (táctil), tipo de nodo (`path`, `door`, `entrance`, `reception`, `landing`, `anchor`), `dz`, `zone`, `landmark`, escalones y pendiente de aristas, y **polígonos de `areas`** (tipo, ID, POI; vértices arrastrables). Deshacer y atajos de teclado.
+  - **Calibración:** plano real (SVG/PNG/WebP/JPEG) o placeholder generado desde las áreas; ≥ 3 puntos con sus metros (toman las coordenadas de un nodo cercano), afín por mínimos cuadrados de `core/geo`, error residual por punto y aviso si supera 0,5 m (W004).
+  - **Superposición de validación en vivo:** W001 (huérfanos, sin contar conectores ni pasarelas), W007 (nodos, aristas y áreas fuera del contorno), W008 y W009.
+  - **Exportación `wfPatch`:** diff mínimo contra el archivo fuente exacto, conforme a `schemas/patch.schema.json`; textarea seleccionable siempre visible, botón Copiar (con respaldo si el portapapeles está bloqueado) y descarga `.json` donde el entorno la permita. Aviso de las referencias de otros archivos antes de borrar un nodo.
+  - **Borradores** por piso en IndexedDB (incluido el archivo del plano), restaurados al recargar; si IndexedDB no está disponible, la herramienta avisa y sigue.
+- **`engine/`:** `Renderer.setTool()`, `setMappingMode()` e `invalidate()`; `ToolHost` reparte los punteros entre la herramienta y los gestos (D-28).
+- **`core/dataset/patch.ts`:** `applyFloorPatch`, `diffFloor`, `edgeKey`, referencias externas y colgantes (puro, sin DOM).
+- **`pnpm apply-patch <archivo.json> [--dry-run] [--force]`:** esquema, archivo destino, IDs de otro piso, versión base (código 2 sin `--force`), cascada de aristas, referencias cruzadas reportadas sin borrarlas, escritura con Prettier y `pnpm validate` (D-30).
+- **`dev/` fuera del bundle principal:** en `single` viaja como texto inerte y solo se ejecuta al activarlo; en `pwa`, chunk propio. `scripts/check-dev-split.ts` lo verifica en cada `build:single` (D-29). Probado en Chrome headless y dentro de un iframe `sandbox="allow-scripts"`.
+- Pruebas: **227** (39 nuevas: `wfPatch`, `apply-patch`, modo mapeo y `ToolHost`, helpers de `dev/` y la sesión de mapeo de punta a punta). Build `single`: ~229 KB (~70 KB gzip), de los que el JS principal son ~137 KB y `dev/` inerte ~82 KB.
+
+### Datos
+
+- Sin cambios (`datasetVersion` 0.1.1).
+
 ## [0.3.0] — 2026-12-12 · Fase 2
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.3.0 · Datos 0.1.1**.

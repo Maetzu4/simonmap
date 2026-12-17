@@ -21,6 +21,8 @@ export interface FrameState {
   animateDash: boolean;
   /** Show every graph node (dev mode). */
   showNodes: boolean;
+  /** A map tool draws the active floor's content itself: only the slab is painted. */
+  bare: boolean;
 }
 
 export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
@@ -37,6 +39,7 @@ export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
     selectedArea: null,
     animateDash: true,
     showNodes: false,
+    bare: false,
   };
 }
 

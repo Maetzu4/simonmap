@@ -1,6 +1,6 @@
 # SimónMap — Reglas de desarrollo
 
-> **Versión del documento:** 1.3 · 2026-12-12 (producto renombrado a SimónMap, D-23; publicación como artefacto de Claude, D-24)
+> **Versión del documento:** 1.4 · 2026-12-17 (F3: `pnpm apply-patch` en §7.4; antes: SimónMap, D-23; artefacto de Claude, D-24)
 > **Audiencia:** desarrolladores humanos **y Claude** (vía Proyecto de Claude). Si hay conflicto, este documento manda sobre la costumbre y `ARQUITECTURA.md` manda sobre este.
 
 ---
@@ -128,6 +128,7 @@ Infraestructura entrega plano → se guarda en assets/plans/... → ?dev=1: cali
 
 **Reglas del flujo:**
 - Un `wfPatch` por mensaje y por archivo. Si son varios pisos, se envían varios paquetes.
+- Claude lo integra con `pnpm apply-patch <archivo.json>` (primero `--dry-run`): rechaza paquetes que no cumplen `patch.schema.json` o que tocan IDs de otro piso, se detiene si la versión base no coincide (se confirma y se usa `--force`), lista las referencias desde otros archivos sin borrarlas y ejecuta `pnpm validate`.
 - Si el `baseDatasetVersion` del parche no coincide con la versión actual, Claude lo señala y pide confirmar antes de integrar.
 - Si el portapapeles está bloqueado (app dentro de un marco aislado, como un artefacto de Claude), el parche se copia con el botón Copiar o desde el textarea seleccionable; fuera del artefacto también puede descargarse como `.json` y adjuntarse al chat.
 

@@ -15,6 +15,7 @@ import { buildRouteGeometry, type RouteGeometry } from './layers/route-geometry'
 import { buildScene, type Scene } from './layers/scene';
 import { FRAME_AGAIN, FRAME_IDLE_ANIM, FRAME_INTERACTIVE, FrameLoop } from './loop';
 import type { Renderer, RendererEvent, TiltMode } from './renderer-api';
+import { ToolHost } from './tool';
 import { ViewModel } from './view';
 
 const MAX_DPR = 2;
@@ -57,6 +58,11 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     onReset: () => resetView(),
   };
   const input = new InputController(host);
+  const tools = new ToolHost(
+    () => f.proj.update(cam, vp.width, vp.height, view.zRef),
+    () => input.recognizer.pointerCount > 0,
+    () => loop.invalidate(),
+  );
 
   const draw = (now: number, dt: number): number => {
     const animating = animator.step(now, cam);
@@ -68,6 +74,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     f.floor = view.floor;
     f.building = view.building;
     f.animateDash = !reduced && visible;
+    f.bare = tools.tool !== null;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.fillStyle = f.pal.background;
@@ -75,9 +82,13 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     drawStreets(f, scene);
     drawInactiveBuildings(f, scene);
     drawActiveFloor(f);
-    drawRoute(f, route, activeLeg);
-    drawMarkers(f, route);
-    drawLabels(f, scene, null);
+    if (f.bare) {
+      tools.draw(ctx, f.proj, f.dpr);
+    } else {
+      drawRoute(f, route, activeLeg);
+      drawMarkers(f, route);
+      drawLabels(f, scene, null);
+    }
     const fade = animator.fadeAlpha(now);
     if (fade < 1) {
       setScreen(f);
@@ -124,7 +135,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
   }
 
   function resetView(): void {
-    tiltPref = 'iso';
+    tiltPref = view.mapping ? '2d' : 'iso';
     view.update(vp);
     copyCamera(view.defaultCam, target);
     flyTo(true);
@@ -139,7 +150,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     view.update(vp);
     copyCamera(cam, target);
     target.tilt = tiltOf(tiltPref);
-    if (!view.floor) target.azimuth = 0;
+    if (!view.floor || view.mapping) target.azimuth = 0;
     else if (view.building !== prevBuilding) target.azimuth = view.building?.defaultAzimuth ?? 0;
     const b = leg.bbox;
     const cx = (b.minX + b.maxX) / 2;
@@ -158,6 +169,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
   }
 
   function tap(x: number, y: number): void {
+    if (tools.tap(x, y)) return;
     f.proj.update(cam, vp.width, vp.height, view.zRef);
     const area = view.hitArea(f.proj, x, y);
     f.selectedArea = area?.id ?? null;
@@ -200,7 +212,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     reduced = e.matches;
     loop.invalidate();
   };
-  const binding: DomBinding = bindDom(canvas, input);
+  const binding: DomBinding = bindDom(canvas, input, tools);
   motionQuery.addEventListener('change', onMotion);
   ro.observe(canvas);
   io.observe(canvas);
@@ -226,6 +238,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
       loop.invalidate();
     },
     setTiltMode(mode) {
+      if (view.mapping) return;
       tiltPref = mode;
       copyCamera(cam, target);
       target.tilt = tiltOf(mode);
@@ -243,6 +256,21 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
       f.showNodes = on;
       loop.invalidate();
     },
+    setMappingMode(on) {
+      view.mapping = on;
+      tiltPref = on ? '2d' : 'iso';
+      view.update(vp);
+      copyCamera(cam, target);
+      target.tilt = tiltOf(tiltPref);
+      target.azimuth = on ? 0 : (view.building?.defaultAzimuth ?? 0);
+      flyTo(true);
+      notifyView(true);
+    },
+    setTool(tool) {
+      tools.tool = tool;
+      loop.invalidate();
+    },
+    invalidate: () => loop.invalidate(),
     refreshStats: () => loop.refreshStats(performance.now()),
     on(listener) {
       listeners.add(listener);

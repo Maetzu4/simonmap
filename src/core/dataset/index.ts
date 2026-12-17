@@ -19,3 +19,16 @@ export type { ValidationSummary } from './validation-summary';
 export { loadDataset } from './load';
 export { nodePath } from './indexes';
 export type { LinkInfo } from './indexes';
+export {
+  applyFloorPatch,
+  diffFloor,
+  edgeKey,
+  floorFilePath,
+  floorIdOfPath,
+  isEmptyPatch,
+  foreignIds,
+  removedIds,
+} from './patch';
+export type { FloorPatchOps, FloorPlan, WfPatch, PatchResult } from './patch';
+export { findExternalRefs, danglingInFloor } from './patch-refs';
+export type { IdReference } from './patch-refs';

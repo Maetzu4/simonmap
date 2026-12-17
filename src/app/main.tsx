@@ -8,6 +8,7 @@ import type { Renderer } from '../engine/index';
 import { AppShell, type ShellHooks } from '../ui/app-shell';
 import '../ui/styles.css';
 import { createController } from './controller';
+import { loadDevModule } from './dev-loader';
 import { appState, consoleState } from './store';
 import { readUrlParams } from './url-params';
 
@@ -26,7 +27,7 @@ appState.value = {
 // Dev tools (§12): ?dev=1, #dev=1, or 7 taps on the version (hosts that drop URL parameters,
 // such as a Claude artifact). Never in embed mode. dev/ is only reached through import().
 const devEnabled = signal(false);
-let mapRenderer: { r: Renderer; host: HTMLElement } | null = null;
+let mapRenderer: { r: Renderer; overlay: HTMLElement; panel: HTMLElement } | null = null;
 let detachDev: (() => void) | null = null;
 
 function enableDev(): void {
@@ -37,9 +38,16 @@ function enableDev(): void {
 
 function attachDev(): void {
   if (!devEnabled.value || !mapRenderer || detachDev) return;
-  const { r, host } = mapRenderer;
-  void import('../dev/index').then((m) => {
-    detachDev = m.attachFpsOverlay(r, host);
+  const { r, overlay, panel } = mapRenderer;
+  detachDev = () => undefined; // pending: the module is still loading
+  void loadDevModule().then((m) => {
+    if (mapRenderer?.r !== r) return;
+    const offFps = m.attachFpsOverlay(r, overlay);
+    const offMap = m.attachMappingTool({ renderer: r, panelHost: panel, dataset });
+    detachDev = () => {
+      offMap();
+      offFps();
+    };
   });
 }
 
@@ -54,10 +62,10 @@ const hooks: ShellHooks = {
     if (taps >= 7) enableDev();
   },
   map: {
-    onReady: (r, host) => {
+    onReady: (r, overlay, panel) => {
       detachDev?.();
       detachDev = null;
-      mapRenderer = { r, host };
+      mapRenderer = { r, overlay, panel };
       attachDev();
     },
   },

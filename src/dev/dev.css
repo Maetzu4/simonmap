@@ -1,0 +1,218 @@
+/* Mapping tool panel (dev/ only, injected at runtime: never in the main bundle). */
+.map-card.mapping .map-frame {
+  height: clamp(380px, 70vh, 760px);
+}
+.map-card.mapping .map-canvas {
+  cursor: crosshair;
+}
+.dev-panel {
+  margin-top: 10px;
+  padding: 12px;
+  border: 2px dashed var(--line, #c9c2b4);
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+.dev-panel.collapsed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dev-panel.collapsed p {
+  margin: 0;
+  flex: 1 1 240px;
+}
+.dev-panel h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  margin: 6px 0;
+}
+.dev-row.head {
+  justify-content: space-between;
+  align-items: center;
+}
+.dev-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.dev-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line, #c9c2b4);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1b1712);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dev-btn.small {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+}
+.dev-btn.on,
+.dev-btn.primary {
+  background: var(--ink, #1b1712);
+  color: var(--surface, #fff);
+  border-color: var(--ink, #1b1712);
+}
+.dev-btn.danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+.dev-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dev-btn.file {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.dev-btn.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.dev-box {
+  margin: 10px 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--line, #c9c2b4);
+  border-radius: 10px;
+}
+.dev-box legend {
+  padding: 0 4px;
+  font-weight: 700;
+}
+.dev-field {
+  display: grid;
+  gap: 2px;
+  min-width: 84px;
+  flex: 0 1 96px;
+}
+.dev-field.wide {
+  flex: 1 1 180px;
+}
+.dev-field span {
+  font-size: 0.8rem;
+  color: var(--muted, #5e5649);
+}
+.dev-field input,
+.dev-field select,
+.dev-field textarea {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line, #c9c2b4);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1b1712);
+  font: inherit;
+}
+.dev-check {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+.dev-check input {
+  width: 22px;
+  height: 22px;
+}
+.dev-json {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  white-space: pre;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.dev-note {
+  margin: 4px 0;
+  color: var(--muted, #5e5649);
+}
+.dev-note.small {
+  font-size: 0.8rem;
+}
+.dev-warn {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-left: 4px solid #ea580c;
+  background: rgba(234, 88, 12, 0.08);
+}
+.dev-msg {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-left: 4px solid #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+}
+.dev-floor code,
+.dev-box code {
+  font-size: 0.85em;
+}
+.dev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.dev-table th,
+.dev-table td {
+  padding: 2px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--line, #c9c2b4);
+}
+.dev-table tr.sel {
+  background: rgba(245, 158, 11, 0.15);
+}
+.dev-table td.bad {
+  color: #b91c1c;
+  font-weight: 700;
+}
+.dev-table .dev-field {
+  min-width: 70px;
+}
+.dev-issues {
+  margin: 0;
+  padding-left: 18px;
+}
+.dev-issues li {
+  margin: 4px 0;
+}
+.dev-chip {
+  margin: 2px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line, #c9c2b4);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.dev-scroll {
+  overflow-x: auto;
+}
+.dev-table .dev-field {
+  min-width: 0;
+  flex: none;
+}
+.dev-table .dev-field input {
+  width: 4.6em;
+}
+/* 2D/3D is locked in mapping mode: hide its button. */
+.map-card.mapping .map-stack .map-btn[aria-pressed] {
+  display: none;
+}

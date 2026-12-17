@@ -53,6 +53,11 @@ describe('lint de capas', () => {
       "import { d } from '../dev/index';\nexport const z = d;\n",
     );
     expect(bad).toContain('no-restricted-imports');
+    const types = await ruleIds(
+      'src/app/x.ts',
+      "import type * as Dev from '../dev/index';\nexport type D = typeof Dev;\n",
+    );
+    expect(types).not.toContain('no-restricted-imports');
   });
 
   it('sin export default', async () => {

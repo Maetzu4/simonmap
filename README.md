@@ -10,11 +10,12 @@ Documentación: `docs/ARQUITECTURA.md`, `docs/ESQUEMA_DATOS.md`, `docs/REGLAS_DE
 pnpm install
 pnpm validate       # esquemas + reglas E001–E020 / W001–W009 → dist-data/reporte-accesibilidad.md
 pnpm compile        # data/ → dist-data/dataset.json (+ hash)
+pnpm apply-patch x.json  # integra un wfPatch de ?dev=1 (--dry-run, --force) y valida
 pnpm test           # Vitest
 pnpm lint           # ESLint (incluye el lint de capas)
 pnpm typecheck      # tsc (y: tsc -p src/core/tsconfig.json para core/ sin DOM)
 pnpm dev            # servidor local
-pnpm build:single   # dist/index.html único (tope 4,5 MB), se publica como artefacto de Claude
+pnpm build:single   # dist/index.html único (tope 4,5 MB, dev/ como texto inerte), se publica como artefacto de Claude
 ```
 
 ## Reglas rápidas

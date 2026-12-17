@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-data/
+dist-dev/
 *.log
 .DS_Store
 coverage/

@@ -4,6 +4,7 @@ import { frameBounds, type Bounds, type Viewport } from './camera/ops';
 import {
   createCamera,
   shortestDeltaDeg,
+  TILT_2D,
   TILT_ISO,
   ZOOM_MAX,
   type CameraState,
@@ -24,6 +25,9 @@ export class ViewModel {
     zoomMin: 0,
     zoomMax: ZOOM_MAX,
   };
+
+  /** Mapping mode (§12): the default view is top-down 2D with North up, rotation locked. */
+  mapping = false;
 
   constructor(private readonly scene: Scene) {}
 
@@ -52,8 +56,8 @@ export class ViewModel {
   /** Recomputes the default camera (azimuth, isometric tilt, framing) and the limits. */
   update(vp: Viewport): void {
     const d = this.defaultCam;
-    d.azimuth = this.building?.defaultAzimuth ?? 0;
-    d.tilt = TILT_ISO;
+    d.azimuth = this.mapping ? 0 : (this.building?.defaultAzimuth ?? 0);
+    d.tilt = this.mapping ? TILT_2D : TILT_ISO;
     d.floorSpread = 1;
     frameBounds(d, vp, this.focusBounds, DEFAULT_PADDING, ZOOM_MAX - 1.5);
     const b = this.focusBounds;
@@ -67,6 +71,7 @@ export class ViewModel {
     l.bounds.maxY = box.maxY + my;
     l.zoomMin = d.zoom - 1.5;
     l.zoomMax = ZOOM_MAX;
+    l.rotationLocked = this.mapping;
   }
 
   /** True when the camera is (close to) the default view: the reset button can hide. */

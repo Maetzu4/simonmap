@@ -1,6 +1,6 @@
 # SimónMap — Esquema de datos
 
-> **Versión del documento:** 1.4 · 2026-12-17 (§8: integración con `pnpm apply-patch`; 1.3: nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
+> **Versión del documento:** 1.5 · 2026-12-17 (§5.2.1: mapa base urbano, D-33; 1.4: §8, integración con `pnpm apply-patch`; 1.3: nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
 > **Audiencia:** cualquier persona que mantenga los datos del campus (equipo de la universidad, empresa de prácticas, Claude).
 > **Regla de oro:** los archivos de `data/` son la **fuente**. `dist-data/dataset.json` es **generado** y nunca se edita a mano.
 
@@ -117,6 +117,21 @@ Todo archivo de datos empieza con `"$schema"` apuntando a su esquema, para autoc
 | `sites[]` | IDs de sede | Orden de presentación en la UI |
 | `basemap` | ruta | `assets/urban/basemap.json` |
 | `attribution` | string | Obligatorio si el mapa base deriva de OpenStreetMap (ODbL) |
+
+### 5.2.1 Mapa base urbano (`assets/urban/basemap.json`, D-33)
+
+Mapa vectorial simplificado en **metros SITE** que dibuja la capa 1 del motor (`ARQUITECTURA §7.3`). No forma parte de `dataset.json` (la app lo importa tal cual) y **no lleva cruces**: los cruces se dibujan desde las aristas `crossing` de `exterior.json`. Esquema: `schemas/basemap.schema.json`.
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `type` | `"FeatureCollection"` | |
+| `note` | string | Opcional: origen del mapa (placeholder, OpenStreetMap…) |
+| `features[].properties.kind` | `site \| street \| sidewalk \| green \| plaza` | Contorno de sede, calzada, andén, zona verde o plazoleta |
+| `features[].properties.id` | ID de sede | Obligatorio si `kind = site` (debe existir en `campus.sites`) |
+| `features[].properties.name` | string | Opcional; en calzadas se muestra como etiqueta de calle |
+| `features[].geometry` | `{ type: "Polygon", coordinates: [[[x,y], …]] }` | Un solo anillo, cerrado o no |
+
+`pnpm validate` lo revisa con su esquema (**E001**) y exige que cada contorno `site` nombre una sede de `campus.json` (**E004**). El motor lo lee de forma defensiva: un elemento inválido se omite en lugar de romper el mapa.
 
 ### 5.3 `exterior.json`
 

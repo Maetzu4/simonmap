@@ -2,6 +2,26 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.6.0] — 2026-12-17 · Fase 5
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.6.0 · Datos 0.1.1**.
+
+### App
+
+- **Escena urbana (ARQUITECTURA §7.3, D-33):** el mapa base `assets/urban/basemap.json` se dibuja en la vista de sede y en la urbana: contornos de sede (discontinuos), calzadas, andenes, plazoletas y zonas verdes, más el grafo peatonal exterior.
+- **Cruces peatonales diferenciados:** `signalized` (bordes sólidos y semáforo en ambos extremos), `zebra` (franjas) y `uncontrolled` (bordes discontinuos), con la franja recortada a la calzada. Aviso de rampas en ambos extremos: **«!»** si `curbRamps: false` y **«?»** si `null` (no verificado). El cruce del tramo `cross` en curso se resalta con el color de la ruta.
+- **Prismas y pasarelas por profundidad:** cada bloque no activo es un prisma con los muros que miran al observador y su techo, ordenado por profundidad proyectada junto con las pasarelas que no tocan el piso activo. El tramo de una pasarela que entra en un bloque dibujado como prisma queda debajo de ese prisma (la pasarela Bloque B – Coliseo ya no cruza el techo del Coliseo).
+- **Etiquetas por zoom con descarte por colisión:** lejos, «Sede 1» y «Sede 2»; más cerca, los salones del piso activo, los bloques (nombre completo al acercar) y los nombres de calle, que se deslizan por su eje para quedar a la vista sin tapar la ruta.
+- **Coreografía completa (§7.5, D-34):** `exit` (van Wijk hacia la vista de sede, azimut al norte, la pila se funde en su prisma), `outdoor` / `cross` (vista urbana al norte, encuadre del tramo o del cruce), `enter` (van Wijk hacia el bloque destino, su `defaultAzimuth`, la pila aparece con un pulso de `floorSpread` a 1,4) y `arrive` / `assist` (zoom al punto con pulso en el marcador; en asistencia, en azul). El plano de referencia se desliza entre todos los tramos. Cualquier toque cancela al instante sin que el suelo salte (P4); con `prefers-reduced-motion`, fundido de 150 ms.
+- **«Ver recorrido»:** botón en el plano que encadena todos los pasos de la ruta (salir → cruzar → entrar en una sola animación) mientras el checklist avanza con él; se detiene con cualquier toque, rueda o tecla, o con «Detener».
+- **Validación:** `schemas/basemap.schema.json`; `pnpm validate` revisa el mapa base (E001) y que sus sedes existan (E004).
+- **Medición (REGLAS §4.8):** Chrome headless, emulación móvil 393×852 (DPR 2,75 → 2) y **CPU 4×**, durante «Ver recorrido» desde el último paso dentro del Bloque C (Sede 1) hasta el primero dentro del Bloque B (Sede 2): **60 FPS sostenidos, 0 fotogramas perdidos**, render medio **1,1 ms** (p95 3,4 ms, máx. 5,4 ms; presupuesto 8 ms). Con CPU 6×: 57 FPS (17 fotogramas de 33 ms en 6,4 s). Pendiente confirmar en el Redmi Note 13/14 4G.
+- Pruebas: **282** (32 nuevas: mapa base, cruces y avisos de rampas, prismas y orden por profundidad, corte de pasarelas, etiquetas por zoom, presets `exit`/`outdoor`/`cross`/`enter`/`arrive`/`assist`, norte en exteriores, fundido pila ↔ prisma, pulso, cancelación por toque, movimiento reducido y continuidad Sede 1 → Sede 2 sin saltos). Build `single`: ~256 KB (~79 KB gzip).
+
+### Datos
+
+- Sin cambios en `data/` (`datasetVersion` 0.1.1). El mapa base placeholder (`assets/urban/basemap.json`) se reemplaza: calles, andenes, plazoletas y zonas verdes alrededor de las dos sedes, sin datos de OpenStreetMap.
+
 ## [0.5.0] — 2026-12-17 · Fase 4
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.5.0 · Datos 0.1.1**.

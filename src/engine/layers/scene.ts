@@ -3,17 +3,21 @@
 // from `areas` (ARQUITECTURA §7.4).
 import { buildingToSite, type DatasetIndex } from '../../core/index';
 import type { Bounds } from '../camera/ops';
-import { centroid } from './polygon';
+import { centroid, signedArea } from './polygon';
+import { makeLabel, type SceneLabel } from './scene-label';
 import {
   areaDz,
   buildConnectors,
   byBuilding,
   buildLinks,
+  cutLink,
   type SceneConnector,
   type SceneLink,
 } from './scene-vertical';
+import { buildUrban, type BasemapFeature, type UrbanScene } from './urban';
 
 export { centroid, insidePolygon } from './polygon';
+export type { SceneLabel } from './scene-label';
 export type { ConnectorKind, SceneConnector, SceneLink } from './scene-vertical';
 
 export type AreaKind =
@@ -30,21 +34,6 @@ export interface SceneArea {
   /** Label anchor (area centroid). */
   ax: number;
   ay: number;
-}
-
-export interface SceneLabel {
-  /** Short text at low zoom (room code) and full text at high zoom. */
-  short: string;
-  full: string;
-  x: number;
-  y: number;
-  z: number;
-  /** Lower draws first and wins collisions. */
-  priority: number;
-  poiId: string | null;
-  /** Text widths in CSS px, measured once by the renderer (−1 until measured). */
-  shortW: number;
-  fullW: number;
 }
 
 export interface SceneFloor {
@@ -68,6 +57,8 @@ export interface SceneBuilding {
   siteId: string;
   name: string;
   footprint: Float64Array;
+  /** The footprint winds counter-clockwise (SITE axes): its outward normals are known. */
+  ccw: boolean;
   defaultAzimuth: number;
   groundZ: number;
   topZ: number;
@@ -88,8 +79,10 @@ export interface Scene {
   connectors: SceneConnector[];
   connectorsByBuilding: Map<string, SceneConnector[]>;
   links: SceneLink[];
-  /** Exterior walkway segments: x0, y0, x1, y1 per segment, at z = 0. */
+  /** Exterior walkway segments (paths and sidewalks, not crossings): x0, y0, x1, y1, z = 0. */
   streets: Float64Array;
+  /** Basemap and street crossings (layer 1). */
+  urban: UrbanScene;
   /** Everything (all sites and the street graph). */
   bounds: Bounds;
 }
@@ -108,7 +101,7 @@ function grow(b: Bounds, x: number, y: number): void {
   if (y > b.maxY) b.maxY = y;
 }
 
-export function buildScene(index: DatasetIndex): Scene {
+export function buildScene(index: DatasetIndex, basemap: BasemapFeature[] = []): Scene {
   const floors = new Map<string, SceneFloor>();
   const floorIndex = new Map<string, number>();
   const buildings: SceneBuilding[] = [];
@@ -141,13 +134,14 @@ export function buildScene(index: DatasetIndex): Scene {
       siteId: b.siteId,
       name: b.name,
       footprint,
+      ccw: signedArea(footprint) > 0,
       defaultAzimuth: b.defaultAzimuth,
       groundZ,
       topZ,
       floorIds: fl.map((f) => f.id),
       tunnel: false,
       bounds,
-      label: label(name, b.name, bx, by, groundZ, 1, null),
+      label: makeLabel(name, b.name, bx, by, groundZ, 1, null),
     };
     buildings.push(sb);
     grow(all, bounds.minX, bounds.minY);
@@ -180,14 +174,14 @@ export function buildScene(index: DatasetIndex): Scene {
         const full =
           poi.code && !poi.name.includes(poi.code) ? `${poi.name} · ${poi.code}` : poi.name;
         labels.push(
-          label(poi.code ?? poi.name, full, a.ax, a.ay, f.elevation, poi.code ? 2 : 3, poi.id),
+          makeLabel(poi.code ?? poi.name, full, a.ax, a.ay, f.elevation, poi.code ? 2 : 3, poi.id),
         );
       }
       // POIs without an area: label at their node.
       for (const p of poiOf.values()) {
         if (areas.some((a) => a.poiId === p.id)) continue;
         const n = index.nodes.get(p.node);
-        if (n) labels.push(label(p.code ?? p.name, p.name, n.x, n.y, f.elevation, 3, p.id));
+        if (n) labels.push(makeLabel(p.code ?? p.name, p.name, n.x, n.y, f.elevation, 3, p.id));
       }
       labels.sort((x, y) => x.priority - y.priority);
       floorIndex.set(f.id, floorIndex.size);
@@ -210,7 +204,7 @@ export function buildScene(index: DatasetIndex): Scene {
   const ext = index.dataset.edges.filter((e) => {
     const a = index.nodes.get(e.a);
     const b = index.nodes.get(e.b);
-    return a && b && a.floorId === null && b.floorId === null;
+    return a && b && a.floorId === null && b.floorId === null && e.kind !== 'crossing';
   });
   const streets = new Float64Array(ext.length * 4);
   ext.forEach((e, i) => {
@@ -223,27 +217,23 @@ export function buildScene(index: DatasetIndex): Scene {
   });
 
   const connectors = buildConnectors(index, floorIndex);
+  const links = buildLinks(index, floorIndex);
+  const byId = new Map(buildings.map((b) => [b.id, b]));
+  for (const l of links) {
+    const a = byId.get(l.buildingA);
+    const b = byId.get(l.buildingB);
+    if (a && b) cutLink(l, a.footprint, b.footprint);
+  }
   return {
     floors,
     floorIndex,
     buildings,
-    buildingById: new Map(buildings.map((b) => [b.id, b])),
+    buildingById: byId,
     connectors,
     connectorsByBuilding: byBuilding(connectors),
-    links: buildLinks(index, floorIndex),
+    links,
     streets,
+    urban: buildUrban(index, basemap),
     bounds: all,
   };
-}
-
-function label(
-  short: string,
-  full: string,
-  x: number,
-  y: number,
-  z: number,
-  priority: number,
-  poiId: string | null,
-): SceneLabel {
-  return { short, full, x, y, z, priority, poiId, shortW: -1, fullW: -1 };
 }

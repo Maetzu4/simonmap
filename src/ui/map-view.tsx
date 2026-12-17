@@ -34,13 +34,14 @@ export function MapView({
   const floorId = useSignal<string | null>(null);
   const isDefault = useSignal(true);
   const is2d = useSignal(false);
+  const previewing = useSignal(false);
   const tapped = useSignal<{ poiId: string | null } | null>(null);
   const index = ctl.index;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const r = createCanvasRenderer(canvas, index);
+    const r = createCanvasRenderer(canvas, index, { basemap: ctl.basemap });
     rRef.current = r;
     r.setPalette(pagePalette());
     const off = r.on((e: RendererEvent) => {
@@ -48,8 +49,13 @@ export function MapView({
         floorId.value = e.floorId;
         isDefault.value = e.isDefault;
         is2d.value = e.tilt === '2d';
-      } else {
+      } else if (e.type === 'tap') {
         tapped.value = e.areaId ? { poiId: e.poiId } : null;
+      } else if (e.type === 'step') {
+        // The preview moved on: the checklist follows (the renderer ignores the echo).
+        state.activeLeg.value = e.index;
+      } else {
+        previewing.value = e.playing;
       }
     });
     const unwatch = watchTheme(() => r.setPalette(pagePalette()));
@@ -128,6 +134,22 @@ export function MapView({
         <canvas ref={canvasRef} class="map-canvas" tabIndex={0} aria-label={t.mapLabel} />
         <div ref={overlayRef} class="map-overlay" />
         <div class="map-controls">
+          {state.plan.value?.ok && (
+            <button
+              type="button"
+              class="map-btn preview"
+              aria-label={previewing.value ? t.previewStopLabel : t.previewPlayLabel}
+              aria-pressed={previewing.value}
+              onClick={() => {
+                const r = rRef.current;
+                if (!r) return;
+                if (previewing.value) r.stopRoute();
+                else r.playRoute(state.activeLeg.value);
+              }}
+            >
+              {previewing.value ? t.previewStop : t.previewPlay}
+            </button>
+          )}
           {!isDefault.value && (
             <button type="button" class="map-btn reset" onClick={() => rRef.current?.resetView()}>
               {t.resetView}

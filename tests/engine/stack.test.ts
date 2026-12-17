@@ -77,6 +77,7 @@ function frame(floorId: string | null, ops: Op[] = []): FrameState {
   f.proj.update(cam, 400, 700, fl?.elevation ?? 0);
   f.floor = fl;
   f.building = fl ? building(fl.buildingId) : null;
+  f.indoor = fl ? 1 : 0; // the renderer sets it every frame (Director.indoor)
   f.trace = [];
   return f;
 }
@@ -132,7 +133,7 @@ describe('engine/layers · pila de pisos', () => {
     ]);
   });
 
-  it('orden de capas de §7.3: calles, prismas, pila, pasarelas, conectores, ruta, marcadores, etiquetas', () => {
+  it('orden de capas de §7.3: mapa urbano, prismas, pila, pasarelas, conectores, ruta, marcadores, etiquetas', () => {
     const f = frame('s2.b.p2');
     const r = geom('s2.b.p1.poi-b101', 's2.b.p4.poi-b404');
     drawBase(f, scene);
@@ -145,7 +146,7 @@ describe('engine/layers · pila de pisos', () => {
     const f = frame('s2.b.p2');
     f.bare = true;
     drawBase(f, scene);
-    expect(f.trace).toEqual(['streets', 'inactive', 'stack', 'stack:s2.b.p2:active']);
+    expect(f.trace).toEqual(['urban', 'inactive', 'stack', 'stack:s2.b.p2:active']);
   });
 
   it('la proyección separa los pisos según floorSpread', () => {
@@ -247,7 +248,8 @@ describe('engine/layers · conectores y pasarelas', () => {
     f.trace = marks;
     drawBase(f, scene);
     const at = (name: string) => ops.findIndex((o) => o.name === name);
-    const under = ops.slice(at('links:under') + 1, at('stack'));
+    // Idle links go with the prisms (inactive pass, sorted by depth), before the stack.
+    const under = ops.slice(at('inactive') + 1, at('stack'));
     expect(under.some((o) => o.op === 'stroke' && o.alpha === VERTICAL_DIM)).toBe(true);
     // B–Coliseo no toca P2: no hay pasarela opaca después de la pila.
     const over = ops.slice(at('links') + 1);

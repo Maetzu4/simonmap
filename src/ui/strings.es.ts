@@ -6,7 +6,7 @@ export const strings = {
   appName: 'SimónMap',
   tagline: 'Universidad Simón Bolívar · Sede 1 y Sede 2',
   phaseNotice:
-    'Consola de prueba de la Fase 4: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano, con la pila de pisos, los ascensores, escaleras, pasarelas y el túnel del Bloque A. La escena urbana llega en la próxima fase.',
+    'Consola de prueba de la Fase 5: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano: pila de pisos, ascensores, escaleras, pasarelas, el túnel del Bloque A y ahora la calle entre sedes, con sus cruces. «Ver recorrido» encadena todos los pasos (salir, cruzar y entrar) en una sola animación; toca el plano para detenerla.',
   placeholderNote:
     'Datos de ejemplo (placeholder): las coordenadas y los salones no son los reales.',
 
@@ -84,6 +84,10 @@ export const strings = {
   buildingPicker: 'Bloque',
   floorShort: (level: number, roof: boolean) => (roof ? 'Azotea' : `P${level}`),
   resetView: 'Restablecer vista',
+  previewPlay: '▶ Ver recorrido',
+  previewStop: '■ Detener',
+  previewPlayLabel: 'Ver el recorrido completo en el plano, paso a paso',
+  previewStopLabel: 'Detener el recorrido animado',
   zoomIn: 'Acercar',
   zoomOut: 'Alejar',
   tilt2d: '2D',

@@ -572,6 +572,17 @@ code {
   font-size: 0.95rem;
   border: 2px solid var(--ink);
 }
+.map-btn.preview {
+  font-size: 0.95rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.map-btn.preview[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
 .map-tapped {
   display: flex;
   flex-wrap: wrap;

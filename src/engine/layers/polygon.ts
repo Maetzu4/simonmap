@@ -41,3 +41,13 @@ export function insidePolygon(pts: Float64Array, x: number, y: number): boolean 
   }
   return inside;
 }
+
+/** Signed area (shoelace): positive when the ring winds counter-clockwise (x East, y North). */
+export function signedArea(pts: Float64Array): number {
+  const n = pts.length / 2;
+  let a = 0;
+  for (let i = 0, j = n - 1; i < n; j = i++) {
+    a += (pts[2 * j] ?? 0) * (pts[2 * i + 1] ?? 0) - (pts[2 * i] ?? 0) * (pts[2 * j + 1] ?? 0);
+  }
+  return a / 2;
+}

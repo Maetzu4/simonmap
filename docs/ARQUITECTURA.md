@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
-> **Versión del documento:** 1.4 · 2026-12-17
-> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0) y F3 (v0.4.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Versión del documento:** 1.5 · 2026-12-17 (§7.3 y §7.5: escena urbana y coreografía de exteriores, D-33 y D-34)
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0) y F5 (v0.6.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
@@ -223,6 +223,8 @@ Valores fijados en F2 (D-26): `zoom` = log2 de px/m en `[−1, 7]`; `azimuth` = 
 6. Marcadores (origen, destino, conectores).
 7. **Etiquetas en espacio de pantalla:** siempre derechas, con descarte por colisión y prioridad según el zoom.
 
+Desde F5 (D-33): la capa 1 dibuja `assets/urban/basemap.json` (sedes, calzadas, andenes, plazoletas, zonas verdes) y los cruces del grafo exterior, distinguidos por tipo (`signalized` con semáforos y bordes sólidos, `zebra` con franjas, `uncontrolled` con bordes discontinuos) y con aviso de rampas (`!` si `curbRamps: false`, `?` si `null`). La capa 2 intercala por profundidad los prismas (con los muros que miran al observador) y las pasarelas que no tocan el piso activo; el tramo de una pasarela dentro de un bloque dibujado como prisma se pinta justo antes de ese prisma. Etiquetas: lejos, las sedes; más cerca, los salones del piso activo, los bloques y las calles.
+
 ### 7.4 Planos y niveles de detalle (LOD)
 
 - Cualquier formato de origen (SVG, PNG, WebP, PDF exportado) se rasteriza **en build** a WebP en 2048, 1024 y 512 px. El runtime solo conoce `ImageBitmap`.
@@ -242,6 +244,8 @@ Valores fijados en F2 (D-26): `zoom` = log2 de px/m en `[−1, 7]`; `azimuth` = 
 | `arrive` / `assist` | Zoom al POI o al punto de asistencia; pulso en el marcador. |
 
 Con `prefers-reduced-motion` las transiciones se reemplazan por un fundido de 150 ms.
+
+Desde F5 (D-34): en `exit` la pila del bloque se funde en su prisma y el piso se suelta al terminar; en `enter` el piso se activa al empezar y la pila aparece sobre el prisma con un pulso de `floorSpread` hasta 1,4. El plano de referencia se desliza entre cualquier par de tramos. «Ver recorrido» encadena todos los tramos (pausas de 250 ms en la calle y 700 ms en interiores); cualquier toque, rueda o tecla lo detiene.
 
 ### 7.6 Gestos (Pointer Events)
 

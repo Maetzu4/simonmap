@@ -16,7 +16,11 @@ import {
 import { strings as t } from '../ui/strings.es';
 import type { ConsoleController, ConsoleState, OriginOption, PlanView } from '../ui/types';
 
-export function createController(dataset: Dataset, state: ConsoleState): ConsoleController {
+export function createController(
+  dataset: Dataset,
+  state: ConsoleState,
+  basemap: unknown = null,
+): ConsoleController {
   const index: DatasetIndex = indexDataset(dataset);
   const graphs: RouteGraphs = {
     standard: buildRouteGraph(dataset, 'standard'),
@@ -36,6 +40,7 @@ export function createController(dataset: Dataset, state: ConsoleState): Console
 
   return {
     index,
+    basemap,
     origins,
     search(query) {
       if (!query.trim()) return { results: [] };

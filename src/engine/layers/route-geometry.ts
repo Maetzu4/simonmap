@@ -21,6 +21,8 @@ export interface RouteLeg {
   connectorId: string | null;
   /** Link legs: index in Scene.links (−1 otherwise). */
   link: number;
+  /** Cross legs: index in Scene.urban.crossings (−1 otherwise). */
+  crossing: number;
   /** Some point is in a sunken sector (dz < 0): the block is drawn translucent. */
   sunken: boolean;
   /** Building of the first point (null outdoors). */
@@ -87,6 +89,19 @@ export function buildRouteGeometry(
         bbox.maxY = Math.max(bbox.maxY, lb.maxY);
       }
     }
+    let crossing = -1;
+    if (l.kind === 'cross' && nodes.length >= 2) {
+      // The crossing edge is the one whose two ends the leg visits one after the other.
+      crossing = scene.urban.crossings.findIndex((c) =>
+        nodes.some((n, i) => {
+          const m = nodes[i + 1];
+          return (
+            m !== undefined &&
+            ((n.id === c.nodeA && m.id === c.nodeB) || (n.id === c.nodeB && m.id === c.nodeA))
+          );
+        }),
+      );
+    }
     legs.push({
       kind: l.kind,
       pts,
@@ -96,6 +111,7 @@ export function buildRouteGeometry(
       toFloorId: last?.floorId ?? l.toFloorId ?? l.floorId,
       connectorId,
       link,
+      crossing,
       sunken: nodes.some((n) => n.dz < 0),
       buildingId: first?.buildingId ?? l.buildingId,
       bbox,

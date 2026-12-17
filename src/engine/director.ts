@@ -1,10 +1,12 @@
 // Camera director: what the camera shows and how it gets there (ARQUITECTURA §7.5–§7.6).
-// Owns the camera, its target, the animator and the vertical floor transition; the renderer
-// only wires it to the canvas, the input and the frame loop. No DOM here.
+// Owns the camera, its target, the animator and the stage transition (plane, floor switch and
+// stack ↔ prism cross-fade); the renderer only wires it to the canvas, the input and the frame
+// loop. No DOM here.
 import { CameraAnimator, type AnimateOptions } from './camera/animator';
-import { frameBounds, type Viewport } from './camera/ops';
-import { copyCamera, createCamera, TILT_2D, TILT_ISO, ZOOM_MAX } from './camera/state';
-import { FloorTransition, planLeg } from './choreo';
+import { frameBounds, panBy, type Viewport } from './camera/ops';
+import { copyCamera, createCamera, TILT_2D, TILT_ISO } from './camera/state';
+import { planLeg, type LegPlan } from './choreography/presets';
+import { FloorTransition, FADE_ANY, OUTDOORS } from './choreography/transition';
 import type { FrameState } from './layers/frame';
 import type { RouteLeg } from './layers/route-geometry';
 import type { Scene } from './layers/scene';
@@ -28,6 +30,9 @@ export class Director {
   readonly animator = new CameraAnimator();
   readonly trans = new FloorTransition();
   tiltPref: TiltMode = 'iso';
+  /** Plan of the leg on screen (null outside a route). */
+  plan: LegPlan | null = null;
+  private pendingPulse = false;
 
   constructor(
     private readonly scene: Scene,
@@ -42,20 +47,41 @@ export class Director {
     return this.tiltPref === '2d' ? TILT_2D : TILT_ISO;
   }
 
-  /** Per frame, after the animator step: slide the reference plane, switch floors at mid. */
+  /** Indoor weight now: ramps during exit/enter transitions, else 1 with a floor, 0 without. */
+  get indoor(): number {
+    if (this.trans.active) return this.trans.indoor(this.animator.timeProgress);
+    return this.view.floor ? 1 : 0;
+  }
+
+  /**
+   * Per frame, after the animator step: slide the reference plane, switch floors at the switch
+   * point, start the marker pulse when the camera arrives. If a touch cut the animation short,
+   * the camera is shifted so the ground under the finger does not jump when the plane settles.
+   */
   stepTransition(): void {
-    const { trans, view, animator } = this;
+    const { trans, view, animator, f } = this;
+    if (this.pendingPulse && !animator.active) {
+      this.pendingPulse = false;
+      f.pulseStart = this.host.now();
+    }
     if (!trans.active) return;
+    const before = view.zRef;
     const t = animator.progress;
     if (trans.shouldSwitch(t)) {
-      view.setFloor(trans.toFloorId);
+      view.setFloor(trans.toFloorId === OUTDOORS ? null : trans.toFloorId);
       view.update(this.vp);
       this.host.viewChanged(true);
     }
     view.zOverride = trans.zRef(t);
     if (!animator.active) {
+      const end = trans.zEnd;
       trans.end();
       view.zOverride = null;
+      if (animator.interrupted && end !== before) {
+        // zk of the current camera; panBy moves the content by (dx, dy) pixels.
+        const zk = -Math.pow(2, this.cam.zoom) * Math.cos((this.cam.tilt * Math.PI) / 180);
+        panBy(this.cam, this.vp, 0, (end - before) * zk * this.cam.floorSpread);
+      }
       this.cam.floorSpread = this.target.floorSpread;
     }
   }
@@ -73,14 +99,19 @@ export class Director {
     this.host.invalidate();
   }
 
-  /** Drops the leg-specific state: transition, semi-active block, x-ray, hot connector/link. */
+  /** Drops the leg-specific state: transition, semi-active block, x-ray, hot marks, pulse. */
   clearLegState(): void {
     this.trans.end();
+    this.plan = null;
+    this.pendingPulse = false;
     this.view.zOverride = null;
     this.view.setSemi(null);
-    this.f.xray = false;
-    this.f.activeConnector = null;
-    this.f.activeLink = -1;
+    const f = this.f;
+    f.xray = false;
+    f.activeConnector = null;
+    f.activeLink = -1;
+    f.activeCrossing = -1;
+    f.pulseStart = -Infinity;
   }
 
   showFloor(floorId: string | null, animate = true): void {
@@ -121,34 +152,63 @@ export class Director {
     this.host.viewChanged(true);
   }
 
-  /** Leg → preset (§7.5): walk frames the leg; vertical pulses floorSpread; link frames both. */
+  /** Leg → preset (§7.5), started from wherever the camera, the plane and the fade are now. */
   showLeg(leg: RouteLeg): void {
-    const { view, target, f, trans } = this;
-    const plan = planLeg(leg, this.scene);
+    const { view, target, f, trans, scene } = this;
+    const plan = planLeg(leg, scene);
     const prevBuilding = view.building;
+    const z0 = view.zRef;
+    const indoor0 = this.indoor;
     this.clearLegState();
+    this.plan = plan;
     const changed = view.setFloor(plan.floorId);
     view.setSemi(plan.semiFloorId);
     view.update(this.vp);
     f.xray = plan.xray;
     f.activeConnector = plan.connectorId;
     f.activeLink = plan.link;
+    f.activeCrossing = plan.crossing;
+    if (plan.pulse) {
+      f.pulseX = plan.pulse.x;
+      f.pulseY = plan.pulse.y;
+      f.pulseZ = plan.pulse.z;
+      f.pulseAssist = plan.pulse.assist;
+      this.pendingPulse = true;
+    }
     copyCamera(this.cam, target);
     target.tilt = this.tilt();
     target.floorSpread = 1;
-    if (!view.floor || view.mapping) target.azimuth = 0;
+    if (view.mapping) target.azimuth = 0;
+    else if (plan.azimuth !== null) target.azimuth = plan.azimuth;
+    else if (!view.floor) target.azimuth = 0;
     else if (view.building !== prevBuilding) target.azimuth = view.building?.defaultAzimuth ?? 0;
-    frameBounds(target, this.vp, plan.frame, 56, ZOOM_MAX - 2);
-    const to = plan.switchToFloorId ? this.scene.floors.get(plan.switchToFloorId) : undefined;
-    if (to && view.floor && to !== view.floor)
-      trans.start(view.floor.elevation, to.elevation, to.id);
+    frameBounds(target, this.vp, plan.frame, 56, plan.zoomMax);
+
+    // Stage transition: where the plane, the floor and the fade must end up.
+    const to = plan.switchToFloorId ? scene.floors.get(plan.switchToFloorId) : undefined;
+    const switchTo = to && to !== view.floor ? to.id : plan.switchOutdoors ? OUTDOORS : null;
+    const z1 = to ? to.elevation : plan.switchOutdoors ? 0 : (view.floor?.elevation ?? 0);
+    const indoor1 = plan.indoorEnd;
+    if (switchTo !== null || z1 !== z0 || indoor1 !== indoor0) {
+      trans.begin({
+        z0,
+        z1,
+        switchTo,
+        switchAt: plan.switchAt,
+        indoor0,
+        indoor1,
+        fade: indoor1 !== indoor0 ? plan.fade : FADE_ANY,
+      });
+      view.zOverride = z0;
+    }
     this.flyTo(true, {
       spreadPeak: plan.spreadPeak,
       durationMs: plan.durationMs,
-      vanWijk: plan.spreadPeak === 0,
+      minDurationMs: plan.minDurationMs,
+      vanWijk: plan.path === 'force' ? 'force' : plan.path === 'auto',
     });
-    // Not animated (no size yet, or reduced motion): finish the switch right away.
-    if (trans.active && !this.animator.active) this.stepTransition();
+    // Not animated (no size yet, or reduced motion): finish the transition right away.
+    if (!this.animator.active) this.stepTransition();
     if (changed) this.host.viewChanged(true);
   }
 }

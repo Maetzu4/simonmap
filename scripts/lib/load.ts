@@ -46,6 +46,7 @@ export function loadSourceBundle(root: string, issues: IssueList): LoadResult {
   const config = read<ConfigFile>(join(dataDir, 'config.json'), 'config');
   const campus = read<CampusFile>(join(dataDir, 'campus.json'), 'campus');
   const exterior = read<ExteriorFile>(join(dataDir, 'exterior.json'), 'exterior');
+  if (campus) checkBasemap(root, campus, read, issues);
 
   const sites: SiteBundle[] = [];
   const siteIds = campus?.sites ?? [];
@@ -89,4 +90,29 @@ export function loadSourceBundle(root: string, issues: IssueList): LoadResult {
     },
     fileCount,
   };
+}
+
+interface BasemapDoc {
+  features: { properties: { kind: string; id?: string } }[];
+}
+
+/**
+ * The urban basemap (assets/, not part of dataset.json) is read by the app as is: checked
+ * against basemap.schema.json (E001), and its site outlines must name sites of campus.json
+ * (E004). ARQUITECTURA §7.3, layer 1.
+ */
+function checkBasemap(
+  root: string,
+  campus: CampusFile,
+  read: <T>(path: string, schema: SchemaName) => T | null,
+  issues: IssueList,
+): void {
+  const doc = read<BasemapDoc>(join(root, campus.basemap), 'basemap');
+  if (!doc) return;
+  const known = new Set(campus.sites);
+  for (const f of doc.features) {
+    const id = f.properties.id;
+    if (f.properties.kind === 'site' && id && !known.has(id))
+      issues.add('E004', campus.basemap, `El contorno de sede «${id}» no está en campus.json.`);
+  }
 }

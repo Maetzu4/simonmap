@@ -38,6 +38,8 @@ export interface ConsoleState {
 export interface ConsoleController {
   /** Read-only dataset index, for the map (F2). */
   index: DatasetIndex;
+  /** Urban basemap (assets/urban/basemap.json) as imported; the engine parses it (F5). */
+  basemap: unknown;
   origins: OriginOption[];
   search(query: string): SearchView;
   /** Plans from the current state and stores the result in `state.plan`. */

@@ -44,6 +44,8 @@ export interface InputHost {
   onTap(x: number, y: number): void;
   /** The R key. */
   onReset(): void;
+  /** The user took over (touch, wheel or key): automatic motion such as a preview stops. */
+  onInterrupt?(): void;
 }
 
 export class InputController implements GestureSink {
@@ -61,6 +63,7 @@ export class InputController implements GestureSink {
 
   // ── GestureSink ────────────────────────────────────────────────────────────
   begin(): void {
+    this.host.onInterrupt?.();
     this.host.animator.cancel();
     this.inertia.stop();
     this.host.invalidate();
@@ -133,6 +136,7 @@ export class InputController implements GestureSink {
   key(key: string): boolean {
     const action = keyAction(key);
     if (!action) return false;
+    this.host.onInterrupt?.();
     if (action.kind === 'rotate' && this.host.limits().rotationLocked) return true;
     if (action.kind === 'reset') {
       this.begin();

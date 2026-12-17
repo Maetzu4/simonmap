@@ -15,7 +15,24 @@ export interface Palette {
   restroom: string;
   green: string;
   terrace: string;
+  /** Exterior walkway graph (paths inside the sites). */
   street: string;
+  /** Urban basemap (layer 1): carriageway, sidewalks, site grounds and outline, plazas. */
+  road: string;
+  roadLine: string;
+  sidewalk: string;
+  site: string;
+  siteLine: string;
+  plaza: string;
+  /** Visible walls of the inactive prisms. */
+  wall: string;
+  /** Crossing paint and the ramp warnings (unverified / missing). */
+  crossing: string;
+  warn: string;
+  danger: string;
+  signal: string;
+  /** Pulse of the assistance point (assist legs). */
+  assist: string;
   route: string;
   routeActive: string;
   routeCasing: string;
@@ -46,6 +63,18 @@ export const LIGHT_PALETTE: Palette = {
   green: '#cfe5c8',
   terrace: '#efe3c9',
   street: '#c9c1b4',
+  road: '#8f8a84',
+  roadLine: '#77716a',
+  sidewalk: '#d8d2c8',
+  site: '#ece7df',
+  siteLine: '#9b9183',
+  plaza: '#e3ddd3',
+  wall: '#c4bdb2',
+  crossing: '#ffffff',
+  warn: '#f2b705',
+  danger: '#d9480f',
+  signal: '#1e1e1e',
+  assist: '#2563c9',
   route: '#5d5d5d',
   routeActive: '#c8001f',
   routeCasing: '#ffffff',
@@ -75,6 +104,18 @@ export const DARK_PALETTE: Palette = {
   green: '#1f2e1d',
   terrace: '#33291a',
   street: '#3a3a3a',
+  road: '#2b2b2b',
+  roadLine: '#3d3d3d',
+  sidewalk: '#202020',
+  site: '#151515',
+  siteLine: '#5a5a5a',
+  plaza: '#1c1c1c',
+  wall: '#1f1f1f',
+  crossing: '#d9d9d9',
+  warn: '#f5c542',
+  danger: '#ff7a45',
+  signal: '#000000',
+  assist: '#5b93f0',
   route: '#a8a8a8',
   routeActive: '#ff4d5e',
   routeCasing: '#0e0e0e',

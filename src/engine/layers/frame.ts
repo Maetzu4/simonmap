@@ -31,6 +31,19 @@ export interface FrameState {
   /** Connector of the active vertical leg and link of the active link leg (−1 = none). */
   activeConnector: string | null;
   activeLink: number;
+  /** Street crossing of the active `cross` leg (index in scene.urban.crossings, −1 = none). */
+  activeCrossing: number;
+  /**
+   * How "indoor" the view is, 0 … 1: 1 with an active floor, 0 outdoors. Exit and enter legs
+   * ramp it, cross-fading the active block between its floor stack and its prism (§7.5).
+   */
+  indoor: number;
+  /** Marker pulse of arrive/assist legs: start time (−Infinity = none) and point. */
+  pulseStart: number;
+  pulseX: number;
+  pulseY: number;
+  pulseZ: number;
+  pulseAssist: boolean;
   /** Tests only: when not null, each layer pushes its name here, in paint order. */
   trace: string[] | null;
 }
@@ -55,6 +68,13 @@ export function createFrameState(ctx: CanvasRenderingContext2D): FrameState {
     semiFloor: null,
     activeConnector: null,
     activeLink: -1,
+    activeCrossing: -1,
+    indoor: 0,
+    pulseStart: -Infinity,
+    pulseX: 0,
+    pulseY: 0,
+    pulseZ: 0,
+    pulseAssist: false,
     trace: null,
   };
 }

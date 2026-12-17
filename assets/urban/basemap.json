@@ -1,26 +1,8 @@
 {
+  "$schema": "../../schemas/basemap.schema.json",
   "type": "FeatureCollection",
-  "note": "Mapa base placeholder en metros SITE. Se reemplaza en F5.",
+  "note": "Mapa base placeholder en metros SITE (x = Este, y = Norte), dibujado a mano sin datos de OpenStreetMap. Calles, andenes, sedes, plazoletas y zonas verdes; los cruces salen de data/exterior.json.",
   "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "street",
-        "name": "Vía entre sedes (placeholder)"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [200, -20],
-            [230, -20],
-            [230, 180],
-            [200, 180],
-            [200, -20]
-          ]
-        ]
-      }
-    },
     {
       "type": "Feature",
       "properties": {
@@ -32,8 +14,8 @@
         "coordinates": [
           [
             [0, 0],
-            [200, 0],
-            [200, 160],
+            [196, 0],
+            [196, 160],
             [0, 160],
             [0, 0]
           ]
@@ -50,11 +32,286 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [230, 0],
-            [400, 0],
-            [400, 160],
-            [230, 160],
-            [230, 0]
+            [234, 0],
+            [410, 0],
+            [410, 160],
+            [234, 160],
+            [234, 0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "plaza",
+        "name": "Plazoleta de la Sede 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [52, 8],
+            [128, 8],
+            [128, 34],
+            [52, 34],
+            [52, 8]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "plaza",
+        "name": "Plazoleta del Bloque B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [262, 4],
+            [302, 4],
+            [302, 17],
+            [262, 17],
+            [262, 4]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [8, 95],
+            [34, 95],
+            [34, 150],
+            [8, 150],
+            [8, 95]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [140, 90],
+            [185, 90],
+            [185, 150],
+            [140, 150],
+            [140, 90]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [245, 54],
+            [296, 54],
+            [296, 108],
+            [245, 108],
+            [245, 54]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [372, 20],
+            [402, 20],
+            [402, 150],
+            [372, 150],
+            [372, 20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-30, -6],
+            [201, -6],
+            [201, 0],
+            [-30, 0],
+            [-30, -6]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [196, 0],
+            [201, 0],
+            [201, 160],
+            [196, 160],
+            [196, 0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-30, 160],
+            [201, 160],
+            [201, 166],
+            [-30, 166],
+            [-30, 160]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [229, -6],
+            [440, -6],
+            [440, 0],
+            [229, 0],
+            [229, -6]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [229, 0],
+            [234, 0],
+            [234, 160],
+            [229, 160],
+            [229, 0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [229, 160],
+            [440, 160],
+            [440, 166],
+            [229, 166],
+            [229, 160]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street",
+        "name": "Vía entre sedes"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [201, -24],
+            [229, -24],
+            [229, 184],
+            [201, 184],
+            [201, -24]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street",
+        "name": "Vía sur"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-30, -24],
+            [440, -24],
+            [440, -6],
+            [-30, -6],
+            [-30, -24]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street",
+        "name": "Vía norte"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-30, 166],
+            [440, 166],
+            [440, 184],
+            [-30, 184],
+            [-30, 166]
           ]
         ]
       }

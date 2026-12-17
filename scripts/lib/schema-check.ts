@@ -6,7 +6,8 @@ import Ajv2020Module from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
 import type { IssueList } from './issues';
 
-export type SchemaName = 'config' | 'campus' | 'exterior' | 'site' | 'building' | 'floor' | 'patch';
+export type SchemaName =
+  'config' | 'campus' | 'exterior' | 'site' | 'building' | 'floor' | 'patch' | 'basemap';
 
 const schemaDir = fileURLToPath(new URL('../../schemas/', import.meta.url));
 
@@ -31,6 +32,7 @@ function compileAll(): Map<SchemaName, ValidateFunction> {
     'building',
     'floor',
     'patch',
+    'basemap',
   ];
   for (const n of names) {
     const v = ajv.getSchema(`https://wayfinder.unisimon/schemas/${n}.schema.json`);

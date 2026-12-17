@@ -12,15 +12,22 @@ import { drawBase, drawOverlay } from './layers/compose';
 import { createFrameState, setScreen } from './layers/frame';
 import { measureLabels } from './layers/labels';
 import { buildRouteGeometry, type RouteGeometry } from './layers/route-geometry';
+import { pulsing } from './layers/draw-route';
 import { buildScene, type Scene } from './layers/scene';
+import { parseBasemap } from './layers/urban';
+import { RouteTour } from './choreography/tour';
 import { FRAME_AGAIN, FRAME_IDLE_ANIM, FRAME_INTERACTIVE, FrameLoop } from './loop';
-import type { Renderer, RendererEvent, TiltMode } from './renderer-api';
+import type { Renderer, RendererEvent, RendererOptions, TiltMode } from './renderer-api';
 import { ToolHost } from './tool';
 
-export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIndex): Renderer {
+export function createCanvasRenderer(
+  canvas: HTMLCanvasElement,
+  index: DatasetIndex,
+  opts: RendererOptions = {},
+): Renderer {
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Canvas 2D no disponible');
-  const scene: Scene = buildScene(index);
+  const scene: Scene = buildScene(index, parseBasemap(opts.basemap));
   measureLabels(ctx, scene);
   const f = createFrameState(ctx);
   const vp = { width: 1, height: 1 };
@@ -31,6 +38,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
   let sized = false;
   let lastDefault: boolean | null = null;
   let lastTilt: TiltMode | null = null;
+  const tour = new RouteTour();
 
   const emit = (e: RendererEvent): void => listeners.forEach((l) => l(e));
   const reduced = (): boolean => obs.reducedMotion;
@@ -53,6 +61,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     invalidate: () => loop.invalidate(),
     onTap: (x, y) => tap(x, y),
     onReset: () => dir.resetView(),
+    onInterrupt: () => stopTour(),
   };
   const input = new InputController(host);
   const tools = new ToolHost(
@@ -62,8 +71,16 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
   );
 
   const draw = (now: number, dt: number): number => {
-    const animating = animator.step(now, cam);
+    let animating = animator.step(now, cam);
     dir.stepTransition();
+    const next = route ? tour.tick(now, animating) : -1;
+    const leg = route?.legs[next];
+    if (leg) {
+      activeLeg = next;
+      dir.showLeg(leg);
+      animating = animator.active;
+      emit({ type: 'step', index: next });
+    } else if (tour.consumeEnded()) emit({ type: 'preview', playing: false });
     const coasting = input.tick(dt);
     const touching = input.recognizer.pointerCount > 0;
     f.proj.update(cam, vp.width, vp.height, view.zRef);
@@ -71,6 +88,7 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     f.low = animating || coasting || touching;
     f.floor = view.floor;
     f.building = view.building;
+    f.indoor = dir.indoor;
     f.semiFloor = view.semiFloor;
     f.semiBuilding = view.semiBuilding;
     f.animateDash = !reduced() && visible;
@@ -94,10 +112,14 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     let flags = 0;
     if (animating || coasting) flags |= FRAME_AGAIN;
     if (animating || coasting || touching) flags |= FRAME_INTERACTIVE;
-    if (route && f.animateDash) flags |= FRAME_IDLE_ANIM;
+    if ((route && f.animateDash) || tour.playing || pulsing(f)) flags |= FRAME_IDLE_ANIM;
     return flags;
   };
   const loop = new FrameLoop(draw);
+
+  function stopTour(): void {
+    if (tour.stop()) emit({ type: 'preview', playing: false });
+  }
 
   function notifyView(force = false): void {
     const isDefault = view.isDefault(cam, vp);
@@ -157,8 +179,15 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
     get stats() {
       return loop.stats;
     },
-    showFloor: (floorId, animate) => dir.showFloor(floorId, animate),
+    get previewing() {
+      return tour.playing;
+    },
+    showFloor(floorId, animate) {
+      stopTour();
+      dir.showFloor(floorId, animate);
+    },
     setRoute(it, destPoiId = null) {
+      stopTour();
       route = it ? buildRouteGeometry(index, scene, it, destPoiId) : null;
       activeLeg = 0;
       dir.clearLegState();
@@ -166,11 +195,25 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement, index: DatasetIn
       loop.invalidate();
     },
     setActiveStep(i) {
+      // The preview itself announced this step: the leg is already playing.
+      if (tour.playing && i === tour.index && i === activeLeg) return;
+      stopTour();
       activeLeg = i;
       const leg = route?.legs[i];
       if (leg) dir.showLeg(leg);
       else loop.invalidate();
     },
+    playRoute(from) {
+      if (!route || route.legs.length === 0) return;
+      const kinds = route.legs.map((l) => l.kind);
+      tour.start(from ?? activeLeg, kinds);
+      activeLeg = tour.index;
+      const leg = route.legs[activeLeg];
+      if (leg) dir.showLeg(leg);
+      emit({ type: 'preview', playing: true });
+      emit({ type: 'step', index: activeLeg });
+    },
+    stopRoute: () => stopTour(),
     setHighlight(poiId) {
       f.highlightPoi = poiId;
       loop.invalidate();

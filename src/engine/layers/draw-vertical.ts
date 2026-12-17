@@ -17,46 +17,77 @@ export function linkAlpha(link: SceneLink, act: number): number {
 }
 
 /**
- * Links in two passes so they do not paint over the floor stack: `over` = links that touch the
- * active floor (opaque, after the stack) and `under` = the dimmed rest (before the stack, so
- * a ground-level walkway stays below an upper active floor).
+ * Links in two passes so they never paint over the wrong thing (D-31, F5): the *hot* links
+ * (they touch the active floor, or belong to the active link leg) are drawn opaque here, after
+ * the stack; every other link is *idle* and is drawn by the inactive pass (draw-buildings.ts),
+ * interleaved with the prisms by projected depth.
  */
-export function drawLinks(f: FrameState, scene: Scene, over: boolean): void {
+export function drawLinks(f: FrameState, scene: Scene): void {
   const links = scene.links;
-  if (links.length === 0) return;
-  const { ctx, pal, proj } = f;
   const act = f.floor ? f.floor.index : -2;
+  for (let i = 0; i < links.length; i++) {
+    const l = links[i];
+    if (l && isHotLink(f, l, i, act)) drawLink(f, l, 1, visibleFrom(f, l), visibleTo(f, l));
+  }
+  f.ctx.globalAlpha = 1;
+}
+
+/** The link touches the active floor or is the active link leg. */
+export function isHotLink(f: FrameState, l: SceneLink, i: number, act: number): boolean {
+  return i === f.activeLink || (act !== -2 && (l.floorA === act || l.floorB === act));
+}
+
+/** Block `id` is painted as a prism in this frame (not the active or semi-active stack). */
+export function asPrism(f: FrameState, id: string): boolean {
+  return id !== f.building?.id && id !== f.semiBuilding?.id;
+}
+
+/** Start / end of the part of a link drawn with the link (the rest goes under the prisms). */
+export const visibleFrom = (f: FrameState, l: SceneLink): number =>
+  asPrism(f, l.buildingA) ? l.cutA : 0;
+export const visibleTo = (f: FrameState, l: SceneLink): number =>
+  asPrism(f, l.buildingB) ? l.cutB : l.len;
+
+/** Part [d0, d1] (metres along it) of a link: casing + deck, at opacity `alpha`. */
+export function drawLink(f: FrameState, l: SceneLink, alpha: number, d0 = 0, d1 = l.len): void {
+  if (d1 - d0 < 0.05) return;
+  const { ctx, pal, proj } = f;
   const w = Math.max(3, Math.min(48, proj.scale * 2.4));
   setScreen(f);
   ctx.lineCap = 'butt';
   ctx.lineJoin = 'round';
-  for (let i = 0; i < links.length; i++) {
-    const l = links[i];
-    if (!l) continue;
-    const a = i === f.activeLink ? 1 : linkAlpha(l, act);
-    const under = a === VERTICAL_DIM;
-    if (under === over) continue;
-    ctx.globalAlpha = a;
-    traceLink(f, l);
-    ctx.strokeStyle = pal.buildingLine;
-    ctx.lineWidth = w + 2;
-    ctx.stroke();
-    ctx.strokeStyle = pal.link;
-    ctx.lineWidth = w;
-    ctx.stroke();
-  }
+  ctx.globalAlpha = alpha;
+  traceLink(f, l, d0, d1);
+  ctx.strokeStyle = pal.buildingLine;
+  ctx.lineWidth = w + 2;
+  ctx.stroke();
+  ctx.strokeStyle = pal.link;
+  ctx.lineWidth = w;
+  ctx.stroke();
   ctx.globalAlpha = 1;
 }
 
-function traceLink(f: FrameState, l: SceneLink): void {
+/** Traces the part [d0, d1] of a link's polyline in screen space (no allocation). */
+function traceLink(f: FrameState, l: SceneLink, d0: number, d1: number): void {
   const { ctx, proj } = f;
   const p = l.pts;
+  const c = l.cum;
   ctx.beginPath();
-  for (let j = 0; j < p.length; j += 3) {
-    const x = proj.sx(p[j] ?? 0, p[j + 1] ?? 0);
-    const y = proj.sy(p[j] ?? 0, p[j + 1] ?? 0, p[j + 2] ?? 0);
-    if (j === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+  let started = false;
+  for (let i = 0; i + 1 < c.length; i++) {
+    const a = c[i] ?? 0;
+    const b = c[i + 1] ?? 0;
+    if (b < d0 || a > d1) continue;
+    const span = b - a || 1;
+    for (let k = started ? 1 : 0; k < 2; k++) {
+      const u = ((k === 0 ? Math.max(d0, a) : Math.min(d1, b)) - a) / span;
+      const x = (p[3 * i] ?? 0) + ((p[3 * i + 3] ?? 0) - (p[3 * i] ?? 0)) * u;
+      const y = (p[3 * i + 1] ?? 0) + ((p[3 * i + 4] ?? 0) - (p[3 * i + 1] ?? 0)) * u;
+      const z = (p[3 * i + 2] ?? 0) + ((p[3 * i + 5] ?? 0) - (p[3 * i + 2] ?? 0)) * u;
+      if (started) ctx.lineTo(proj.sx(x, y), proj.sy(x, y, z));
+      else ctx.moveTo(proj.sx(x, y), proj.sy(x, y, z));
+      started = true;
+    }
   }
 }
 

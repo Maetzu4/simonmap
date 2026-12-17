@@ -10,7 +10,16 @@ export type TiltMode = 'iso' | '2d';
 
 export type RendererEvent =
   | { type: 'view'; floorId: string | null; isDefault: boolean; tilt: TiltMode }
-  | { type: 'tap'; floorId: string | null; areaId: string | null; poiId: string | null };
+  | { type: 'tap'; floorId: string | null; areaId: string | null; poiId: string | null }
+  /** The route preview moved on to leg `index` (the checklist follows it). */
+  | { type: 'step'; index: number }
+  /** The route preview started or stopped (by itself at the end, or by a touch). */
+  | { type: 'preview'; playing: boolean };
+
+export interface RendererOptions {
+  /** Contents of assets/urban/basemap.json (parsed defensively; omit for no basemap). */
+  basemap?: unknown;
+}
 
 export interface Renderer {
   readonly floorId: string | null;
@@ -18,8 +27,15 @@ export interface Renderer {
   /** Shows a floor (null = outdoor overview of every site) in its default view. */
   showFloor(floorId: string | null, animate?: boolean): void;
   setRoute(itinerary: Itinerary | null, destPoiId?: string | null): void;
-  /** Frames leg `index` of the route and switches to its floor (§7.5, `walk` preset). */
+  /** Frames leg `index` of the route with the preset of its kind (§7.5). */
   setActiveStep(index: number): void;
+  /**
+   * Continuous preview of the route from leg `from` (default: the active one): every leg plays
+   * its preset and the next one follows, emitting `step`. Any touch, wheel or key stops it.
+   */
+  playRoute(from?: number): void;
+  stopRoute(): void;
+  readonly previewing: boolean;
   setHighlight(poiId: string | null): void;
   setTiltMode(mode: TiltMode): void;
   /** Zoom step around the center (the on-screen +/− buttons; same as the keys). */

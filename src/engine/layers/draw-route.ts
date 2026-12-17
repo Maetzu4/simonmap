@@ -7,6 +7,9 @@ import type { RouteGeometry, RouteLeg } from './route-geometry';
 const DASH = [2, 10];
 const SOLID: number[] = [];
 const OTHER_FLOOR_ALPHA = 0.28;
+/** Arrive/assist marker pulse (§7.5): total length and period of each expanding ring. */
+export const PULSE_MS = 2400;
+export const PULSE_PERIOD_MS = 800;
 
 export function drawRoute(f: FrameState, route: RouteGeometry | null, active: number): void {
   if (!route) return;
@@ -114,5 +117,52 @@ export function drawMarkers(f: FrameState, route: RouteGeometry | null): void {
   ctx.arc(dx, dy - 20, 4, 0, Math.PI * 2);
   ctx.fillStyle = pal.routeCasing;
   ctx.fill();
+  ctx.globalAlpha = 1;
+  drawPulse(f);
+}
+
+/** True while the marker pulse still animates (the renderer keeps requesting frames). */
+export function pulsing(f: FrameState): boolean {
+  return f.animateDash && f.now - f.pulseStart < PULSE_MS;
+}
+
+/**
+ * Pulse on the destination or the assistance point: two expanding rings for PULSE_MS, then a
+ * steady ring. With prefers-reduced-motion only the steady ring is drawn.
+ */
+function drawPulse(f: FrameState): void {
+  if (f.pulseStart === -Infinity) return;
+  const { ctx, pal, proj } = f;
+  const x = proj.sx(f.pulseX, f.pulseY);
+  const y = proj.sy(f.pulseX, f.pulseY, f.pulseZ);
+  const color = f.pulseAssist ? pal.assist : pal.routeActive;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3;
+  if (f.pulseAssist) {
+    ctx.beginPath();
+    ctx.arc(x, y, 7, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = pal.routeCasing;
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+  }
+  const age = f.now - f.pulseStart;
+  if (age >= 0 && pulsing(f)) {
+    for (let k = 0; k < 2; k++) {
+      const phase = (age / PULSE_PERIOD_MS + k * 0.5) % 1;
+      ctx.globalAlpha = 0.85 * (1 - phase);
+      ctx.beginPath();
+      ctx.arc(x, y, 10 + 28 * phase, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  } else {
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.stroke();
+  }
   ctx.globalAlpha = 1;
 }

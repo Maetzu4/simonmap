@@ -34,6 +34,16 @@ export interface SceneLink {
   buildingA: string;
   buildingB: string;
   bounds: Bounds;
+  /** Cumulative length (metres, plan view) at each point, and the total. */
+  cum: Float64Array;
+  len: number;
+  /**
+   * Where the link leaves the footprint of block A and enters that of block B (metres along
+   * it): when a block is drawn as a prism, the piece inside it is painted just before the prism
+   * so the walls hide it (D-33). 0 and len when the end is outside its block.
+   */
+  cutA: number;
+  cutB: number;
 }
 
 export function buildConnectors(
@@ -106,6 +116,10 @@ export function buildLinks(index: DatasetIndex, floorIndex: Map<string, number>)
         buildingA: a.buildingId,
         buildingB: b.buildingId,
         bounds,
+        cum: Float64Array.from(cum),
+        len: cum[cum.length - 1] ?? 0,
+        cutA: 0,
+        cutB: cum[cum.length - 1] ?? 0,
       });
     }
   }
@@ -127,4 +141,27 @@ export function areaDz(pts: Float64Array, nodes: Float64Array, dz: readonly numb
     if (d < min) min = d;
   }
   return inside > 0 ? min : 0;
+}
+
+/** Sets cutA / cutB of a link from the footprints of its two blocks (sampled every 0.2 m). */
+export function cutLink(l: SceneLink, footA: Float64Array, footB: Float64Array): void {
+  const at = (d: number, out: [number, number]): [number, number] => {
+    const c = l.cum;
+    let i = 0;
+    while (i + 2 < c.length && (c[i + 1] ?? 0) < d) i++;
+    const a = c[i] ?? 0;
+    const u = Math.min(1, Math.max(0, (d - a) / ((c[i + 1] ?? a) - a || 1)));
+    const p = l.pts;
+    out[0] = (p[3 * i] ?? 0) + ((p[3 * i + 3] ?? 0) - (p[3 * i] ?? 0)) * u;
+    out[1] = (p[3 * i + 1] ?? 0) + ((p[3 * i + 4] ?? 0) - (p[3 * i + 1] ?? 0)) * u;
+    return out;
+  };
+  const q: [number, number] = [0, 0];
+  const step = 0.2;
+  let d = 0;
+  while (d < l.len && insidePolygon(footA, ...at(d, q))) d += step;
+  l.cutA = Math.min(d, l.len);
+  d = l.len;
+  while (d > l.cutA && insidePolygon(footB, ...at(d, q))) d -= step;
+  l.cutB = Math.max(d, l.cutA);
 }

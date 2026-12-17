@@ -1,6 +1,7 @@
 // Entry point: assembles dataset, state and UI (ARQUITECTURA.md §4, app/ layer).
 import { signal } from '@preact/signals';
 import { render } from 'preact';
+import basemapJson from '../../assets/urban/basemap.json';
 import datasetJson from '../../dist-data/dataset.json';
 import validationJson from '../../dist-data/validation.json';
 import { checkIntegrity, loadDataset, type ValidationSummary } from '../core/index';
@@ -73,6 +74,6 @@ const hooks: ShellHooks = {
 
 if (params.dev) enableDev();
 
-const ctl = createController(dataset, consoleState);
+const ctl = createController(dataset, consoleState, basemapJson);
 const root = document.getElementById('app');
 if (root) render(<AppShell model={appState} state={consoleState} ctl={ctl} hooks={hooks} />, root);

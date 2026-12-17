@@ -12,7 +12,7 @@
     {
       "id": "s1.c.p1.n004",
       "kind": "reception",
-      "at": [8, 3],
+      "at": [13.5, 3],
       "landmark": "Portería Bloque C"
     },
     {
@@ -27,20 +27,87 @@
       "at": [15, 10]
     },
     {
-      "id": "s1.c.p1.n010",
+      "id": "s1.c.p1.n100",
       "kind": "anchor",
-      "at": [5, 16]
+      "at": [5, 8]
+    },
+    {
+      "id": "s1.c.p1.n101",
+      "kind": "path",
+      "at": [5, 10]
     },
     {
       "id": "s1.c.p1.n011",
       "kind": "anchor",
-      "at": [24, 4]
+      "at": [26, 8]
+    },
+    {
+      "id": "s1.c.p1.n102",
+      "kind": "path",
+      "at": [26, 10]
+    },
+    {
+      "id": "s1.c.p1.n010",
+      "kind": "anchor",
+      "at": [5, 12]
+    },
+    {
+      "id": "s1.c.p1.n103",
+      "kind": "anchor",
+      "at": [12.5, 12]
+    },
+    {
+      "id": "s1.c.p1.n104",
+      "kind": "path",
+      "at": [12.5, 10]
+    },
+    {
+      "id": "s1.c.p1.n105",
+      "kind": "anchor",
+      "at": [18.5, 12]
+    },
+    {
+      "id": "s1.c.p1.n106",
+      "kind": "path",
+      "at": [18.5, 10]
     }
   ],
   "edges": [
     {
+      "a": "s1.c.p1.n101",
+      "b": "s1.c.p1.n100"
+    },
+    {
+      "a": "s1.c.p1.n102",
+      "b": "s1.c.p1.n011"
+    },
+    {
+      "a": "s1.c.p1.n101",
+      "b": "s1.c.p1.n010"
+    },
+    {
+      "a": "s1.c.p1.n104",
+      "b": "s1.c.p1.n103"
+    },
+    {
+      "a": "s1.c.p1.n106",
+      "b": "s1.c.p1.n105"
+    },
+    {
+      "a": "s1.c.p1.n101",
+      "b": "s1.c.p1.n104"
+    },
+    {
+      "a": "s1.c.p1.n104",
+      "b": "s1.c.p1.n003"
+    },
+    {
       "a": "s1.c.p1.n003",
-      "b": "s1.c.p1.n002"
+      "b": "s1.c.p1.n106"
+    },
+    {
+      "a": "s1.c.p1.n106",
+      "b": "s1.c.p1.n102"
     },
     {
       "a": "s1.c.p1.n001",
@@ -51,15 +118,38 @@
       "b": "s1.c.p1.n004"
     },
     {
-      "a": "s1.c.p1.n003",
-      "b": "s1.c.p1.n010"
-    },
-    {
-      "a": "s1.c.p1.n003",
-      "b": "s1.c.p1.n011"
+      "a": "s1.c.p1.n102",
+      "b": "s1.c.p1.n002"
     }
   ],
   "pois": [
+    {
+      "id": "s1.c.p1.poi-porteria",
+      "code": null,
+      "name": "Portería Bloque C",
+      "aliases": ["porteria c", "recepcion bloque c"],
+      "category": "recepcion",
+      "node": "s1.c.p1.n004",
+      "area": "s1.c.p1.ar-porteria",
+      "tags": ["asistencia"]
+    },
+    {
+      "id": "s1.c.p1.poi-c102",
+      "code": "C102",
+      "name": "Salón C102",
+      "category": "salon",
+      "node": "s1.c.p1.n100",
+      "area": "s1.c.p1.ar-c102"
+    },
+    {
+      "id": "s1.c.p1.poi-bienestar",
+      "code": null,
+      "name": "Bienestar Universitario",
+      "aliases": ["bienestar", "psicologia", "apoyo estudiantil"],
+      "category": "bienestar",
+      "node": "s1.c.p1.n011",
+      "area": "s1.c.p1.ar-bienestar"
+    },
     {
       "id": "s1.c.p1.poi-c101",
       "code": "C101",
@@ -69,13 +159,22 @@
       "area": "s1.c.p1.ar-c101"
     },
     {
-      "id": "s1.c.p1.poi-bienestar",
+      "id": "s1.c.p1.poi-banos",
       "code": null,
-      "name": "Bienestar Universitario",
-      "category": "bienestar",
-      "node": "s1.c.p1.n011",
-      "area": "s1.c.p1.ar-bienestar",
-      "aliases": ["bienestar"]
+      "name": "Baños Bloque C · Piso 1",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s1.c.p1.n103",
+      "area": "s1.c.p1.ar-banos"
+    },
+    {
+      "id": "s1.c.p1.poi-enfermeria",
+      "code": null,
+      "name": "Enfermería",
+      "aliases": ["enfermeria", "primeros auxilios", "medico"],
+      "category": "salud",
+      "node": "s1.c.p1.n105",
+      "area": "s1.c.p1.ar-enfermeria"
     }
   ],
   "areas": [
@@ -90,26 +189,90 @@
       ]
     },
     {
-      "id": "s1.c.p1.ar-c101",
+      "id": "s1.c.p1.ar-vestibulo",
+      "kind": "corridor",
+      "polygon": [
+        [10, 0],
+        [20, 0],
+        [20, 8],
+        [10, 8]
+      ]
+    },
+    {
+      "id": "s1.c.p1.ar-porteria",
       "kind": "room",
       "polygon": [
-        [2.5, 13.5],
-        [7.5, 13.5],
-        [7.5, 18.5],
-        [2.5, 18.5]
+        [10, 0.5],
+        [12.5, 0.5],
+        [12.5, 5.5],
+        [10, 5.5]
       ],
-      "poi": "s1.c.p1.poi-c101"
+      "poi": "s1.c.p1.poi-porteria"
+    },
+    {
+      "id": "s1.c.p1.ar-c102",
+      "kind": "room",
+      "polygon": [
+        [0, 0],
+        [10, 0],
+        [10, 8],
+        [0, 8]
+      ],
+      "poi": "s1.c.p1.poi-c102"
     },
     {
       "id": "s1.c.p1.ar-bienestar",
       "kind": "room",
       "polygon": [
-        [21.5, 1.5],
-        [26.5, 1.5],
-        [26.5, 6.5],
-        [21.5, 6.5]
+        [20, 0],
+        [30, 0],
+        [30, 8],
+        [20, 8]
       ],
       "poi": "s1.c.p1.poi-bienestar"
+    },
+    {
+      "id": "s1.c.p1.ar-c101",
+      "kind": "room",
+      "polygon": [
+        [0, 12],
+        [10, 12],
+        [10, 22],
+        [0, 22]
+      ],
+      "poi": "s1.c.p1.poi-c101"
+    },
+    {
+      "id": "s1.c.p1.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [10, 12],
+        [15, 12],
+        [15, 22],
+        [10, 22]
+      ],
+      "poi": "s1.c.p1.poi-banos"
+    },
+    {
+      "id": "s1.c.p1.ar-enfermeria",
+      "kind": "room",
+      "polygon": [
+        [15, 12],
+        [22, 12],
+        [22, 22],
+        [15, 22]
+      ],
+      "poi": "s1.c.p1.poi-enfermeria"
+    },
+    {
+      "id": "s1.c.p1.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [22, 12],
+        [30, 12],
+        [30, 22],
+        [22, 22]
+      ]
     }
   ]
 }

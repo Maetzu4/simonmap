@@ -33,8 +33,9 @@ describe('cortes de tramo por evento', () => {
 
   it('corte por giro > 45° en un cruce de pasillos', () => {
     const { itinerary } = route(rt, 'site:s1', 'A204', 'accessible');
-    expect(itinerary.legs[1]?.turn).toBe('right');
-    expect(itinerary.legs[2]?.turn).toBe('left');
+    // Vestíbulo → pasillo principal (derecha, hacia el ascensor) and, on Piso 2, into A204.
+    expect(itinerary.legs[2]?.turn).toBe('right');
+    expect(itinerary.legs[5]?.turn).toBe('left');
   });
 });
 
@@ -88,10 +89,11 @@ describe('textos en español', () => {
     const { itinerary } = route(rt, 'site:s1', 'A204', 'accessible');
     expect(itinerary.legs.map((l) => l.text)).toEqual([
       'Camina 6 m hasta Vestíbulo del Bloque A.',
-      'Gira a la derecha y camina 15 m.',
-      'Gira a la izquierda y camina 4 m hasta Frente al ascensor.',
+      'Sigue derecho 4 m.',
+      'Gira a la derecha y camina 15 m hasta Frente al ascensor.',
       'Toma el Ascensor del Bloque A y sube al Piso 2.',
-      'Camina 7 m hasta Salón A204.',
+      'Camina 5 m.',
+      'Gira a la izquierda y camina 2 m hasta Salón A204.',
       'Llegaste a tu destino: Sede 1 · Bloque A · Piso 2 · Salón A204.',
     ]);
   });

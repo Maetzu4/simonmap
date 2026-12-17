@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/basemap.schema.json",
   "type": "FeatureCollection",
-  "note": "Mapa base placeholder en metros SITE (x = Este, y = Norte), dibujado a mano sin datos de OpenStreetMap. Calles, andenes, sedes, plazoletas y zonas verdes; los cruces salen de data/exterior.json.",
+  "note": "Mapa base DEMOSTRATIVO y ficticio en metros SITE (x = Este, y = Norte), dibujado a mano sin datos de OpenStreetMap. Calle Principal entre las dos sedes con andenes, plazoletas, parqueadero, senderos y zonas verdes; los cruces salen de data/exterior.json. Se reemplaza al cargar el mapa base oficial.",
   "features": [
     {
       "type": "Feature",
@@ -44,6 +44,135 @@
     {
       "type": "Feature",
       "properties": {
+        "kind": "green",
+        "name": "Jardín occidental"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [4, 92],
+            [36, 92],
+            [36, 154],
+            [4, 154],
+            [4, 92]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green",
+        "name": "Parque de la Sede 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [104, 88],
+            [190, 88],
+            [190, 154],
+            [104, 154],
+            [104, 88]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [140, 40],
+            [190, 40],
+            [190, 80],
+            [140, 80],
+            [140, 40]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [4, 4],
+            [36, 4],
+            [36, 30],
+            [4, 30],
+            [4, 4]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green",
+        "name": "Jardín de la Sede 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [245, 54],
+            [296, 54],
+            [296, 108],
+            [245, 108],
+            [245, 54]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [372, 20],
+            [404, 20],
+            [404, 154],
+            [372, 154],
+            [372, 20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "green"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [240, 124],
+            [300, 124],
+            [300, 154],
+            [240, 154],
+            [240, 124]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "kind": "plaza",
         "name": "Plazoleta de la Sede 1"
       },
@@ -56,6 +185,25 @@
             [128, 34],
             [52, 34],
             [52, 8]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "plaza",
+        "name": "Parqueadero de la Sede 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [40, 88],
+            [100, 88],
+            [100, 130],
+            [40, 130],
+            [40, 88]
           ]
         ]
       }
@@ -82,17 +230,18 @@
     {
       "type": "Feature",
       "properties": {
-        "kind": "green"
+        "kind": "plaza",
+        "name": "Plazoleta del Coliseo"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [8, 95],
-            [34, 95],
-            [34, 150],
-            [8, 150],
-            [8, 95]
+            [312, 50],
+            [372, 50],
+            [372, 68],
+            [312, 68],
+            [312, 50]
           ]
         ]
       }
@@ -100,17 +249,17 @@
     {
       "type": "Feature",
       "properties": {
-        "kind": "green"
+        "kind": "sidewalk"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [140, 90],
-            [185, 90],
-            [185, 150],
-            [140, 150],
-            [140, 90]
+            [62, 0],
+            [68, 0],
+            [68, 8],
+            [62, 8],
+            [62, 0]
           ]
         ]
       }
@@ -118,17 +267,17 @@
     {
       "type": "Feature",
       "properties": {
-        "kind": "green"
+        "kind": "sidewalk"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [245, 54],
-            [296, 54],
-            [296, 108],
-            [245, 108],
-            [245, 54]
+            [128, 27],
+            [196, 27],
+            [196, 33],
+            [128, 33],
+            [128, 27]
           ]
         ]
       }
@@ -136,17 +285,71 @@
     {
       "type": "Feature",
       "properties": {
-        "kind": "green"
+        "kind": "sidewalk"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [372, 20],
-            [402, 20],
-            [402, 150],
-            [372, 150],
-            [372, 20]
+            [234, 27],
+            [262, 27],
+            [262, 33],
+            [234, 33],
+            [234, 27]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [297, 62],
+            [303, 62],
+            [303, 123],
+            [297, 123],
+            [297, 62]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [234, 117],
+            [300, 117],
+            [300, 123],
+            [234, 123],
+            [234, 117]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "sidewalk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [302, 59],
+            [330, 59],
+            [330, 65],
+            [302, 65],
+            [302, 59]
           ]
         ]
       }
@@ -263,7 +466,7 @@
       "type": "Feature",
       "properties": {
         "kind": "street",
-        "name": "Vía entre sedes"
+        "name": "Calle Principal"
       },
       "geometry": {
         "type": "Polygon",
@@ -282,7 +485,7 @@
       "type": "Feature",
       "properties": {
         "kind": "street",
-        "name": "Vía sur"
+        "name": "Calle Sur"
       },
       "geometry": {
         "type": "Polygon",
@@ -301,7 +504,7 @@
       "type": "Feature",
       "properties": {
         "kind": "street",
-        "name": "Vía norte"
+        "name": "Calle Norte"
       },
       "geometry": {
         "type": "Polygon",

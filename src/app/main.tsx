@@ -4,12 +4,16 @@ import { render } from 'preact';
 import basemapJson from '../../assets/urban/basemap.json';
 import datasetJson from '../../dist-data/dataset.json';
 import validationJson from '../../dist-data/validation.json';
+import { effect } from '@preact/signals';
 import { checkIntegrity, loadDataset, type ValidationSummary } from '../core/index';
 import type { Renderer } from '../engine/index';
+import { browserLocationSource } from '../location/index';
+import { registerServiceWorker } from '../pwa/index';
 import { AppShell, type ShellHooks } from '../ui/app-shell';
 import '../ui/styles.css';
 import { createController } from './controller';
 import { loadDevModule } from './dev-loader';
+import { loadPrefs, safeStorage, savePrefs } from './prefs';
 import { appState, consoleState } from './store';
 import { readUrlParams } from './url-params';
 
@@ -74,6 +78,39 @@ const hooks: ShellHooks = {
 
 if (params.dev) enableDev();
 
-const ctl = createController(dataset, consoleState, basemapJson);
+// Preferences (§11.2): mode, theme and last site survive a reload when storage works.
+const storage = safeStorage(() => window.localStorage);
+const prefs = loadPrefs(
+  storage,
+  dataset.sites.map((s) => `site:${s.id}`),
+);
+consoleState.mode.value = prefs.mode;
+consoleState.theme.value = prefs.theme;
+if (prefs.site) consoleState.origin.value = prefs.site;
+effect(() => {
+  const origin = consoleState.origin.value;
+  savePrefs(storage, {
+    mode: consoleState.mode.value,
+    theme: consoleState.theme.value,
+    site: origin.startsWith('site:') ? origin : (prefs.site ?? null),
+  });
+});
+
+// GPS only on an explicit "Usar mi ubicación" (§10, REGLAS §5.5); `gps=0` switches it off.
+const geo = 'geolocation' in navigator ? navigator.geolocation : undefined;
+const ctl = createController(dataset, consoleState, basemapJson, {
+  location: params.gps && geo ? browserLocationSource(geo) : null,
+  now: () => Date.now(),
+});
+
+// Service worker: pwa target only (the single build never registers it, D-37).
+if (__BUILD_TARGET__ === 'pwa') {
+  void registerServiceWorker({
+    target: __BUILD_TARGET__,
+    embed: params.embed,
+    isSecureContext: window.isSecureContext,
+    container: 'serviceWorker' in navigator ? navigator.serviceWorker : undefined,
+  });
+}
 const root = document.getElementById('app');
 if (root) render(<AppShell model={appState} state={consoleState} ctl={ctl} hooks={hooks} />, root);

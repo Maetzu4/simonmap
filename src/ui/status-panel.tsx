@@ -91,7 +91,7 @@ export function StatusPanel({ model: s }: { model: ShellModel }) {
           ))}
         </ul>
         <CampusList dataset={d} />
-        <p class="hint">{t.placeholderNote}</p>
+        {d.campus.attribution && <p class="hint">{d.campus.attribution}</p>}
       </section>
 
       <section class="card" aria-labelledby="h-acc">

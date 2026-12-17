@@ -8,5 +8,9 @@
   },
   "sites": ["s1", "s2"],
   "basemap": "assets/urban/basemap.json",
-  "attribution": "Mapa base placeholder dibujado a mano (sin datos de OpenStreetMap)."
+  "attribution": "Mapa demostrativo ficticio dibujado a mano (sin datos de OpenStreetMap ni planos oficiales).",
+  "demo": {
+    "label": "Mapa demostrativo",
+    "note": "Los planos, salones y calles de este mapa son ficticios: sirven para mostrar las capacidades de SimónMap mientras llegan los planos oficiales de Infraestructura."
+  }
 }

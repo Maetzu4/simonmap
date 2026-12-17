@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { FloorFile } from '../../src/core/index';
 import { MappingSession, type PlanImage } from '../../src/dev/session';
 import { planPatch } from '../../scripts/lib/patch-plan';
-import { realBundle } from '../helpers/bundle';
+import { floor, realBundle } from '../helpers/bundle';
 import { runtimeOf } from '../helpers/runtime';
 
 function session(): MappingSession {
@@ -27,7 +27,7 @@ describe('dev/session', () => {
   it('abre el piso con su fuente exacta y un paquete vacío', () => {
     const s = session();
     s.open('s1.a.p2');
-    expect(s.work.value?.nodes).toHaveLength(7);
+    expect(s.work.value?.nodes).toHaveLength(floor(realBundle(), 's1.a.p2').nodes.length);
     expect(s.patch.value?.ops).toEqual({});
     expect(s.check.value?.orphans).toEqual([]);
     s.open(null);
@@ -40,21 +40,21 @@ describe('dev/session', () => {
     s.selection.value = { kind: 'node', id: 's1.a.p2.n003' };
     const a = s.createNode([25, 30]);
     const b = s.createNode([15, 30]);
-    expect([a, b]).toEqual(['s1.a.p2.n013', 's1.a.p2.n014']);
+    expect([a, b]).toEqual(['s1.a.p2.n115', 's1.a.p2.n116']);
     expect(s.work.value?.edges.slice(-2)).toEqual([
-      { a: 's1.a.p2.n003', b: 's1.a.p2.n013' },
-      { a: 's1.a.p2.n013', b: 's1.a.p2.n014' },
+      { a: 's1.a.p2.n003', b: 's1.a.p2.n115' },
+      { a: 's1.a.p2.n115', b: 's1.a.p2.n116' },
     ]);
-    s.connect('s1.a.p2.n014', 's1.a.p2.n010');
-    expect(s.selection.value).toEqual({ kind: 'edge', a: 's1.a.p2.n014', b: 's1.a.p2.n010' });
+    s.connect('s1.a.p2.n116', 's1.a.p2.n010');
+    expect(s.selection.value).toEqual({ kind: 'edge', a: 's1.a.p2.n116', b: 's1.a.p2.n010' });
     s.undo();
-    expect(s.work.value?.edges).toHaveLength(8);
-    s.selection.value = { kind: 'node', id: 's1.a.p2.n013' };
+    expect(s.work.value?.edges).toHaveLength(floor(realBundle(), 's1.a.p2').edges.length + 2);
+    s.selection.value = { kind: 'node', id: 's1.a.p2.n115' };
     s.deleteSelection();
-    expect(s.work.value?.edges.some((e) => e.b === 's1.a.p2.n013' || e.a === 's1.a.p2.n013')).toBe(
+    expect(s.work.value?.edges.some((e) => e.b === 's1.a.p2.n115' || e.a === 's1.a.p2.n115')).toBe(
       false,
     );
-    expect(s.check.value?.orphans).toEqual(['s1.a.p2.n014']);
+    expect(s.check.value?.orphans).toEqual(['s1.a.p2.n116']);
   });
 
   it('dibuja un área con ID automático o elegido y rechaza IDs inválidos', () => {

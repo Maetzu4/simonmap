@@ -1,4 +1,5 @@
-// Which floor the map shows: a block selector (or the overview) plus one button per floor.
+// Which floor the map shows: a block selector (or the overview) plus one button per floor,
+// highest first in reading order (P1 … AZ from left to right).
 import type { DatasetIndex } from '../core/index';
 import { strings as t } from './strings.es';
 
@@ -25,7 +26,7 @@ export function FloorPicker({
 
   return (
     <div class="floor-picker">
-      <label class="field compact">
+      <label class="block-select">
         <span class="sr-only">{t.buildingPicker}</span>
         <select
           value={buildingId}
@@ -46,7 +47,7 @@ export function FloorPicker({
           ))}
         </select>
       </label>
-      {floors.length > 0 && (
+      {floors.length > 1 && (
         <div class="floors-seg" role="group" aria-label={t.floorPicker}>
           {floors.map((f) => (
             <button

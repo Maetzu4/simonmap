@@ -1,22 +1,26 @@
 // Every UI text lives here (REGLAS_DESARROLLO.md §2).
+import type { LocateFailure } from '../location/index';
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
 export const strings = {
   appName: 'SimónMap',
   tagline: 'Universidad Simón Bolívar · Sede 1 y Sede 2',
-  phaseNotice:
-    'Consola de prueba de la Fase 5: busca un salón o lugar, elige el origen y el modo, y sigue la ruta paso a paso en la lista y sobre el plano: pila de pisos, ascensores, escaleras, pasarelas, el túnel del Bloque A y ahora la calle entre sedes, con sus cruces. «Ver recorrido» encadena todos los pasos (salir, cruzar y entrar) en una sola animación; toca el plano para detenerla.',
-  placeholderNote:
-    'Datos de ejemplo (placeholder): las coordenadas y los salones no son los reales.',
+  /** Fallback text of the demo badge when campus.demo has no label (D-35). */
+  demoBadge: 'Mapa demostrativo',
+  demoBadgeHint: 'Planos ficticios de demostración. Toca para saber más.',
+  skipToSteps: 'Ir a la búsqueda y los pasos',
 
   // Search
   searchTitle: '¿A dónde vas?',
-  searchLabel: 'Salón, código o lugar',
-  searchHint: 'Prueba A204, a-204, B404, A2, A, 204, A299, quimica, sala de profesores, coliseo…',
-  searchEmpty: 'Sin resultados.',
+  searchLabel: 'Buscar salón, código o lugar',
+  searchPlaceholder: '¿A dónde vas? Ej.: A204, biblioteca',
+  searchClear: 'Borrar búsqueda',
+  searchHint:
+    'Prueba A204, B301, A2, 204, quimica, banos, cafeteria, sala de profesores o coliseo.',
+  searchEmpty: 'Sin resultados. Revisa el código (letra del bloque + piso + salón, como A204).',
+  resultsCount: (n: number) => plural(n, 'resultado', 'resultados'),
   chosen: 'Destino',
-  change: 'Cambiar',
   notRoutable: 'Es un bloque o un piso: elige un salón o lugar de la lista para calcular la ruta.',
   floorsOf: 'Pisos',
   matchLabel: {
@@ -28,15 +32,46 @@ export const strings = {
     'name-prefix': 'inicio del nombre',
     token: 'coincidencia parcial',
   } as Record<string, string>,
+  suggestionsTitle: 'Destinos frecuentes',
+  suggestions: [
+    ['A204', 'Salón A204'],
+    ['B301', 'Lab. de Química'],
+    ['biblioteca', 'Biblioteca'],
+    ['teatro', 'Teatro'],
+    ['cafeteria', 'Cafetería'],
+    ['coliseo', 'Coliseo'],
+    ['C301', 'Salón C301'],
+    ['banos', 'Baños'],
+  ] as [string, string][],
 
-  // Route form
+  // Place (destination chosen) and origin
+  howToGet: 'Cómo llegar',
   originLabel: '¿Desde dónde sales?',
   fromPrefix: 'Desde:',
   originSiteGroup: 'Entrada principal de la sede',
   originPlaceGroup: (site: string) => `Lugares de ${site}`,
-  modeLegend: 'Modo',
+  originMineGroup: 'Mi ubicación',
+  useMyLocation: 'Usar mi ubicación',
+  locating: 'Buscando tu ubicación…',
+  myLocationLabel: (near: string) => `Mi ubicación (cerca de ${near})`,
+  locateOk: (near: string, m: number) =>
+    `Listo: sales desde ${near}, a unos ${m} m de tu posición.`,
+  locateError: {
+    unsupported: 'Este navegador no ofrece ubicación. Elige tu punto de partida en la lista.',
+    denied:
+      'No hay permiso de ubicación, o esta página no puede pedirlo (por ejemplo, dentro de un artefacto de Claude). Elige tu punto de partida en la lista.',
+    unavailable: 'No se pudo obtener tu ubicación. Elige tu punto de partida en la lista.',
+    timeout: 'La ubicación tardó demasiado. Inténtalo al aire libre o elige tu punto en la lista.',
+    stale: 'La ubicación recibida era antigua. Vuelve a intentarlo.',
+    imprecise:
+      'La ubicación es poco precisa (posiblemente estás bajo techo). Elige tu punto en la lista.',
+    far: 'Parece que no estás en el campus. Elige tu punto de partida en la lista.',
+  } as Record<LocateFailure, string>,
+  locationPrivacy: 'Tu ubicación se usa una sola vez y nunca sale del teléfono.',
+  modeLegend: 'Modo de ruta',
   modeStandard: 'Estándar',
   modeAccessible: 'Accesible',
+  modeAccessibleHint: 'Sin escaleras ni escalones; si no hay forma, te guía al punto de apoyo.',
   whenLegend: 'Hora de salida',
   whenNow: 'Ahora',
   whenCustom: 'Otra hora (Bogotá)',
@@ -47,14 +82,22 @@ export const strings = {
     ['Sáb 12:05', '2026-12-05T12:05'],
     ['Dom 10:00', '2026-12-06T10:00'],
   ] as [string, string][],
-  plan: 'Calcular ruta',
+  plan: 'Cómo llegar',
   needDestination: 'Primero elige un destino.',
+  close: 'Cerrar',
+  closeRoute: 'Cerrar la ruta',
+  back: 'Volver',
 
   // Itinerary
   resultTitle: 'Ruta',
+  stepsTitle: 'Pasos',
   summary: (min: number, m: number) => `${min} min · ${m} m`,
   peakOn: 'Hora pico: ascensores más lentos',
   peakOff: 'Fuera de hora pico',
+  peakAnnounce: 'Hora pico: el ascensor suele estar ocupado.',
+  routeReady: (dest: string, min: number, n: number) =>
+    `Ruta lista hacia ${dest}: unos ${min} min en ${plural(n, 'paso', 'pasos')}.`,
+  stepAnnounce: (i: number, n: number, text: string) => `Paso ${i} de ${n}. ${text}`,
   stepOf: (i: number, n: number) => `Paso ${i} de ${n}`,
   prev: 'Anterior',
   next: 'Siguiente',
@@ -72,17 +115,14 @@ export const strings = {
   } as Record<string, string>,
   routeError: 'No se pudo calcular la ruta',
 
-  // Map (F2)
-  mapTitle: 'Plano',
+  // Map
   mapLabel:
     'Plano interactivo. Arrastra para mover, pellizca para acercar y gira con dos dedos. Con teclado: flechas, + y −, Q y E para girar, R para restablecer.',
-  mapHint: 'El plano complementa la lista de pasos: toda la ruta se puede seguir sin mirarlo.',
-  mapPlace: 'Lugar del plano',
-  overview: 'Vista general',
-  overviewPath: 'Sede 1 y Sede 2 · calles y cruces',
+  overview: 'Campus',
+  overviewPath: 'Sede 1 y Sede 2 · Calle Principal',
   floorPicker: 'Piso visible',
-  buildingPicker: 'Bloque',
-  floorShort: (level: number, roof: boolean) => (roof ? 'Azotea' : `P${level}`),
+  buildingPicker: 'Bloque visible',
+  floorShort: (level: number, roof: boolean) => (roof ? 'AZ' : `P${level}`),
   resetView: 'Restablecer vista',
   previewPlay: '▶ Ver recorrido',
   previewStop: '■ Detener',
@@ -93,11 +133,22 @@ export const strings = {
   tilt2d: '2D',
   tiltIso: '3D',
   tiltLabel: (is2d: boolean) => (is2d ? 'Ver en isométrico' : 'Ver en 2D cenital'),
-  tapped: 'Seleccionado',
-  goHere: 'Ir aquí',
-  noPlaceHere: 'Zona sin nombre (pasillo o área común).',
+  themeLabel: {
+    auto: 'Tema: automático, según el sistema. Toca para claro.',
+    light: 'Tema: claro. Toca para oscuro.',
+    dark: 'Tema: oscuro. Toca para automático.',
+  } as Record<string, string>,
+  sheetLabel: 'Panel de búsqueda y ruta',
+  sheetToggle: (expanded: boolean) => (expanded ? 'Reducir el panel' : 'Ampliar el panel'),
   devOn:
-    'Herramientas de desarrollo activadas: contador de FPS y herramienta de mapeo bajo el plano.',
+    'Herramientas de desarrollo activadas: contador de FPS y herramienta de mapeo bajo este panel.',
+  devTitle: 'Herramientas de desarrollo',
+
+  // About
+  aboutTitle: 'Acerca de SimónMap',
+  aboutText:
+    'SimónMap te guía dentro de los bloques de la Universidad Simón Bolívar y entre la Sede 1 y la Sede 2 por la calle. Funciona sin conexión una vez abierto, con una lista de pasos que se puede seguir sin mirar el plano.',
+  versionLine: (app: string, data: string) => `App v${app} · Datos ${data}`,
 
   // Status panel (F0)
   statusTitle: 'Estado de los datos',

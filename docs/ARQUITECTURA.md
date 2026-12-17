@@ -1,7 +1,7 @@
 # SimónMap — Arquitectura
 
-> **Versión del documento:** 1.5 · 2026-12-17 (§7.3 y §7.5: escena urbana y coreografía de exteriores, D-33 y D-34)
-> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0) y F5 (v0.6.0) entregadas. Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
+> **Versión del documento:** 1.6 · 2026-12-17 (F6: mapa demostrativo, interfaz móvil, ubicación y PWA, D-35 a D-38; 1.5: escena urbana y coreografía, D-33 y D-34)
+> **Estado:** F0 (v0.1.0), F1 (v0.2.0), F2 (v0.3.0), F3 (v0.4.0), F4 (v0.5.0), F5 (v0.6.0) y F6 (v0.7.0) entregadas. Los datos actuales son un **mapa demostrativo ficticio** (D-35). Despliegue como artefacto de Claude (D-24). Producto renombrado a **SimónMap** (D-23).
 > **Documentos hermanos:** `ESQUEMA_DATOS.md` (contrato de datos) · `REGLAS_DESARROLLO.md` (cómo se trabaja y se piden cambios).
 
 ---
@@ -44,7 +44,7 @@ piso N del bloque X → salida → calle (1–2 cruces) → entrada de otra sede
 | Motor de mapa | **Canvas 2D propio**, en TypeScript puro | La escena son unas pocas decenas de imágenes y polilíneas. No justifica un motor de mapas ni WebGL (el plan B queda aislado detrás de la interfaz `Renderer`). |
 | Estilos | CSS plano con variables (custom properties) | Sin framework CSS y sin CSS-in-JS en tiempo de ejecución. |
 | Validación de datos | **JSON Schema 2020-12** + **Ajv** | Independiente del lenguaje y documentable. VS Code autocompleta los JSON mediante `$schema`. |
-| PWA | **vite-plugin-pwa** (Workbox, modo `injectManifest`) | Control total del service worker y de la activación atómica de datos. |
+| PWA | **Plugin propio** (`src/pwa/` + `scripts/lib/pwa-plugin.ts`, D-37) | Control total del service worker y de la activación atómica de datos, sin dependencias nuevas. |
 | Pruebas | **Vitest** (unitarias y de datos) · **Playwright** (e2e con emulación móvil, desde F6) | |
 | Gestor de paquetes | **pnpm** | |
 
@@ -408,6 +408,8 @@ Abrir → "¿A dónde vas?" (buscador)                         ← jamás se pid
 | `prompt` | El chip "Detectar mi sede" lleva una línea con el beneficio. El diálogo del sistema solo aparece si el usuario lo toca. |
 | `denied` / no disponible | Sin chip. La ayuda para reactivarlo solo se muestra si el usuario la pide. |
 
+**Implementado en F6 (D-38):** botón «Usar mi ubicación» en la tarjeta del destino; una sola lectura, encajada al nodo exterior más cercano, que pasa a ser el origen. Dentro de un artefacto de Claude el navegador responde «sin permiso» y la app lo explica en español y sigue con la lista de orígenes.
+
 ### 10.2 Reglas de geocerca
 
 - Se decide solo si `accuracy < distancia_al_borde − 15 m`. Si hay ambigüedad, se muestran ambas sedes ordenadas, sin elegir.
@@ -480,8 +482,8 @@ Un mismo código y un mismo dataset, con dos destinos (`BUILD_TARGET`):
 
 | Destino | Contenido | Sin conexión | Uso |
 |---|---|---|---|
-| **A · `pwa`** | `index.html` + JS + `dataset.json` + planos WebP + `sw.js` + `manifest.webmanifest`, servidos **en la raíz de un dominio propio** | Sí (service worker, precarga completa) | App pública instalable |
-| **B · `single`** | Un único `index.html` con JS y dataset embebidos; planos embebidos si caben | Una vez abierto, sí (no hace más peticiones) | **Artefacto de Claude** (MVP), archivo HTML descargable, WebView de la app oficial |
+| **A · `pwa`** (`pnpm build` → `dist-pwa/`) | `index.html` + JS (con el dataset) + planos WebP + `sw.js` + `manifest.webmanifest` + íconos, servidos **en la raíz de un dominio propio** | Sí (service worker, precarga completa) | App pública instalable |
+| **B · `single`** (`pnpm build:single` → `dist/`) | Un único `index.html` con JS y dataset embebidos; planos embebidos si caben; **sin service worker ni manifest** | Una vez abierto, sí (no hace más peticiones) | **Artefacto de Claude** (MVP), archivo HTML descargable, WebView de la app oficial |
 
 ### 13.1 Artefactos de Claude: qué permiten (verificado el 2026-12-12 con sus reglas de publicación)
 
@@ -577,6 +579,11 @@ Estos presupuestos se verifican al cierre de cada fase con el visor de rendimien
 | D-28 | El `Renderer` acepta un `MapTool` (punteros primero, dibujo encima) y un modo mapeo 2D cenital con el giro bloqueado. |
 | D-29 | En `single`, `dev/` viaja como texto inerte (`<script type="text/plain">`) y solo se ejecuta al activarlo; en `pwa`, chunk de `import()`. Verificado en cada build. |
 | D-30 | `wfPatch`: diff contra la fuente exacta, aplicación pura en `core/dataset/patch.ts` y `pnpm apply-patch` (esquema, versión base, referencias cruzadas reportadas, `pnpm validate`). |
+| D-31 a D-34 | Pila de pisos, transición vertical, escena urbana y coreografía de exteriores (F4–F5). Detalle en `docs/DECISIONES.md`. |
+| D-35 | Mapa demostrativo ficticio (datos 0.2.0) con todos los IDs conservados; sello controlado por `campus.demo`. |
+| D-36 | Interfaz a pantalla completa con hoja inferior; `Renderer.setInsets` para encuadrar en el área libre. |
+| D-37 | PWA con plugin propio (`dist-pwa/`), sin `vite-plugin-pwa`; `single` sin service worker, verificado en cada build. |
+| D-38 | Ubicación de F6: una lectura explícita encajada al grafo exterior; geocercas continuas en F7. |
 
 ### Preguntas cerradas (2026-11-30)
 

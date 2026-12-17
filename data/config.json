@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/config.schema.json",
   "schemaVersion": 1,
-  "datasetVersion": "0.1.1",
+  "datasetVersion": "0.2.0",
   "speeds": {
     "standardMps": 1.2,
     "accessibleMps": 0.8
@@ -70,6 +70,26 @@
     {
       "id": "bienestar",
       "label": "Bienestar universitario"
+    },
+    {
+      "id": "bano",
+      "label": "Baños"
+    },
+    {
+      "id": "cafeteria",
+      "label": "Cafetería"
+    },
+    {
+      "id": "recepcion",
+      "label": "Recepción y portería"
+    },
+    {
+      "id": "salud",
+      "label": "Enfermería"
+    },
+    {
+      "id": "estudio",
+      "label": "Sala de estudio"
     }
   ],
   "embed": {

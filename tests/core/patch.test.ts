@@ -61,10 +61,11 @@ describe('applyFloorPatch', () => {
   it('eliminar un nodo elimina sus aristas en ese archivo y nada más', () => {
     const r = applyFloorPatch(base(), { removeNodes: ['s1.a.p2.n003'] });
     expect(r.floor.nodes.some((n) => n.id === 's1.a.p2.n003')).toBe(false);
-    expect(r.cascadedEdges).toHaveLength(3);
+    // n003 is a corridor junction: two corridor neighbours plus the doors of A203 and A206.
+    expect(r.cascadedEdges).toHaveLength(4);
     expect(r.floor.edges.every((e) => e.a !== 's1.a.p2.n003' && e.b !== 's1.a.p2.n003')).toBe(true);
     // The POIs that hang from the removed node stay: the validator reports them.
-    expect(r.floor.pois).toHaveLength(3);
+    expect(r.floor.pois).toHaveLength(base().pois.length);
     expect(danglingInFloor(r.floor, P2)).toEqual([]);
   });
 
@@ -94,6 +95,7 @@ describe('diffFloor', () => {
     const w = base();
     w.nodes[0] = { ...w.nodes[0]!, at: [41.5, 10.25] };
     w.nodes = w.nodes.filter((n) => n.id !== 's1.a.p2.n012');
+    const toDoor = b.edges.find((e) => e.b === 's1.a.p2.n004')!;
     w.edges = w.edges.filter((e) => e.b !== 's1.a.p2.n012' && e.b !== 's1.a.p2.n004');
     w.nodes.push({ id: 's1.a.p2.n013', kind: 'anchor', at: [44, 5] });
     w.edges.push({ a: 's1.a.p2.n013', b: 's1.a.p2.n001' });
@@ -109,7 +111,7 @@ describe('diffFloor', () => {
     const ops = diffFloor(b, w);
     expect(ops.removeNodes).toEqual(['s1.a.p2.n012']);
     // The edge to n012 is implicit (cascade); the one to n004 is explicit.
-    expect(ops.removeEdges).toEqual([{ a: 's1.a.p2.n001', b: 's1.a.p2.n004' }]);
+    expect(ops.removeEdges).toEqual([{ a: toDoor.a, b: 's1.a.p2.n004' }]);
     expect(ops.upsertNodes?.map((n) => n.id)).toEqual(['s1.a.p2.n001', 's1.a.p2.n013']);
     const got = applyFloorPatch(b, ops).floor;
     const sortById = <T extends { id: string }>(l: T[]): string[] => l.map((x) => x.id).sort();

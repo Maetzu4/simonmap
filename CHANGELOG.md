@@ -2,6 +2,31 @@
 
 Dos versiones independientes (`REGLAS_DESARROLLO.md §8`): la **App** (semver en `package.json`) y los **Datos** (`config.datasetVersion`).
 
+## [0.7.0] — 2026-12-17 · Fase 6
+
+Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.7.0 · Datos 0.2.0**.
+
+### App
+
+- **Interfaz móvil definitiva (D-36):** el plano ocupa toda la pantalla; barra de búsqueda flotante arriba (con borrar y `Esc`); hoja inferior con tres alturas (asa = botón real, arrastre con ajuste) para sugerencias, resultados, destino y origen, y la lista de pasos con «Anterior / Siguiente» fijos abajo; selector **Estándar / Accesible** siempre visible en la cabecera de la hoja; conmutador de tema automático / claro / oscuro; fila de bloque y pisos bajo la búsqueda; controles flotantes a la derecha (48 px: ver recorrido, restablecer, 2D/3D, +, −), nunca en el borde izquierdo. Tocar un salón en el plano lo elige como destino.
+- **Encuadre con márgenes:** `Renderer.setInsets()` hace que cada paso, la vista por defecto y «Ver recorrido» se encuadren en el área que no tapan la búsqueda ni la hoja.
+- **Accesibilidad:** un único `aria-live` anuncia ruta lista (con hora pico y asistencia), cada paso, y el resultado de la ubicación; enlace para saltar a la hoja; `radiogroup` con flechas para el modo; foco visible; contraste AA revisado en claro y oscuro; el paso actual se desplaza a la vista.
+- **Preferencias persistentes (`app/prefs.ts`):** modo, tema y última sede en `localStorage`, prescindibles (si el almacenamiento falla o lanza, como en un marco aislado, se usan los valores por defecto).
+- **`src/location/` (D-38):** `LocationSource` con GPS real inyectable o simulado; «Usar mi ubicación» hace una sola lectura tras el toque, la descarta si es antigua, imprecisa o lejos del campus, y la encaja al nodo exterior más cercano como origen. Sin permiso (por ejemplo, dentro del artefacto) explica el motivo en español y oculta el botón; `gps=0` la apaga. La posición nunca se guarda.
+- **`src/pwa/` (D-37):** manifest, ícono vectorial de SimónMap (más PNG 192/512 y maskable) y service worker _cache-first_ con precarga completa, solo en `pnpm build` (destino `pwa`, carpeta `dist-pwa/`). Verificado en Chrome: **instalable sin errores** y ruta completa **sin red**. `pnpm build:single` no registra service worker ni enlaza manifest (`scripts/check-targets.ts`).
+- **Sello «Mapa demostrativo»** discreto bajo la búsqueda, con nota al tocarlo; sale de `campus.demo` (D-35).
+- **Revisión visual** en emulación móvil 393×852 (DPR 2,75), claro y oscuro: inicio, resultados, destino, ruta, cruce entre sedes, asistencia y hoja completa; también dentro de un iframe `sandbox="allow-scripts"` (como el artefacto): sin errores de la app.
+- **Medición (REGLAS §4.8):** Chrome headless, 393×852, **CPU 4×**, «Ver recorrido» Sede 1 → Sede 2: **59,8 FPS**, p95 16,7 ms, 2 fotogramas > 25 ms en 9 s. Pendiente confirmar en el Redmi Note 13/14 4G.
+- Pruebas: **315** (33 nuevas: campus demostrativo, búsqueda y rutas de demostración, `location/`, preferencias, controlador de ubicación, `gps=0`, registro seguro de `pwa/`, manifest y `sw.js`, hoja inferior). Build `single`: ~344 KB (~93 KB gzip).
+
+### Datos
+
+- **Mapa demostrativo ficticio (datos 0.2.0, D-35):** interiores completos en todos los pisos (124 áreas, 170 nodos, 77 destinos): Bloque A con túnel rebajado (`dz` −1,2) hacia el Teatro, camerinos y la Sala de Profesores, ascensor, escalera, cafetería central, portería, laboratorios y azotea con terraza y techo verde; Bloque C sin ascensor (el Piso 3 cae en asistencia) con Bienestar y Enfermería; Bloque B de 4 pisos con ascensor, escalera y **rampa interior** P1–P2 (en hora pico la ruta accesible la prefiere al ascensor), biblioteca, cafetería, recepción, laboratorios y auditorio; Coliseo con hall, baños y gimnasio, unido al Bloque B por el pasillo cubierto.
+- Todos los IDs publicados se conservan; los nodos nuevos empiezan en `n100`.
+- Categorías nuevas: `bano`, `cafeteria`, `recepcion`, `salud`, `estudio`. Alias en español sin tildes (`quimica`, `banos`, `cafeteria`, `enfermeria`, `porteria`…).
+- Mapa base: **Calle Principal** entre sedes (antes «Vía entre sedes»), Calle Sur y Calle Norte, andenes, senderos internos, plazoletas, parqueadero de la Sede 1 y zonas verdes. Cruces renombrados sobre la Calle Principal (semáforo, cebra sin rampas y sin semáforo con rampas no verificadas).
+- `campus.demo` (nuevo campo opcional del esquema `1`, aún sin publicar): quitarlo retira el sello.
+
 ## [0.6.0] — 2026-12-17 · Fase 5
 
 Publicado en el mismo artefacto de Claude `05c46104-c5f2-438f-bc25-541f530fb828` (D-24): **App 0.6.0 · Datos 0.1.1**.

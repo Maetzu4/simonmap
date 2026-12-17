@@ -5,6 +5,8 @@
 export interface UrlParams {
   embed: boolean;
   dev: boolean;
+  /** False with `gps=0`: location is switched off completely (§11.1). */
+  gps: boolean;
 }
 
 export function readUrlParams(search: string, hash: string): UrlParams {
@@ -13,5 +15,5 @@ export function readUrlParams(search: string, hash: string): UrlParams {
   const get = (k: string): string | null => fromQuery.get(k) ?? fromHash.get(k);
   const embed = get('embed') === '1';
   const dev = !embed && (get('dev') === '1' || get('dev') === 'true');
-  return { embed, dev };
+  return { embed, dev, gps: get('gps') !== '0' };
 }

@@ -17,7 +17,8 @@
     {
       "id": "s1.a.az.n010",
       "kind": "anchor",
-      "at": [20, 10]
+      "at": [20, 10],
+      "landmark": "Mirador de la terraza"
     }
   ],
   "edges": [
@@ -35,7 +36,7 @@
       "id": "s1.a.az.poi-terraza",
       "code": null,
       "name": "Terraza Bloque A",
-      "aliases": ["azotea", "terraza"],
+      "aliases": ["azotea", "terraza", "mirador"],
       "category": "terraza",
       "node": "s1.a.az.n010",
       "area": "s1.a.az.ar-terraza"
@@ -47,11 +48,31 @@
       "kind": "terrace",
       "polygon": [
         [0, 0],
-        [50, 0],
-        [50, 20],
+        [42, 0],
+        [42, 20],
         [0, 20]
       ],
       "poi": "s1.a.az.poi-terraza"
+    },
+    {
+      "id": "s1.a.az.ar-techo-verde",
+      "kind": "green",
+      "polygon": [
+        [0, 20],
+        [30, 20],
+        [30, 45],
+        [0, 45]
+      ]
+    },
+    {
+      "id": "s1.a.az.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [42, 12],
+        [50, 12],
+        [50, 20],
+        [42, 20]
+      ]
     }
   ]
 }

@@ -1,17 +1,53 @@
-// The checklist: the primary interface (P5). Semantic <ol>, aria-current="step", aria-live,
-// assist alerts that stay visible with the full destination (REGLAS §5.1, §5.6).
+// The checklist: the primary interface (P5). Semantic <ol>, aria-current="step", each step
+// announced, assist alerts that stay visible with the full destination (REGLAS §5.1, §5.6).
+import { useSignalEffect } from '@preact/signals';
+import { useRef } from 'preact/hooks';
+import type { MapLink } from './map-view';
 import { strings as t } from './strings.es';
 import type { ConsoleState } from './types';
 
-export function ItineraryView({ state }: { state: ConsoleState }) {
+export function ItineraryView({ state, map }: { state: ConsoleState; map: MapLink }) {
+  const lastLeg = useRef<{ plan: unknown; leg: number } | null>(null);
+
+  // Announce each step change (not the first one: the route announcement covers it).
+  useSignalEffect(() => {
+    const plan = state.plan.value;
+    const leg = state.activeLeg.value;
+    const prev = lastLeg.current;
+    lastLeg.current = { plan, leg };
+    if (!plan?.ok || !prev || prev.plan !== plan || prev.leg === leg) return;
+    const l = plan.itinerary.legs[leg];
+    if (l) state.announce.value = t.stepAnnounce(leg + 1, plan.itinerary.legs.length, l.text);
+    // Keep the current step visible in the sheet.
+    requestAnimationFrame(() =>
+      document.querySelector('.legs li.current')?.scrollIntoView?.({ block: 'nearest' }),
+    );
+  });
+
   const plan = state.plan.value;
   if (!plan) return null;
+  const close = (
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label={t.closeRoute}
+      onClick={() => {
+        map.renderer.value?.stopRoute();
+        state.plan.value = null;
+      }}
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  );
   if (!plan.ok) {
     return (
-      <section class="card" role="alert">
-        <h2>{t.routeError}</h2>
+      <div class="itinerary" role="alert">
+        <div class="it-head">
+          <h2 class="sheet-title">{t.routeError}</h2>
+          {close}
+        </div>
         <p>{plan.error}</p>
-      </section>
+      </div>
     );
   }
   const { itinerary: it } = plan;
@@ -21,16 +57,45 @@ export function ItineraryView({ state }: { state: ConsoleState }) {
   const go = (i: number): void => {
     state.activeLeg.value = Math.max(0, Math.min(n - 1, i));
   };
+  const playing = map.previewing.value;
 
   return (
-    <section class="card itinerary" aria-labelledby="h-it">
-      <h2 id="h-it">{it.destination}</h2>
-      <p class="meta">
-        <span>{t.summary(Math.max(1, Math.round(it.totalSec / 60)), Math.round(it.totalM))}</span>
-        <span class="tag">{plan.mode === 'accessible' ? t.modeAccessible : t.modeStandard}</span>
-        <span class={plan.peak ? 'tag warn' : 'tag'}>{plan.peak ? t.peakOn : t.peakOff}</span>
-      </p>
-      <p class="hint">{plan.fromLabel}</p>
+    <div class="itinerary">
+      <div class="it-head">
+        <div>
+          <h2 class="sheet-title">{state.destination.value?.title ?? it.destination}</h2>
+          {state.destination.value && <p class="path">{state.destination.value.path}</p>}
+          <p class="meta">
+            <strong>
+              {t.summary(Math.max(1, Math.round(it.totalSec / 60)), Math.round(it.totalM))}
+            </strong>
+            <span class="tag">
+              {plan.mode === 'accessible' ? t.modeAccessible : t.modeStandard}
+            </span>
+            <span class={plan.peak ? 'tag warn' : 'tag'}>{plan.peak ? t.peakOn : t.peakOff}</span>
+          </p>
+          <p class="hint">{plan.fromLabel}</p>
+        </div>
+        {close}
+      </div>
+
+      <button
+        type="button"
+        class={playing ? 'secondary preview on' : 'secondary preview'}
+        aria-pressed={playing}
+        aria-label={playing ? t.previewStopLabel : t.previewPlayLabel}
+        onClick={() => {
+          const r = map.renderer.value;
+          if (!r) return;
+          if (playing) r.stopRoute();
+          else {
+            state.sheet.value = 'peek';
+            r.playRoute(state.activeLeg.value);
+          }
+        }}
+      >
+        {playing ? t.previewStop : t.previewPlay}
+      </button>
 
       {alerts.map((l) => (
         <div key={l.text} class="alert" role="alert">
@@ -40,7 +105,10 @@ export function ItineraryView({ state }: { state: ConsoleState }) {
         </div>
       ))}
 
-      <ol class="legs">
+      <h3 id="h-steps" class="sr-only">
+        {t.stepsTitle}
+      </h3>
+      <ol class="legs" aria-labelledby="h-steps">
         {it.legs.map((l, i) => (
           <li
             key={`${i}-${l.kind}`}
@@ -65,11 +133,11 @@ export function ItineraryView({ state }: { state: ConsoleState }) {
         <button type="button" onClick={() => go(active - 1)} disabled={active === 0}>
           {t.prev}
         </button>
-        <span aria-live="polite">{t.stepOf(active + 1, n)}</span>
+        <span>{t.stepOf(active + 1, n)}</span>
         <button type="button" onClick={() => go(active + 1)} disabled={active === n - 1}>
           {t.next}
         </button>
       </div>
-    </section>
+    </div>
   );
 }

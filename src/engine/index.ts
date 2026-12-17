@@ -6,3 +6,4 @@ export type { Palette } from './layers/palette';
 export type { RenderStats } from './loop';
 export type { MapTool, ToolPointer, ToolView } from './tool';
 export type { Projection } from './camera/projection';
+export type { Insets } from './camera/ops';

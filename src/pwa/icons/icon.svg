@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SimónMap">
+  <rect width="512" height="512" rx="112" fill="#c8001f"/>
+  <g fill="none" stroke="#ffffff" stroke-width="22" stroke-linejoin="round">
+    <path d="M256 318 L398 386 L256 454 L114 386 Z" opacity="0.5"/>
+    <path d="M256 252 L398 320 L256 388 L114 320 Z" opacity="0.78"/>
+  </g>
+  <path d="M256 70c-52 0-94 42-94 94 0 70 94 166 94 166s94-96 94-166c0-52-42-94-94-94z" fill="#ffffff"/>
+  <circle cx="256" cy="164" r="34" fill="#c8001f"/>
+</svg>

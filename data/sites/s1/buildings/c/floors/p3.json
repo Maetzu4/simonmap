@@ -17,26 +17,71 @@
     {
       "id": "s1.c.p3.n010",
       "kind": "anchor",
-      "at": [5, 16]
+      "at": [5, 8]
+    },
+    {
+      "id": "s1.c.p3.n100",
+      "kind": "path",
+      "at": [5, 10]
     },
     {
       "id": "s1.c.p3.n011",
       "kind": "anchor",
-      "at": [24, 4]
+      "at": [15, 8]
+    },
+    {
+      "id": "s1.c.p3.n101",
+      "kind": "anchor",
+      "at": [26, 8]
+    },
+    {
+      "id": "s1.c.p3.n102",
+      "kind": "path",
+      "at": [26, 10]
+    },
+    {
+      "id": "s1.c.p3.n103",
+      "kind": "anchor",
+      "at": [5, 12]
+    },
+    {
+      "id": "s1.c.p3.n104",
+      "kind": "anchor",
+      "at": [15, 12]
     }
   ],
   "edges": [
     {
-      "a": "s1.c.p3.n003",
-      "b": "s1.c.p3.n002"
-    },
-    {
-      "a": "s1.c.p3.n003",
+      "a": "s1.c.p3.n100",
       "b": "s1.c.p3.n010"
     },
     {
       "a": "s1.c.p3.n003",
       "b": "s1.c.p3.n011"
+    },
+    {
+      "a": "s1.c.p3.n102",
+      "b": "s1.c.p3.n101"
+    },
+    {
+      "a": "s1.c.p3.n100",
+      "b": "s1.c.p3.n103"
+    },
+    {
+      "a": "s1.c.p3.n003",
+      "b": "s1.c.p3.n104"
+    },
+    {
+      "a": "s1.c.p3.n100",
+      "b": "s1.c.p3.n003"
+    },
+    {
+      "a": "s1.c.p3.n003",
+      "b": "s1.c.p3.n102"
+    },
+    {
+      "a": "s1.c.p3.n102",
+      "b": "s1.c.p3.n002"
     }
   ],
   "pois": [
@@ -55,6 +100,32 @@
       "category": "salon",
       "node": "s1.c.p3.n011",
       "area": "s1.c.p3.ar-c302"
+    },
+    {
+      "id": "s1.c.p3.poi-c303",
+      "code": "C303",
+      "name": "Laboratorio de Idiomas",
+      "aliases": ["lab idiomas", "idiomas", "ingles"],
+      "category": "laboratorio",
+      "node": "s1.c.p3.n101",
+      "area": "s1.c.p3.ar-c303"
+    },
+    {
+      "id": "s1.c.p3.poi-banos",
+      "code": null,
+      "name": "Baños Bloque C · Piso 3",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s1.c.p3.n103",
+      "area": "s1.c.p3.ar-banos"
+    },
+    {
+      "id": "s1.c.p3.poi-c304",
+      "code": "C304",
+      "name": "Salón C304",
+      "category": "salon",
+      "node": "s1.c.p3.n104",
+      "area": "s1.c.p3.ar-c304"
     }
   ],
   "areas": [
@@ -72,10 +143,10 @@
       "id": "s1.c.p3.ar-c301",
       "kind": "room",
       "polygon": [
-        [2.5, 13.5],
-        [7.5, 13.5],
-        [7.5, 18.5],
-        [2.5, 18.5]
+        [0, 0],
+        [10, 0],
+        [10, 8],
+        [0, 8]
       ],
       "poi": "s1.c.p3.poi-c301"
     },
@@ -83,12 +154,55 @@
       "id": "s1.c.p3.ar-c302",
       "kind": "room",
       "polygon": [
-        [21.5, 1.5],
-        [26.5, 1.5],
-        [26.5, 6.5],
-        [21.5, 6.5]
+        [10, 0],
+        [20, 0],
+        [20, 8],
+        [10, 8]
       ],
       "poi": "s1.c.p3.poi-c302"
+    },
+    {
+      "id": "s1.c.p3.ar-c303",
+      "kind": "room",
+      "polygon": [
+        [20, 0],
+        [30, 0],
+        [30, 8],
+        [20, 8]
+      ],
+      "poi": "s1.c.p3.poi-c303"
+    },
+    {
+      "id": "s1.c.p3.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [0, 12],
+        [10, 12],
+        [10, 22],
+        [0, 22]
+      ],
+      "poi": "s1.c.p3.poi-banos"
+    },
+    {
+      "id": "s1.c.p3.ar-c304",
+      "kind": "room",
+      "polygon": [
+        [10, 12],
+        [22, 12],
+        [22, 22],
+        [10, 22]
+      ],
+      "poi": "s1.c.p3.poi-c304"
+    },
+    {
+      "id": "s1.c.p3.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [22, 12],
+        [30, 12],
+        [30, 22],
+        [22, 22]
+      ]
     }
   ]
 }

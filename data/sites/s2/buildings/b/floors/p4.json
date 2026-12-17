@@ -6,7 +6,7 @@
     {
       "id": "s2.b.p4.n002",
       "kind": "path",
-      "at": [20, 8]
+      "at": [26, 12]
     },
     {
       "id": "s2.b.p4.n003",
@@ -23,30 +23,102 @@
     {
       "id": "s2.b.p4.n010",
       "kind": "anchor",
-      "at": [8, 16]
+      "at": [7, 10]
+    },
+    {
+      "id": "s2.b.p4.n100",
+      "kind": "path",
+      "at": [7, 12]
+    },
+    {
+      "id": "s2.b.p4.n101",
+      "kind": "anchor",
+      "at": [20, 10]
+    },
+    {
+      "id": "s2.b.p4.n102",
+      "kind": "path",
+      "at": [20, 12]
+    },
+    {
+      "id": "s2.b.p4.n103",
+      "kind": "anchor",
+      "at": [30, 10]
     },
     {
       "id": "s2.b.p4.n011",
       "kind": "anchor",
-      "at": [34, 4]
+      "at": [36, 10]
+    },
+    {
+      "id": "s2.b.p4.n104",
+      "kind": "path",
+      "at": [36, 12]
+    },
+    {
+      "id": "s2.b.p4.n105",
+      "kind": "anchor",
+      "at": [7, 14]
+    },
+    {
+      "id": "s2.b.p4.n106",
+      "kind": "anchor",
+      "at": [20, 14]
+    },
+    {
+      "id": "s2.b.p4.n107",
+      "kind": "anchor",
+      "at": [26, 14]
     }
   ],
   "edges": [
+    {
+      "a": "s2.b.p4.n100",
+      "b": "s2.b.p4.n010"
+    },
+    {
+      "a": "s2.b.p4.n102",
+      "b": "s2.b.p4.n101"
+    },
+    {
+      "a": "s2.b.p4.n003",
+      "b": "s2.b.p4.n103"
+    },
+    {
+      "a": "s2.b.p4.n104",
+      "b": "s2.b.p4.n011"
+    },
+    {
+      "a": "s2.b.p4.n100",
+      "b": "s2.b.p4.n105"
+    },
+    {
+      "a": "s2.b.p4.n102",
+      "b": "s2.b.p4.n106"
+    },
+    {
+      "a": "s2.b.p4.n002",
+      "b": "s2.b.p4.n107"
+    },
+    {
+      "a": "s2.b.p4.n100",
+      "b": "s2.b.p4.n102"
+    },
+    {
+      "a": "s2.b.p4.n102",
+      "b": "s2.b.p4.n002"
+    },
     {
       "a": "s2.b.p4.n002",
       "b": "s2.b.p4.n003"
     },
     {
       "a": "s2.b.p4.n003",
+      "b": "s2.b.p4.n104"
+    },
+    {
+      "a": "s2.b.p4.n104",
       "b": "s2.b.p4.n004"
-    },
-    {
-      "a": "s2.b.p4.n002",
-      "b": "s2.b.p4.n010"
-    },
-    {
-      "a": "s2.b.p4.n003",
-      "b": "s2.b.p4.n011"
     }
   ],
   "pois": [
@@ -59,12 +131,54 @@
       "area": "s2.b.p4.ar-b401"
     },
     {
+      "id": "s2.b.p4.poi-b402",
+      "code": "B402",
+      "name": "Salón B402",
+      "category": "salon",
+      "node": "s2.b.p4.n101",
+      "area": "s2.b.p4.ar-b402"
+    },
+    {
+      "id": "s2.b.p4.poi-b403",
+      "code": "B403",
+      "name": "Salón B403",
+      "category": "salon",
+      "node": "s2.b.p4.n103",
+      "area": "s2.b.p4.ar-b403"
+    },
+    {
       "id": "s2.b.p4.poi-b404",
       "code": "B404",
       "name": "Salón B404",
       "category": "salon",
       "node": "s2.b.p4.n011",
       "area": "s2.b.p4.ar-b404"
+    },
+    {
+      "id": "s2.b.p4.poi-auditorio",
+      "code": null,
+      "name": "Auditorio Bloque B",
+      "aliases": ["auditorio b", "sala de eventos", "auditorio sede 2"],
+      "category": "teatro",
+      "node": "s2.b.p4.n105",
+      "area": "s2.b.p4.ar-auditorio"
+    },
+    {
+      "id": "s2.b.p4.poi-banos",
+      "code": null,
+      "name": "Baños Bloque B · Piso 4",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s2.b.p4.n106",
+      "area": "s2.b.p4.ar-banos"
+    },
+    {
+      "id": "s2.b.p4.poi-b405",
+      "code": "B405",
+      "name": "Salón B405",
+      "category": "salon",
+      "node": "s2.b.p4.n107",
+      "area": "s2.b.p4.ar-b405"
     }
   ],
   "areas": [
@@ -82,23 +196,108 @@
       "id": "s2.b.p4.ar-b401",
       "kind": "room",
       "polygon": [
-        [5, 13],
-        [11, 13],
-        [11, 19],
-        [5, 19]
+        [0, 0],
+        [14, 0],
+        [14, 10],
+        [0, 10]
       ],
       "poi": "s2.b.p4.poi-b401"
+    },
+    {
+      "id": "s2.b.p4.ar-b402",
+      "kind": "room",
+      "polygon": [
+        [14, 0],
+        [26, 0],
+        [26, 10],
+        [14, 10]
+      ],
+      "poi": "s2.b.p4.poi-b402"
+    },
+    {
+      "id": "s2.b.p4.ar-b403",
+      "kind": "room",
+      "polygon": [
+        [26, 0],
+        [33, 0],
+        [33, 10],
+        [26, 10]
+      ],
+      "poi": "s2.b.p4.poi-b403"
     },
     {
       "id": "s2.b.p4.ar-b404",
       "kind": "room",
       "polygon": [
-        [31, 1],
-        [37, 1],
-        [37, 7],
-        [31, 7]
+        [33, 0],
+        [40, 0],
+        [40, 10],
+        [33, 10]
       ],
       "poi": "s2.b.p4.poi-b404"
+    },
+    {
+      "id": "s2.b.p4.ar-auditorio",
+      "kind": "room",
+      "polygon": [
+        [0, 14],
+        [16, 14],
+        [16, 24],
+        [0, 24]
+      ],
+      "poi": "s2.b.p4.poi-auditorio"
+    },
+    {
+      "id": "s2.b.p4.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [16, 14],
+        [22, 14],
+        [22, 24],
+        [16, 24]
+      ],
+      "poi": "s2.b.p4.poi-banos"
+    },
+    {
+      "id": "s2.b.p4.ar-b405",
+      "kind": "room",
+      "polygon": [
+        [22, 14],
+        [27, 14],
+        [27, 24],
+        [22, 24]
+      ],
+      "poi": "s2.b.p4.poi-b405"
+    },
+    {
+      "id": "s2.b.p4.ar-ascensor",
+      "kind": "stairwell",
+      "polygon": [
+        [27, 14],
+        [33, 14],
+        [33, 19],
+        [27, 19]
+      ]
+    },
+    {
+      "id": "s2.b.p4.ar-cuarto-tecnico",
+      "kind": "void",
+      "polygon": [
+        [27, 19],
+        [33, 19],
+        [33, 24],
+        [27, 24]
+      ]
+    },
+    {
+      "id": "s2.b.p4.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [33, 14],
+        [40, 14],
+        [40, 24],
+        [33, 24]
+      ]
     }
   ]
 }

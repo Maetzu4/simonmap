@@ -23,30 +23,120 @@
     {
       "id": "s1.a.p3.n010",
       "kind": "anchor",
-      "at": [10, 4]
+      "at": [10, 8]
+    },
+    {
+      "id": "s1.a.p3.n100",
+      "kind": "path",
+      "at": [10, 10]
     },
     {
       "id": "s1.a.p3.n011",
       "kind": "anchor",
-      "at": [25, 16]
+      "at": [25, 8]
+    },
+    {
+      "id": "s1.a.p3.n101",
+      "kind": "anchor",
+      "at": [35, 8]
+    },
+    {
+      "id": "s1.a.p3.n102",
+      "kind": "path",
+      "at": [35, 10]
+    },
+    {
+      "id": "s1.a.p3.n103",
+      "kind": "anchor",
+      "at": [45, 8]
+    },
+    {
+      "id": "s1.a.p3.n104",
+      "kind": "path",
+      "at": [45, 10]
+    },
+    {
+      "id": "s1.a.p3.n105",
+      "kind": "anchor",
+      "at": [5, 12]
+    },
+    {
+      "id": "s1.a.p3.n106",
+      "kind": "path",
+      "at": [5, 10]
+    },
+    {
+      "id": "s1.a.p3.n107",
+      "kind": "anchor",
+      "at": [20, 12]
+    },
+    {
+      "id": "s1.a.p3.n108",
+      "kind": "path",
+      "at": [20, 10]
+    },
+    {
+      "id": "s1.a.p3.n109",
+      "kind": "anchor",
+      "at": [35, 12]
     }
   ],
   "edges": [
     {
-      "a": "s1.a.p3.n001",
-      "b": "s1.a.p3.n002"
-    },
-    {
-      "a": "s1.a.p3.n001",
-      "b": "s1.a.p3.n003"
-    },
-    {
-      "a": "s1.a.p3.n003",
+      "a": "s1.a.p3.n100",
       "b": "s1.a.p3.n010"
     },
     {
       "a": "s1.a.p3.n003",
       "b": "s1.a.p3.n011"
+    },
+    {
+      "a": "s1.a.p3.n102",
+      "b": "s1.a.p3.n101"
+    },
+    {
+      "a": "s1.a.p3.n104",
+      "b": "s1.a.p3.n103"
+    },
+    {
+      "a": "s1.a.p3.n106",
+      "b": "s1.a.p3.n105"
+    },
+    {
+      "a": "s1.a.p3.n108",
+      "b": "s1.a.p3.n107"
+    },
+    {
+      "a": "s1.a.p3.n102",
+      "b": "s1.a.p3.n109"
+    },
+    {
+      "a": "s1.a.p3.n106",
+      "b": "s1.a.p3.n100"
+    },
+    {
+      "a": "s1.a.p3.n100",
+      "b": "s1.a.p3.n108"
+    },
+    {
+      "a": "s1.a.p3.n108",
+      "b": "s1.a.p3.n003"
+    },
+    {
+      "a": "s1.a.p3.n003",
+      "b": "s1.a.p3.n102"
+    },
+    {
+      "a": "s1.a.p3.n102",
+      "b": "s1.a.p3.n001"
+    },
+    {
+      "a": "s1.a.p3.n001",
+      "b": "s1.a.p3.n104"
+    },
+    {
+      "a": "s1.a.p3.n104",
+      "b": "s1.a.p3.n002"
     }
   ],
   "pois": [
@@ -54,10 +144,10 @@
       "id": "s1.a.p3.poi-a301",
       "code": "A301",
       "name": "Laboratorio de Física",
+      "aliases": ["lab fisica", "fisica"],
       "category": "laboratorio",
       "node": "s1.a.p3.n010",
-      "area": "s1.a.p3.ar-a301",
-      "aliases": ["lab fisica"]
+      "area": "s1.a.p3.ar-a301"
     },
     {
       "id": "s1.a.p3.poi-a302",
@@ -66,6 +156,48 @@
       "category": "salon",
       "node": "s1.a.p3.n011",
       "area": "s1.a.p3.ar-a302"
+    },
+    {
+      "id": "s1.a.p3.poi-a303",
+      "code": "A303",
+      "name": "Salón A303",
+      "category": "salon",
+      "node": "s1.a.p3.n101",
+      "area": "s1.a.p3.ar-a303"
+    },
+    {
+      "id": "s1.a.p3.poi-a304",
+      "code": "A304",
+      "name": "Salón A304",
+      "category": "salon",
+      "node": "s1.a.p3.n103",
+      "area": "s1.a.p3.ar-a304"
+    },
+    {
+      "id": "s1.a.p3.poi-banos",
+      "code": null,
+      "name": "Baños Bloque A · Piso 3",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s1.a.p3.n105",
+      "area": "s1.a.p3.ar-banos"
+    },
+    {
+      "id": "s1.a.p3.poi-sala-lectura",
+      "code": null,
+      "name": "Sala de Lectura",
+      "aliases": ["sala de estudio", "lectura", "estudiar"],
+      "category": "estudio",
+      "node": "s1.a.p3.n107",
+      "area": "s1.a.p3.ar-sala-lectura"
+    },
+    {
+      "id": "s1.a.p3.poi-a305",
+      "code": "A305",
+      "name": "Salón A305",
+      "category": "salon",
+      "node": "s1.a.p3.n109",
+      "area": "s1.a.p3.ar-a305"
     }
   ],
   "areas": [
@@ -83,10 +215,10 @@
       "id": "s1.a.p3.ar-a301",
       "kind": "room",
       "polygon": [
-        [7.5, 1.5],
-        [12.5, 1.5],
-        [12.5, 6.5],
-        [7.5, 6.5]
+        [0, 0],
+        [20, 0],
+        [20, 8],
+        [0, 8]
       ],
       "poi": "s1.a.p3.poi-a301"
     },
@@ -94,12 +226,89 @@
       "id": "s1.a.p3.ar-a302",
       "kind": "room",
       "polygon": [
-        [22.5, 13.5],
-        [27.5, 13.5],
-        [27.5, 18.5],
-        [22.5, 18.5]
+        [20, 0],
+        [30, 0],
+        [30, 8],
+        [20, 8]
       ],
       "poi": "s1.a.p3.poi-a302"
+    },
+    {
+      "id": "s1.a.p3.ar-a303",
+      "kind": "room",
+      "polygon": [
+        [30, 0],
+        [40, 0],
+        [40, 8],
+        [30, 8]
+      ],
+      "poi": "s1.a.p3.poi-a303"
+    },
+    {
+      "id": "s1.a.p3.ar-a304",
+      "kind": "room",
+      "polygon": [
+        [40, 0],
+        [50, 0],
+        [50, 8],
+        [40, 8]
+      ],
+      "poi": "s1.a.p3.poi-a304"
+    },
+    {
+      "id": "s1.a.p3.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [0, 12],
+        [10, 12],
+        [10, 20],
+        [0, 20]
+      ],
+      "poi": "s1.a.p3.poi-banos"
+    },
+    {
+      "id": "s1.a.p3.ar-sala-lectura",
+      "kind": "room",
+      "polygon": [
+        [10, 12],
+        [30, 12],
+        [30, 45],
+        [0, 45],
+        [0, 20],
+        [10, 20]
+      ],
+      "poi": "s1.a.p3.poi-sala-lectura"
+    },
+    {
+      "id": "s1.a.p3.ar-a305",
+      "kind": "room",
+      "polygon": [
+        [30, 12],
+        [38, 12],
+        [38, 20],
+        [30, 20]
+      ],
+      "poi": "s1.a.p3.poi-a305"
+    },
+    {
+      "id": "s1.a.p3.ar-ascensor",
+      "kind": "stairwell",
+      "polygon": [
+        [38, 12],
+        [42, 12],
+        [42, 16],
+        [38, 16]
+      ]
+    },
+    {
+      "id": "s1.a.p3.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [42, 12],
+        [50, 12],
+        [50, 20],
+        [42, 20]
+      ]
     }
   ]
 }

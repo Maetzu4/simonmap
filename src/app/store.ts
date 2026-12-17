@@ -2,7 +2,7 @@
 import { signal } from '@preact/signals';
 import type { SearchResult, RouteMode } from '../core/index';
 import type { ShellModel } from '../ui/app-shell';
-import type { ConsoleState, PlanView } from '../ui/types';
+import type { ConsoleState, LocateView, PlanView, SheetSnap, ThemePref } from '../ui/types';
 
 export type AppState = ShellModel;
 
@@ -17,4 +17,10 @@ export const consoleState: ConsoleState = {
   when: signal('now'),
   plan: signal<PlanView | null>(null),
   activeLeg: signal(0),
+  sheet: signal<SheetSnap>('peek'),
+  theme: signal<ThemePref>('auto'),
+  announce: signal(''),
+  locate: signal<LocateView>({ status: 'idle' }),
+  insetTop: signal(0),
+  insetBottom: signal(0),
 };

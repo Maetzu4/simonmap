@@ -21,7 +21,7 @@ describe('loadDataset', () => {
     expect(() => loadDataset({ meta: { schemaVersion: 2 } })).toThrow(/schemaVersion 2/);
     const ok = JSON.parse(JSON.stringify(index.dataset)) as Record<string, unknown>;
     expect(() => loadDataset({ ...ok, nodes: 'x' })).toThrow(/"nodes" debe ser una lista/);
-    expect(loadDataset(ok).meta.datasetVersion).toBe('0.1.1');
+    expect(loadDataset(ok).meta.datasetVersion).toBe('0.2.0');
   });
 });
 

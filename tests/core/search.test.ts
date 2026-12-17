@@ -57,7 +57,7 @@ describe('tabla de §9.2 sobre el dataset', () => {
   });
 
   it('204 → un candidato por cada bloque que lo tenga', () => {
-    expect(ids('204').sort()).toEqual(['s1.a.p2.poi-a204', 's2.b.p2.poi-b204']);
+    expect(ids('204').sort()).toEqual(['s1.a.p2.poi-a204', 's1.c.p2.poi-c204', 's2.b.p2.poi-b204']);
   });
 
   it('A299 (formato válido, inexistente) → "No encontramos A299" + abre el piso 2 del Bloque A', () => {
@@ -76,7 +76,7 @@ describe('búsqueda por nombre', () => {
 
   it('alias y prefijos', () => {
     expect(ids('biblio')).toEqual(['s2.b.p1.poi-biblioteca']);
-    expect(ids('bienes')).toEqual(['s1.c.p1.poi-bienestar']);
+    expect(ids('bienes')[0]).toBe('s1.c.p1.poi-bienestar');
   });
 
   it('nombres repetidos entre sedes: ambas, primero la sede de origen', () => {

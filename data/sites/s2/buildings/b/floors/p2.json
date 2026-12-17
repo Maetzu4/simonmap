@@ -6,7 +6,7 @@
     {
       "id": "s2.b.p2.n002",
       "kind": "path",
-      "at": [20, 8]
+      "at": [26, 12]
     },
     {
       "id": "s2.b.p2.n003",
@@ -23,39 +23,130 @@
     {
       "id": "s2.b.p2.n010",
       "kind": "anchor",
-      "at": [8, 16]
+      "at": [7, 10]
     },
     {
-      "id": "s2.b.p2.n011",
-      "kind": "anchor",
-      "at": [20, 20]
+      "id": "s2.b.p2.n100",
+      "kind": "path",
+      "at": [7, 12]
     },
     {
       "id": "s2.b.p2.n012",
       "kind": "anchor",
-      "at": [34, 4]
+      "at": [18, 10]
+    },
+    {
+      "id": "s2.b.p2.n101",
+      "kind": "path",
+      "at": [18, 12]
+    },
+    {
+      "id": "s2.b.p2.n102",
+      "kind": "anchor",
+      "at": [26, 10]
+    },
+    {
+      "id": "s2.b.p2.n103",
+      "kind": "anchor",
+      "at": [36, 10]
+    },
+    {
+      "id": "s2.b.p2.n104",
+      "kind": "path",
+      "at": [36, 12]
+    },
+    {
+      "id": "s2.b.p2.n011",
+      "kind": "anchor",
+      "at": [11, 14]
+    },
+    {
+      "id": "s2.b.p2.n105",
+      "kind": "path",
+      "at": [11, 12]
+    },
+    {
+      "id": "s2.b.p2.n106",
+      "kind": "anchor",
+      "at": [18, 14]
+    },
+    {
+      "id": "s2.b.p2.n107",
+      "kind": "anchor",
+      "at": [26, 14]
+    },
+    {
+      "id": "s2.b.p2.n108",
+      "kind": "landing",
+      "at": [3, 15],
+      "landmark": "Llegada de la rampa desde el Piso 1"
+    },
+    {
+      "id": "s2.b.p2.n109",
+      "kind": "path",
+      "at": [3, 12]
     }
   ],
   "edges": [
+    {
+      "a": "s2.b.p2.n100",
+      "b": "s2.b.p2.n010"
+    },
+    {
+      "a": "s2.b.p2.n101",
+      "b": "s2.b.p2.n012"
+    },
+    {
+      "a": "s2.b.p2.n002",
+      "b": "s2.b.p2.n102"
+    },
+    {
+      "a": "s2.b.p2.n104",
+      "b": "s2.b.p2.n103"
+    },
+    {
+      "a": "s2.b.p2.n105",
+      "b": "s2.b.p2.n011"
+    },
+    {
+      "a": "s2.b.p2.n101",
+      "b": "s2.b.p2.n106"
+    },
+    {
+      "a": "s2.b.p2.n002",
+      "b": "s2.b.p2.n107"
+    },
+    {
+      "a": "s2.b.p2.n109",
+      "b": "s2.b.p2.n108"
+    },
+    {
+      "a": "s2.b.p2.n109",
+      "b": "s2.b.p2.n100"
+    },
+    {
+      "a": "s2.b.p2.n100",
+      "b": "s2.b.p2.n105"
+    },
+    {
+      "a": "s2.b.p2.n105",
+      "b": "s2.b.p2.n101"
+    },
+    {
+      "a": "s2.b.p2.n101",
+      "b": "s2.b.p2.n002"
+    },
     {
       "a": "s2.b.p2.n002",
       "b": "s2.b.p2.n003"
     },
     {
       "a": "s2.b.p2.n003",
+      "b": "s2.b.p2.n104"
+    },
+    {
+      "a": "s2.b.p2.n104",
       "b": "s2.b.p2.n004"
-    },
-    {
-      "a": "s2.b.p2.n002",
-      "b": "s2.b.p2.n010"
-    },
-    {
-      "a": "s2.b.p2.n002",
-      "b": "s2.b.p2.n011"
-    },
-    {
-      "a": "s2.b.p2.n003",
-      "b": "s2.b.p2.n012"
     }
   ],
   "pois": [
@@ -63,10 +154,34 @@
       "id": "s2.b.p2.poi-sala-profesores",
       "code": null,
       "name": "Sala de Profesores",
+      "aliases": ["sala de docentes", "profesores", "docentes"],
       "category": "sala-profesores",
       "node": "s2.b.p2.n010",
-      "area": "s2.b.p2.ar-sala-profesores",
-      "aliases": ["sala de docentes", "profesores"]
+      "area": "s2.b.p2.ar-sala-profesores"
+    },
+    {
+      "id": "s2.b.p2.poi-b201",
+      "code": "B201",
+      "name": "Salón B201",
+      "category": "salon",
+      "node": "s2.b.p2.n012",
+      "area": "s2.b.p2.ar-b201"
+    },
+    {
+      "id": "s2.b.p2.poi-b202",
+      "code": "B202",
+      "name": "Salón B202",
+      "category": "salon",
+      "node": "s2.b.p2.n102",
+      "area": "s2.b.p2.ar-b202"
+    },
+    {
+      "id": "s2.b.p2.poi-b203",
+      "code": "B203",
+      "name": "Salón B203",
+      "category": "salon",
+      "node": "s2.b.p2.n103",
+      "area": "s2.b.p2.ar-b203"
     },
     {
       "id": "s2.b.p2.poi-b204",
@@ -77,12 +192,21 @@
       "area": "s2.b.p2.ar-b204"
     },
     {
-      "id": "s2.b.p2.poi-b201",
-      "code": "B201",
-      "name": "Salón B201",
+      "id": "s2.b.p2.poi-banos",
+      "code": null,
+      "name": "Baños Bloque B · Piso 2",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s2.b.p2.n106",
+      "area": "s2.b.p2.ar-banos"
+    },
+    {
+      "id": "s2.b.p2.poi-b205",
+      "code": "B205",
+      "name": "Salón B205",
       "category": "salon",
-      "node": "s2.b.p2.n012",
-      "area": "s2.b.p2.ar-b201"
+      "node": "s2.b.p2.n107",
+      "area": "s2.b.p2.ar-b205"
     }
   ],
   "areas": [
@@ -100,34 +224,118 @@
       "id": "s2.b.p2.ar-sala-profesores",
       "kind": "room",
       "polygon": [
-        [5, 13],
-        [11, 13],
-        [11, 19],
-        [5, 19]
+        [0, 0],
+        [14, 0],
+        [14, 10],
+        [0, 10]
       ],
       "poi": "s2.b.p2.poi-sala-profesores"
-    },
-    {
-      "id": "s2.b.p2.ar-b204",
-      "kind": "room",
-      "polygon": [
-        [17, 17],
-        [23, 17],
-        [23, 23],
-        [17, 23]
-      ],
-      "poi": "s2.b.p2.poi-b204"
     },
     {
       "id": "s2.b.p2.ar-b201",
       "kind": "room",
       "polygon": [
-        [31, 1],
-        [37, 1],
-        [37, 7],
-        [31, 7]
+        [14, 0],
+        [22, 0],
+        [22, 10],
+        [14, 10]
       ],
       "poi": "s2.b.p2.poi-b201"
+    },
+    {
+      "id": "s2.b.p2.ar-b202",
+      "kind": "room",
+      "polygon": [
+        [22, 0],
+        [30, 0],
+        [30, 10],
+        [22, 10]
+      ],
+      "poi": "s2.b.p2.poi-b202"
+    },
+    {
+      "id": "s2.b.p2.ar-b203",
+      "kind": "room",
+      "polygon": [
+        [30, 0],
+        [40, 0],
+        [40, 10],
+        [30, 10]
+      ],
+      "poi": "s2.b.p2.poi-b203"
+    },
+    {
+      "id": "s2.b.p2.ar-b204",
+      "kind": "room",
+      "polygon": [
+        [6, 14],
+        [16, 14],
+        [16, 24],
+        [6, 24]
+      ],
+      "poi": "s2.b.p2.poi-b204"
+    },
+    {
+      "id": "s2.b.p2.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [16, 14],
+        [22, 14],
+        [22, 24],
+        [16, 24]
+      ],
+      "poi": "s2.b.p2.poi-banos"
+    },
+    {
+      "id": "s2.b.p2.ar-b205",
+      "kind": "room",
+      "polygon": [
+        [22, 14],
+        [27, 14],
+        [27, 24],
+        [22, 24]
+      ],
+      "poi": "s2.b.p2.poi-b205"
+    },
+    {
+      "id": "s2.b.p2.ar-rampa",
+      "kind": "corridor",
+      "polygon": [
+        [0, 14],
+        [6, 14],
+        [6, 24],
+        [0, 24]
+      ]
+    },
+    {
+      "id": "s2.b.p2.ar-ascensor",
+      "kind": "stairwell",
+      "polygon": [
+        [27, 14],
+        [33, 14],
+        [33, 19],
+        [27, 19]
+      ]
+    },
+    {
+      "id": "s2.b.p2.ar-cuarto-tecnico",
+      "kind": "void",
+      "polygon": [
+        [27, 19],
+        [33, 19],
+        [33, 24],
+        [27, 24]
+      ]
+    },
+    {
+      "id": "s2.b.p2.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [33, 14],
+        [40, 14],
+        [40, 24],
+        [33, 24]
+      ]
     }
   ]
 }

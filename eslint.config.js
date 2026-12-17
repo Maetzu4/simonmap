@@ -45,6 +45,7 @@ export default tseslint.config(
       'dist/**',
       'dist-data/**',
       'dist-dev/**',
+      'dist-pwa/**',
       'node_modules/**',
       'coverage/**',
       'public/**',

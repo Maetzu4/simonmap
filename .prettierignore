@@ -5,3 +5,5 @@ pnpm-lock.yaml
 *.zip
 docs
 dist-dev
+dist-pwa
+src/pwa/icons

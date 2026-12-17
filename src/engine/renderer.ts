@@ -3,6 +3,7 @@
 // through that small API and its events. This file only wires the pieces together: the camera
 // director (director.ts), the paint order (layers/compose.ts), the input and the frame loop.
 import type { DatasetIndex } from '../core/index';
+import type { Viewport } from './camera/ops';
 import { copyCamera } from './camera/state';
 import { observeCanvas } from './canvas-observers';
 import { Director } from './director';
@@ -30,7 +31,7 @@ export function createCanvasRenderer(
   const scene: Scene = buildScene(index, parseBasemap(opts.basemap));
   measureLabels(ctx, scene);
   const f = createFrameState(ctx);
-  const vp = { width: 1, height: 1 };
+  const vp: Viewport = { width: 1, height: 1 };
   const listeners = new Set<(e: RendererEvent) => void>();
   let route: RouteGeometry | null = null;
   let activeLeg = 0;
@@ -221,6 +222,25 @@ export function createCanvasRenderer(
     setTiltMode: (mode) => dir.setTiltMode(mode),
     zoomBy: (direction) => input.key(direction > 0 ? '+' : '-'),
     resetView: () => dir.resetView(),
+    setInsets(ins) {
+      const old = vp.inset;
+      if (
+        old &&
+        old.top === ins.top &&
+        old.right === ins.right &&
+        old.bottom === ins.bottom &&
+        old.left === ins.left
+      )
+        return;
+      const wasDefault = !sized || view.isDefault(cam, vp);
+      vp.inset = { ...ins };
+      view.update(vp);
+      if (wasDefault && !animator.active) {
+        copyCamera(view.defaultCam, cam);
+        notifyView(true);
+      }
+      loop.invalidate();
+    },
     setPalette(p) {
       f.pal = p;
       loop.invalidate();

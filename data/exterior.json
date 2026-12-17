@@ -19,32 +19,32 @@
     {
       "id": "ext.n004",
       "at": [198, 30],
-      "landmark": "Andén oriental de la Sede 1 (sur)"
+      "landmark": "Andén de la Sede 1 sobre la Calle Principal (sur)"
     },
     {
       "id": "ext.n005",
       "at": [198, 120],
-      "landmark": "Andén oriental de la Sede 1 (norte)"
+      "landmark": "Andén de la Sede 1 sobre la Calle Principal (norte)"
     },
     {
       "id": "ext.n006",
       "at": [198, 75],
-      "landmark": "Andén oriental de la Sede 1 (centro)"
+      "landmark": "Andén de la Sede 1 sobre la Calle Principal (centro)"
     },
     {
       "id": "ext.n010",
       "at": [232, 30],
-      "landmark": "Andén occidental de la Sede 2 (sur)"
+      "landmark": "Andén de la Sede 2 sobre la Calle Principal (sur)"
     },
     {
       "id": "ext.n011",
       "at": [232, 120],
-      "landmark": "Andén occidental de la Sede 2 (norte)"
+      "landmark": "Andén de la Sede 2 sobre la Calle Principal (norte)"
     },
     {
       "id": "ext.n012",
       "at": [232, 75],
-      "landmark": "Andén occidental de la Sede 2 (centro)"
+      "landmark": "Andén de la Sede 2 sobre la Calle Principal (centro)"
     },
     {
       "id": "ext.n014",
@@ -110,7 +110,7 @@
       "kind": "crossing",
       "crossing": "signalized",
       "curbRamps": true,
-      "name": "Cruce con semáforo (sur)"
+      "name": "Cruce con semáforo de la Calle Principal (sur)"
     },
     {
       "a": "ext.n006",
@@ -118,7 +118,7 @@
       "kind": "crossing",
       "crossing": "zebra",
       "curbRamps": false,
-      "name": "Cruce de cebra sin rampas (centro)"
+      "name": "Cebra de la Calle Principal, sin rampas (centro)"
     },
     {
       "a": "ext.n005",
@@ -126,7 +126,7 @@
       "kind": "crossing",
       "crossing": "uncontrolled",
       "curbRamps": null,
-      "name": "Cruce sin semáforo (norte)"
+      "name": "Cruce sin semáforo de la Calle Principal (norte)"
     },
     {
       "a": "ext.n010",

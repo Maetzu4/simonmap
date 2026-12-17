@@ -2,6 +2,7 @@
 // the map engine. The Canvas 2D implementation lives in renderer.ts; a WebGL one (plan B)
 // would implement the same interface.
 import type { Itinerary } from '../core/index';
+import type { Insets } from './camera/ops';
 import type { Palette } from './layers/palette';
 import type { RenderStats } from './loop';
 import type { MapTool } from './tool';
@@ -41,6 +42,11 @@ export interface Renderer {
   /** Zoom step around the center (the on-screen +/− buttons; same as the keys). */
   zoomBy(direction: 1 | -1): void;
   resetView(): void;
+  /**
+   * Screen margins covered by floating UI (search bar, bottom sheet): framing and the default
+   * view keep their boxes inside the rest of the canvas. A default view is re-framed.
+   */
+  setInsets(insets: Insets): void;
   setPalette(p: Palette): void;
   setShowNodes(on: boolean): void;
   /** Mapping mode (§12): top-down 2D view with North up; rotation and 2D/3D are locked. */

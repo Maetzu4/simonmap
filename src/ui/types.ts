@@ -1,7 +1,8 @@
 // Contract between ui/ and app/: ui/ renders state and forwards actions; app/ implements them
-// with core/ (REGLAS §1.6: no route logic in the UI).
+// with core/ and location/ (REGLAS §1.6: no route logic in the UI).
 import type { Signal } from '@preact/signals';
 import type { DatasetIndex, Itinerary, RouteMode, SearchResult } from '../core/index';
+import type { LocateFailure } from '../location/index';
 
 export interface OriginOption {
   id: string;
@@ -24,6 +25,18 @@ export type PlanView =
     }
   | { ok: false; error: string };
 
+/** Bottom sheet height: just the header, half the screen, or almost all of it. */
+export type SheetSnap = 'peek' | 'half' | 'full';
+
+/** Colour scheme: follow the system (`prefers-color-scheme`) or forced. */
+export type ThemePref = 'auto' | 'light' | 'dark';
+
+export type LocateView =
+  | { status: 'idle' }
+  | { status: 'busy' }
+  | { status: 'ok'; nodeId: string; label: string; distanceM: number }
+  | { status: 'error'; reason: LocateFailure };
+
 export interface ConsoleState {
   query: Signal<string>;
   destination: Signal<SearchResult | null>;
@@ -33,6 +46,15 @@ export interface ConsoleState {
   when: Signal<string>;
   plan: Signal<PlanView | null>;
   activeLeg: Signal<number>;
+  // F6 mobile shell
+  sheet: Signal<SheetSnap>;
+  theme: Signal<ThemePref>;
+  /** Polite announcement for screen readers (route ready, step, peak, location). */
+  announce: Signal<string>;
+  locate: Signal<LocateView>;
+  /** Pixels covered by the floating search bar and by the sheet (map framing, D-36). */
+  insetTop: Signal<number>;
+  insetBottom: Signal<number>;
 }
 
 export interface ConsoleController {
@@ -41,9 +63,13 @@ export interface ConsoleController {
   /** Urban basemap (assets/urban/basemap.json) as imported; the engine parses it (F5). */
   basemap: unknown;
   origins: OriginOption[];
+  /** False when location is switched off (`gps=0`) or the browser has no Geolocation. */
+  canLocate: boolean;
   search(query: string): SearchView;
   /** Plans from the current state and stores the result in `state.plan`. */
   planCurrent(): void;
   /** Search result for a POI tapped on the map (same shape as the search box). */
   poiResult(poiId: string): SearchResult | null;
+  /** Explicit "Usar mi ubicación": one reading, snapped to the outdoor graph (§10). */
+  locate(): Promise<void>;
 }

@@ -46,6 +46,8 @@ export interface CampusFile {
   sites: string[];
   basemap: string;
   attribution?: string;
+  /** Present while the data is a fictional demo map: the UI shows a discreet badge (D-35). */
+  demo?: { label: string; note?: string };
 }
 
 export type CrossingKind = 'signalized' | 'zebra' | 'uncontrolled';

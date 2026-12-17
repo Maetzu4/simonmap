@@ -82,7 +82,7 @@ describe('engine/layers · mapa base urbano', () => {
     const s1 = features.find((f) => f.id === 's1')!;
     expect(s1.ring.length).toBe(8);
     expect(u.siteLabels.map((l) => l.full)).toEqual(['Sede 1', 'Sede 2']);
-    expect(u.streetLabels.map((s) => s.label.full)).toContain('Vía entre sedes');
+    expect(u.streetLabels.map((s) => s.label.full)).toContain('Calle Principal');
   });
 
   it('un mapa base inválido se degrada a «sin mapa base» sin romper la escena', () => {
@@ -255,7 +255,7 @@ describe('engine/layers · etiquetas por zoom', () => {
     const { f, ops } = frame(3.2, 215, 40, 's1.c.p1');
     const t = texts(f, ops);
     expect(t.some((x) => x.startsWith('Sede'))).toBe(false);
-    expect(t).toContain('Vía entre sedes');
+    expect(t).toContain('Calle Principal');
     const near = frame(3.2, 120, 50, 's1.c.p1');
     expect(texts(near.f, near.ops).some((x) => x.startsWith('C1'))).toBe(true);
   });

@@ -60,6 +60,13 @@
       "name": "Escalera del Bloque B",
       "kind": "stairs",
       "stops": ["s2.b.p1.n004", "s2.b.p2.n004", "s2.b.p3.n004", "s2.b.p4.n004"]
+    },
+    {
+      "id": "s2.b.rmp1",
+      "name": "Rampa del Bloque B",
+      "kind": "ramp",
+      "stops": ["s2.b.p1.n102", "s2.b.p2.n108"],
+      "note": "Rampa interior con descansos entre el Piso 1 y el Piso 2 (mapa demostrativo)."
     }
   ],
   "assistance": {

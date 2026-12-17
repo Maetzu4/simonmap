@@ -12,32 +12,96 @@
     {
       "id": "s2.coliseo.p1.n002",
       "kind": "path",
-      "at": [22, 8]
-    },
-    {
-      "id": "s2.coliseo.p1.n003",
-      "kind": "anchor",
-      "at": [22, 18]
+      "at": [22, 8],
+      "landmark": "Hall del Coliseo"
     },
     {
       "id": "s2.coliseo.p1.n004",
       "kind": "door",
       "at": [0, 20],
       "landmark": "Llegada del pasillo cubierto desde el Bloque B"
+    },
+    {
+      "id": "s2.coliseo.p1.n003",
+      "kind": "anchor",
+      "at": [22, 10]
+    },
+    {
+      "id": "s2.coliseo.p1.n100",
+      "kind": "anchor",
+      "at": [32, 6]
+    },
+    {
+      "id": "s2.coliseo.p1.n101",
+      "kind": "path",
+      "at": [32, 8]
+    },
+    {
+      "id": "s2.coliseo.p1.n102",
+      "kind": "anchor",
+      "at": [40.5, 6]
+    },
+    {
+      "id": "s2.coliseo.p1.n103",
+      "kind": "path",
+      "at": [40.5, 8]
+    },
+    {
+      "id": "s2.coliseo.p1.n104",
+      "kind": "path",
+      "at": [10, 8]
+    },
+    {
+      "id": "s2.coliseo.p1.n105",
+      "kind": "path",
+      "at": [2.5, 8]
+    },
+    {
+      "id": "s2.coliseo.p1.n106",
+      "kind": "path",
+      "at": [2.5, 20]
     }
   ],
   "edges": [
-    {
-      "a": "s2.coliseo.p1.n001",
-      "b": "s2.coliseo.p1.n002"
-    },
     {
       "a": "s2.coliseo.p1.n002",
       "b": "s2.coliseo.p1.n003"
     },
     {
-      "a": "s2.coliseo.p1.n004",
-      "b": "s2.coliseo.p1.n003"
+      "a": "s2.coliseo.p1.n101",
+      "b": "s2.coliseo.p1.n100"
+    },
+    {
+      "a": "s2.coliseo.p1.n103",
+      "b": "s2.coliseo.p1.n102"
+    },
+    {
+      "a": "s2.coliseo.p1.n105",
+      "b": "s2.coliseo.p1.n104"
+    },
+    {
+      "a": "s2.coliseo.p1.n104",
+      "b": "s2.coliseo.p1.n002"
+    },
+    {
+      "a": "s2.coliseo.p1.n002",
+      "b": "s2.coliseo.p1.n101"
+    },
+    {
+      "a": "s2.coliseo.p1.n101",
+      "b": "s2.coliseo.p1.n103"
+    },
+    {
+      "a": "s2.coliseo.p1.n105",
+      "b": "s2.coliseo.p1.n106"
+    },
+    {
+      "a": "s2.coliseo.p1.n106",
+      "b": "s2.coliseo.p1.n004"
+    },
+    {
+      "a": "s2.coliseo.p1.n001",
+      "b": "s2.coliseo.p1.n104"
     }
   ],
   "pois": [
@@ -45,23 +109,113 @@
       "id": "s2.coliseo.p1.poi-coliseo",
       "code": null,
       "name": "Coliseo",
-      "aliases": ["polideportivo", "cancha"],
+      "aliases": ["polideportivo", "cancha", "deportes", "coliseo sede 2"],
       "category": "coliseo",
       "node": "s2.coliseo.p1.n003",
-      "area": "s2.coliseo.p1.ar-cancha"
+      "area": "s2.coliseo.p1.ar-coliseo"
+    },
+    {
+      "id": "s2.coliseo.p1.poi-banos",
+      "code": null,
+      "name": "Baños Coliseo",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s2.coliseo.p1.n100",
+      "area": "s2.coliseo.p1.ar-banos"
+    },
+    {
+      "id": "s2.coliseo.p1.poi-gimnasio",
+      "code": null,
+      "name": "Gimnasio",
+      "aliases": ["gym", "gimnasio", "pesas"],
+      "category": "bienestar",
+      "node": "s2.coliseo.p1.n102",
+      "area": "s2.coliseo.p1.ar-gimnasio"
     }
   ],
   "areas": [
     {
-      "id": "s2.coliseo.p1.ar-cancha",
+      "id": "s2.coliseo.p1.ar-hall",
+      "kind": "corridor",
+      "polygon": [
+        [0, 0],
+        [28, 0],
+        [28, 6],
+        [0, 6]
+      ]
+    },
+    {
+      "id": "s2.coliseo.p1.ar-circulacion",
+      "kind": "corridor",
+      "polygon": [
+        [0, 6],
+        [45, 6],
+        [45, 10],
+        [0, 10]
+      ]
+    },
+    {
+      "id": "s2.coliseo.p1.ar-circulacion-oeste",
+      "kind": "corridor",
+      "polygon": [
+        [0, 10],
+        [5, 10],
+        [5, 35],
+        [0, 35]
+      ]
+    },
+    {
+      "id": "s2.coliseo.p1.ar-coliseo",
       "kind": "room",
       "polygon": [
-        [5, 5],
-        [40, 5],
-        [40, 30],
-        [5, 30]
+        [5, 10],
+        [42, 10],
+        [42, 32],
+        [5, 32]
       ],
       "poi": "s2.coliseo.p1.poi-coliseo"
+    },
+    {
+      "id": "s2.coliseo.p1.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [28, 0],
+        [36, 0],
+        [36, 6],
+        [28, 6]
+      ],
+      "poi": "s2.coliseo.p1.poi-banos"
+    },
+    {
+      "id": "s2.coliseo.p1.ar-gimnasio",
+      "kind": "room",
+      "polygon": [
+        [36, 0],
+        [45, 0],
+        [45, 6],
+        [36, 6]
+      ],
+      "poi": "s2.coliseo.p1.poi-gimnasio"
+    },
+    {
+      "id": "s2.coliseo.p1.ar-graderias-norte",
+      "kind": "void",
+      "polygon": [
+        [5, 32],
+        [45, 32],
+        [45, 35],
+        [5, 35]
+      ]
+    },
+    {
+      "id": "s2.coliseo.p1.ar-graderias-este",
+      "kind": "void",
+      "polygon": [
+        [42, 10],
+        [45, 10],
+        [45, 32],
+        [42, 32]
+      ]
     }
   ]
 }

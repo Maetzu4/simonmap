@@ -8,9 +8,19 @@ const DEG = Math.PI / 180;
 const scratch = new Projection();
 const w0: [number, number] = [0, 0];
 
+/** Screen margins covered by floating UI (search bar, bottom sheet), in CSS px. */
+export interface Insets {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
 export interface Viewport {
   width: number;
   height: number;
+  /** Framing keeps boxes inside the uncovered area (D-36). Absent = no overlays. */
+  inset?: Insets;
 }
 
 /** Moves the content by (dx, dy) screen pixels (finger drag). */
@@ -92,12 +102,21 @@ export function frameBounds(
   }
   const w = Math.max(1, maxR - minR);
   const h = Math.max(1, maxU - minU);
-  const availW = Math.max(40, vp.width - 2 * padding);
-  const availH = Math.max(40, vp.height - 2 * padding);
+  const ins = vp.inset;
+  const l = ins?.left ?? 0;
+  const r = ins?.right ?? 0;
+  const t = ins?.top ?? 0;
+  const b = ins?.bottom ?? 0;
+  const availW = Math.max(40, vp.width - 2 * padding - l - r);
+  const availH = Math.max(40, vp.height - 2 * padding - t - b);
   const s = Math.min(availW / w, availH / h);
   cam.zoom = Math.min(zoomMax, Math.max(ZOOM_MIN, Math.log2(s)));
   cam.cx = (box.minX + box.maxX) / 2;
   cam.cy = (box.minY + box.maxY) / 2;
+  // The box centre goes to the centre of the uncovered area, not of the canvas.
+  if (l !== r || t !== b) {
+    pinWorldToScreen(cam, vp, cam.cx, cam.cy, (vp.width + l - r) / 2, (vp.height + t - b) / 2);
+  }
 }
 
 /** Distance from `v` to the interval [min, max] (0 inside). Signed: negative below min. */

@@ -1,6 +1,6 @@
 {
   "name": "wayfinder-unisimon",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "SimónMap — navegación peatonal interior y exterior, Universidad Simón Bolívar (Sede 1 y Sede 2)",
@@ -14,9 +14,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build:single": "pnpm validate && pnpm compile && cross-env BUILD_TARGET=single vite build && vite build -c vite.dev.config.ts && tsx scripts/embed-dev.ts && tsx scripts/check-dev-split.ts && tsx scripts/check-size.ts",
-    "build": "pnpm build:single",
-    "prepare": "simple-git-hooks"
+    "build:single": "pnpm validate && pnpm compile && cross-env BUILD_TARGET=single vite build && vite build -c vite.dev.config.ts && tsx scripts/embed-dev.ts && tsx scripts/check-dev-split.ts && tsx scripts/check-targets.ts single && tsx scripts/check-size.ts",
+    "build": "pnpm validate && pnpm compile && cross-env BUILD_TARGET=pwa vite build && tsx scripts/check-targets.ts pwa",
+    "prepare": "simple-git-hooks",
+    "preview:pwa": "vite preview --outDir dist-pwa --port 4173"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"

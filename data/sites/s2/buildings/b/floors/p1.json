@@ -36,26 +36,102 @@
     {
       "id": "s2.b.p1.n006",
       "kind": "reception",
-      "at": [14, 4],
+      "at": [18, 3.5],
       "landmark": "Recepción Bloque B"
     },
     {
       "id": "s2.b.p1.n010",
       "kind": "anchor",
-      "at": [8, 16]
+      "at": [7, 10]
+    },
+    {
+      "id": "s2.b.p1.n100",
+      "kind": "path",
+      "at": [7, 12]
     },
     {
       "id": "s2.b.p1.n011",
       "kind": "anchor",
-      "at": [26, 20]
+      "at": [30, 10]
     },
     {
       "id": "s2.b.p1.n012",
       "kind": "anchor",
-      "at": [34, 4]
+      "at": [36, 10]
+    },
+    {
+      "id": "s2.b.p1.n101",
+      "kind": "path",
+      "at": [36, 12]
+    },
+    {
+      "id": "s2.b.p1.n102",
+      "kind": "landing",
+      "at": [3, 22],
+      "landmark": "Inicio de la rampa al Piso 2"
+    },
+    {
+      "id": "s2.b.p1.n103",
+      "kind": "path",
+      "at": [3, 12]
+    },
+    {
+      "id": "s2.b.p1.n104",
+      "kind": "anchor",
+      "at": [7, 14]
+    },
+    {
+      "id": "s2.b.p1.n105",
+      "kind": "anchor",
+      "at": [20, 14]
+    },
+    {
+      "id": "s2.b.p1.n106",
+      "kind": "path",
+      "at": [20, 12]
     }
   ],
   "edges": [
+    {
+      "a": "s2.b.p1.n100",
+      "b": "s2.b.p1.n010"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n011"
+    },
+    {
+      "a": "s2.b.p1.n101",
+      "b": "s2.b.p1.n012"
+    },
+    {
+      "a": "s2.b.p1.n100",
+      "b": "s2.b.p1.n104"
+    },
+    {
+      "a": "s2.b.p1.n106",
+      "b": "s2.b.p1.n105"
+    },
+    {
+      "a": "s2.b.p1.n103",
+      "b": "s2.b.p1.n100"
+    },
+    {
+      "a": "s2.b.p1.n100",
+      "b": "s2.b.p1.n106"
+    },
+    {
+      "a": "s2.b.p1.n106",
+      "b": "s2.b.p1.n003"
+    },
+    {
+      "a": "s2.b.p1.n003",
+      "b": "s2.b.p1.n101"
+    },
+    {
+      "a": "s2.b.p1.n101",
+      "b": "s2.b.p1.n005"
+    },
     {
       "a": "s2.b.p1.n001",
       "b": "s2.b.p1.n002"
@@ -65,39 +141,37 @@
       "b": "s2.b.p1.n006"
     },
     {
-      "a": "s2.b.p1.n003",
-      "b": "s2.b.p1.n005"
-    },
-    {
       "a": "s2.b.p1.n002",
-      "b": "s2.b.p1.n003"
+      "b": "s2.b.p1.n106"
     },
     {
-      "a": "s2.b.p1.n003",
+      "a": "s2.b.p1.n101",
       "b": "s2.b.p1.n004"
     },
     {
-      "a": "s2.b.p1.n002",
-      "b": "s2.b.p1.n010"
-    },
-    {
-      "a": "s2.b.p1.n003",
-      "b": "s2.b.p1.n011"
-    },
-    {
-      "a": "s2.b.p1.n003",
-      "b": "s2.b.p1.n012"
+      "a": "s2.b.p1.n103",
+      "b": "s2.b.p1.n102"
     }
   ],
   "pois": [
     {
+      "id": "s2.b.p1.poi-recepcion",
+      "code": null,
+      "name": "Recepción Bloque B",
+      "aliases": ["recepcion", "informacion", "porteria sede 2"],
+      "category": "recepcion",
+      "node": "s2.b.p1.n006",
+      "area": "s2.b.p1.ar-recepcion",
+      "tags": ["asistencia"]
+    },
+    {
       "id": "s2.b.p1.poi-biblioteca",
       "code": null,
       "name": "Biblioteca Central",
+      "aliases": ["biblio", "biblioteca", "libros", "prestamo"],
       "category": "biblioteca",
       "node": "s2.b.p1.n010",
-      "area": "s2.b.p1.ar-biblioteca",
-      "aliases": ["biblio", "biblioteca"]
+      "area": "s2.b.p1.ar-biblioteca"
     },
     {
       "id": "s2.b.p1.poi-b101",
@@ -114,6 +188,24 @@
       "category": "salon",
       "node": "s2.b.p1.n012",
       "area": "s2.b.p1.ar-b102"
+    },
+    {
+      "id": "s2.b.p1.poi-banos",
+      "code": null,
+      "name": "Baños Bloque B · Piso 1",
+      "aliases": ["baño", "banos", "sanitarios", "servicios"],
+      "category": "bano",
+      "node": "s2.b.p1.n104",
+      "area": "s2.b.p1.ar-banos"
+    },
+    {
+      "id": "s2.b.p1.poi-cafeteria",
+      "code": null,
+      "name": "Cafetería Bloque B",
+      "aliases": ["cafeteria", "cafe", "comida", "cafeteria sede 2"],
+      "category": "cafeteria",
+      "node": "s2.b.p1.n105",
+      "area": "s2.b.p1.ar-cafeteria"
     }
   ],
   "areas": [
@@ -128,13 +220,34 @@
       ]
     },
     {
+      "id": "s2.b.p1.ar-vestibulo",
+      "kind": "corridor",
+      "polygon": [
+        [14, 0],
+        [26, 0],
+        [26, 10],
+        [14, 10]
+      ]
+    },
+    {
+      "id": "s2.b.p1.ar-recepcion",
+      "kind": "room",
+      "polygon": [
+        [14, 0.5],
+        [17, 0.5],
+        [17, 6],
+        [14, 6]
+      ],
+      "poi": "s2.b.p1.poi-recepcion"
+    },
+    {
       "id": "s2.b.p1.ar-biblioteca",
       "kind": "room",
       "polygon": [
-        [5, 13],
-        [11, 13],
-        [11, 19],
-        [5, 19]
+        [0, 0],
+        [14, 0],
+        [14, 10],
+        [0, 10]
       ],
       "poi": "s2.b.p1.poi-biblioteca"
     },
@@ -142,10 +255,10 @@
       "id": "s2.b.p1.ar-b101",
       "kind": "room",
       "polygon": [
-        [23, 17],
-        [29, 17],
-        [29, 23],
-        [23, 23]
+        [26, 0],
+        [33, 0],
+        [33, 10],
+        [26, 10]
       ],
       "poi": "s2.b.p1.poi-b101"
     },
@@ -153,12 +266,74 @@
       "id": "s2.b.p1.ar-b102",
       "kind": "room",
       "polygon": [
-        [31, 1],
-        [37, 1],
-        [37, 7],
-        [31, 7]
+        [33, 0],
+        [40, 0],
+        [40, 10],
+        [33, 10]
       ],
       "poi": "s2.b.p1.poi-b102"
+    },
+    {
+      "id": "s2.b.p1.ar-rampa",
+      "kind": "corridor",
+      "polygon": [
+        [0, 14],
+        [6, 14],
+        [6, 24],
+        [0, 24]
+      ]
+    },
+    {
+      "id": "s2.b.p1.ar-banos",
+      "kind": "restroom",
+      "polygon": [
+        [6, 14],
+        [12, 14],
+        [12, 24],
+        [6, 24]
+      ],
+      "poi": "s2.b.p1.poi-banos"
+    },
+    {
+      "id": "s2.b.p1.ar-cafeteria",
+      "kind": "room",
+      "polygon": [
+        [12, 14],
+        [27, 14],
+        [27, 24],
+        [12, 24]
+      ],
+      "poi": "s2.b.p1.poi-cafeteria"
+    },
+    {
+      "id": "s2.b.p1.ar-ascensor",
+      "kind": "stairwell",
+      "polygon": [
+        [27, 14],
+        [33, 14],
+        [33, 19],
+        [27, 19]
+      ]
+    },
+    {
+      "id": "s2.b.p1.ar-cuarto-tecnico",
+      "kind": "void",
+      "polygon": [
+        [27, 19],
+        [33, 19],
+        [33, 24],
+        [27, 24]
+      ]
+    },
+    {
+      "id": "s2.b.p1.ar-escalera",
+      "kind": "stairwell",
+      "polygon": [
+        [33, 14],
+        [40, 14],
+        [40, 24],
+        [33, 24]
+      ]
     }
   ]
 }

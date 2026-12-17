@@ -1,6 +1,6 @@
 # SimónMap — Esquema de datos
 
-> **Versión del documento:** 1.5 · 2026-12-17 (§5.2.1: mapa base urbano, D-33; 1.4: §8, integración con `pnpm apply-patch`; 1.3: nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
+> **Versión del documento:** 1.6 · 2026-12-17 (§5.2: `campus.demo`, D-35; 1.5: §5.2.1, mapa base urbano, D-33; 1.4: §8, integración con `pnpm apply-patch`; 1.3: nombre del producto, D-23) · **Versión del esquema:** `1` (sin publicar todavía, así que los cambios de la 1.1 y la 1.2 se integran en la versión 1)
 > **Audiencia:** cualquier persona que mantenga los datos del campus (equipo de la universidad, empresa de prácticas, Claude).
 > **Regla de oro:** los archivos de `data/` son la **fuente**. `dist-data/dataset.json` es **generado** y nunca se edita a mano.
 
@@ -117,6 +117,7 @@ Todo archivo de datos empieza con `"$schema"` apuntando a su esquema, para autoc
 | `sites[]` | IDs de sede | Orden de presentación en la UI |
 | `basemap` | ruta | `assets/urban/basemap.json` |
 | `attribution` | string | Obligatorio si el mapa base deriva de OpenStreetMap (ODbL) |
+| `demo` | `{ label, note? }` | Opcional. Mientras exista, la app muestra un sello discreto con `label` («Mapa demostrativo») y `note` al tocarlo. **Se borra al cargar los planos oficiales** (D-35); no afecta rutas ni búsqueda |
 
 ### 5.2.1 Mapa base urbano (`assets/urban/basemap.json`, D-33)
 

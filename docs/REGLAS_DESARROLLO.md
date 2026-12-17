@@ -1,6 +1,6 @@
 # SimónMap — Reglas de desarrollo
 
-> **Versión del documento:** 1.4 · 2026-12-17 (F3: `pnpm apply-patch` en §7.4; antes: SimónMap, D-23; artefacto de Claude, D-24)
+> **Versión del documento:** 1.5 · 2026-12-17 (F6: `pnpm build` = destino `pwa` en `dist-pwa/`, §7.6; 1.4: F3, `pnpm apply-patch` en §7.4; antes: SimónMap, D-23; artefacto de Claude, D-24)
 > **Audiencia:** desarrolladores humanos **y Claude** (vía Proyecto de Claude). Si hay conflicto, este documento manda sobre la costumbre y `ARQUITECTURA.md` manda sobre este.
 
 ---
@@ -155,10 +155,10 @@ pnpm validate && pnpm test → pnpm build:single (verifica tope ≤ 4,5 MB)
 3. Si algo no coincide (versión distinta a la del artefacto publicado, pruebas en rojo), Claude lo informa **antes** de hacer cambios.
 
 **Al cerrar cada entrega:**
-1. `pnpm validate && pnpm test && pnpm build:single` en verde.
+1. `pnpm validate && pnpm test && pnpm build && pnpm build:single` en verde (`build` = destino `pwa` en `dist-pwa/`; `build:single` = artefacto en `dist/`, sin service worker).
 2. `git commit` local con el mensaje de la entrega (el historial viaja dentro del `.zip`).
 3. Publicación del artefacto (§7.5) y su enlace.
-4. Claude genera `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/` ni `dist/`) y **lo envía como archivo en el chat**, junto con el enlace del artefacto y la entrada de `CHANGELOG.md`.
+4. Claude genera `wayfinder-src-vX.Y.Z.zip` (sin `node_modules/`, `dist/`, `dist-data/`, `dist-dev/` ni `dist-pwa/`) y **lo envía como archivo en el chat**, junto con el enlace del artefacto y la entrada de `CHANGELOG.md`.
 5. El responsable guarda el `.zip`. **Una entrega no se considera completa sin el `.zip` enviado y el artefacto publicado.**
 
 Si una conversación se interrumpe a mitad de una entrega, el trabajo no empaquetado se pierde. Por eso las entregas son pequeñas y frecuentes: como mínimo una por cada criterio de salida de fase.

@@ -21,7 +21,7 @@ export {
   isOutOfBounds,
   overshoot,
 } from './ops';
-export type { Bounds, Viewport } from './ops';
+export type { Bounds, Insets, Viewport } from './ops';
 export {
   lerp,
   lerpZoom,

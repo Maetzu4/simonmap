@@ -24,22 +24,25 @@ import { runtimeOf } from '../helpers/runtime';
 
 const P2 = 's1.a.p2';
 const base = (): FloorFile => floor(realBundle(), P2);
+/** Corridor node in front of the north stair (the stair landing is n002). */
+const stairFoot = (): string => base().edges.find((e) => e.b === 's1.a.p2.n002')?.a ?? '?';
 const footprintA = (): [number, number][] => building(realBundle(), 's1.a').footprint;
 
 describe('dev/model · borrador', () => {
   it('los IDs nuevos nunca reciclan uno publicado ni uno del borrador', () => {
-    const b = base(); // n001…n004, n010…n012
-    expect(d.nextNodeId(P2, b.nodes)).toBe('s1.a.p2.n013');
-    const w = d.removeNode(b, 's1.a.p2.n012');
-    expect(d.nextNodeId(P2, b.nodes, w.nodes)).toBe('s1.a.p2.n013');
+    const b = base(); // n001…n004, n010…n012 and the demo map's n100…n114
+    expect(d.nextNodeId(P2, b.nodes)).toBe('s1.a.p2.n115');
+    const w = d.removeNode(b, 's1.a.p2.n114');
+    expect(d.nextNodeId(P2, b.nodes, w.nodes)).toBe('s1.a.p2.n115');
   });
 
   it('eliminar un nodo quita sus aristas; las aristas no se duplican ni se cierran en sí', () => {
     const b = base();
     const w = d.removeNode(b, 's1.a.p2.n001');
     expect(w.edges.some((e) => e.a === 's1.a.p2.n001' || e.b === 's1.a.p2.n001')).toBe(false);
-    expect(b.nodes).toHaveLength(7); // input untouched
-    expect(d.addEdge(b, 's1.a.p2.n002', 's1.a.p2.n001')).toBe(b);
+    expect(b.nodes).toHaveLength(base().nodes.length); // input untouched
+    expect(w.nodes).toHaveLength(base().nodes.length - 1);
+    expect(d.addEdge(b, 's1.a.p2.n002', stairFoot())).toBe(b);
     expect(d.addEdge(b, 's1.a.p2.n002', 's1.a.p2.n002')).toBe(b);
     expect(d.addEdge(b, 's1.a.p2.n002', 's1.a.p2.n999')).toBe(b);
   });
@@ -82,12 +85,15 @@ describe('dev/model · imán y superposición de validación', () => {
     w = d.addNode(w, { id: 's1.a.p2.n020', kind: 'path', at: [45, 40] }); // in the L notch
     w = d.addNode(w, { id: 's1.a.p2.n021', kind: 'path', at: [20, 30], dz: 0.6 });
     w = d.addEdge(w, 's1.a.p2.n002', 's1.a.p2.n021');
-    w = d.updateEdge(w, 's1.a.p2.n001', 's1.a.p2.n002', { steps: 3 });
+    w = d.updateEdge(w, stairFoot(), 's1.a.p2.n002', { steps: 3 });
     const c = checkDraft(w, footprintA(), linked);
-    expect(c.orphans.sort()).toEqual(['s1.a.p2.n010', 's1.a.p2.n011', 's1.a.p2.n020']);
+    // Without the corridor junction n003, the doors of A203 and A206 hang loose.
+    const door = (slug: string): string =>
+      base().pois.find((p) => p.id === `${P2}.poi-${slug}`)?.node ?? '?';
+    expect(c.orphans.sort()).toEqual([door('a203'), door('a206'), 's1.a.p2.n020'].sort());
     expect(c.outsideNodes).toEqual(['s1.a.p2.n020']);
     expect(c.outsideEdges).toEqual(['s1.a.p2.n002|s1.a.p2.n021']);
-    expect(c.stepsFlat).toEqual(['s1.a.p2.n001|s1.a.p2.n002']);
+    expect(c.stepsFlat).toEqual([`s1.a.p2.n002|${stairFoot()}`]); // sorted key
     expect(c.levelNoWay).toEqual(['s1.a.p2.n002|s1.a.p2.n021']);
     expect(checkDraft(base(), footprintA(), linked).orphans).toEqual([]);
   });
